@@ -2,8 +2,8 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-01 09:55:40",
-  "n": 21
+  "updated": "2026-12-01 18:55:32",
+  "n": 22
  },
  "records": [
   {
@@ -574,8 +574,34 @@
      "score": 0.174
     }
    ],
-   "state": "planned",
+   "state": "void",
    "recorded_at": "2026-12-01 05:20:18",
+   "buy_px": null,
+   "sell_px": null,
+   "gap_pct": -2.152,
+   "ret_gross_pct": null,
+   "ret_net_pct": null,
+   "weighted_pct": null,
+   "exec": null,
+   "note": "风控未触发(缺口 -2.15% 未达 None%), 按规则空仓"
+  },
+  {
+   "signal_date": "20261201",
+   "buy_date": "20261202",
+   "sell_date": "20261203",
+   "code": "603706.SH",
+   "name": "东方环宇",
+   "rank": 1,
+   "score": 1.672,
+   "strategy": "dip",
+   "regime_ok": false,
+   "allow_buy": true,
+   "plan_pos_pct": 40.0,
+   "floor_pct": -2.5,
+   "condition": "风控中(连续第13日): 只接恐慌深跌 —— 开盘缺口≤-2.5%才买, 仓位按40%执行; 缺口不够深则当日空仓; 若竞价缺口 ≥0.5%→60% 则按该比例减仓(照常成交, 不弃单)",
+   "fallbacks": [],
+   "state": "planned",
+   "recorded_at": "2026-12-01 18:55:29",
    "buy_px": null,
    "sell_px": null,
    "gap_pct": null,
@@ -587,13 +613,13 @@
   }
  ],
  "stats": {
-  "n_signal": 21,
+  "n_signal": 22,
   "n_closed": 0,
   "n_holding": 0,
   "n_planned": 1,
-  "n_void": 20,
+  "n_void": 21,
   "void_reasons": {
-   "风控未触发": 20
+   "风控未触发": 21
   }
  }
 }

@@ -1,35 +1,35 @@
 {
  "meta": {
-  "run_time": "2026-12-01 09:55:33",
+  "run_time": "2026-12-01 18:55:28",
   "start": "20200921",
-  "end": "20261130",
-  "days": 1499,
+  "end": "20261201",
+  "days": 1500,
   "initial_capital": 1000000.0,
   "rules": "T+1开盘买入/T+2收盘卖出（15:00）/复利/佣金万2.5+印花税万5+滑点买0卖0"
  },
  "metrics": {
-  "总收益率%": 25579.69,
-  "年化收益率%": 154.14,
+  "总收益率%": 25581.22,
+  "年化收益率%": 153.99,
   "最大回撤%": -17.21,
-  "卡玛比率": 8.96,
+  "卡玛比率": 8.95,
   "夏普比率": 3.01,
   "交易次数": 346,
   "胜率%": 62.72,
   "平均单笔收益%": 1.89,
   "盈亏比": 3.05,
-  "空仓天数": 1153,
+  "空仓天数": 1154,
   "风控空仓天数": 0,
-  "跳过买入次数": 983,
+  "跳过买入次数": 986,
   "总费用(元)": 14270122.0,
-  "同期市场等权基准%": 40.77,
+  "同期市场等权基准%": 39.89,
   "主策略笔数": 322,
   "补位笔数": 24,
   "补位·破位": 9,
   "补位·深低开": 15,
-  "补位触发": 1410,
+  "补位触发": 1411,
   "让位天数": 0,
   "补位冷却跳过": 169,
-  "补位放弃": 1216
+  "补位放弃": 1217
  },
  "equity": [
   {
@@ -6027,6 +6027,10 @@
   {
    "d": "2026-11-30",
    "nav": 256812169.0
+  },
+  {
+   "d": "2026-12-01",
+   "nav": 256827455.0
   }
  ],
  "benchmark": [
@@ -12025,73 +12029,13 @@
   {
    "d": "2026-11-30",
    "nav": 1407746.0
+  },
+  {
+   "d": "2026-12-01",
+   "nav": 1398945.0
   }
  ],
  "trades_recent": [
-  {
-   "signal_date": "20260826",
-   "code": "001229.SZ",
-   "name": "魅视科技",
-   "rank": 1,
-   "pool": "main",
-   "buy_date": "20260827",
-   "buy_px": null,
-   "sell_date": null,
-   "sell_px": null,
-   "margin": 0.019,
-   "ret_pct": null,
-   "note": "top1评分0.97低于门槛1.00"
-  },
-  {
-   "signal_date": "20260828",
-   "code": "002674.SZ",
-   "name": "兴业科技",
-   "rank": 1,
-   "pool": "main",
-   "strategy": "dip",
-   "buy_date": "20260831",
-   "buy_px": 23.739999771118164,
-   "fill": "open",
-   "sell_date": "20260901",
-   "sell_px": 24.56,
-   "sell_px_open": 24.81999969482422,
-   "sell_px_close": 24.559999465942383,
-   "sell_frac_open": 0.0,
-   "ret_pct": 3.35,
-   "note": "",
-   "score": 1.433,
-   "gap_pct": -4.62,
-   "pool_n": 33,
-   "univ": 5551,
-   "margin": 0.199,
-   "pos_frac": 1.0,
-   "_fillin": false
-  },
-  {
-   "signal_date": "20260901",
-   "code": "603124.SH",
-   "name": "江南新材",
-   "rank": 1,
-   "pool": "main",
-   "strategy": "dip",
-   "buy_date": "20260902",
-   "buy_px": 117.5,
-   "fill": "open",
-   "sell_date": "20260903",
-   "sell_px": 122.85,
-   "sell_px_open": 119.06999969482422,
-   "sell_px_close": 122.8499984741211,
-   "sell_frac_open": 0.0,
-   "ret_pct": 4.45,
-   "note": "",
-   "score": 1.587,
-   "gap_pct": -1.01,
-   "pool_n": 73,
-   "univ": 5553,
-   "margin": 0.082,
-   "pos_frac": 1.0,
-   "_fillin": false
-  },
   {
    "signal_date": "20260903",
    "code": "002589.SZ",
@@ -12970,6 +12914,48 @@
    "margin": null,
    "ret_pct": null,
    "note": "缺口2.6%未达承接线-2.5%"
+  },
+  {
+   "signal_date": "20261130",
+   "code": "605599.SH",
+   "name": "菜百股份",
+   "rank": 1,
+   "pool": "fb1",
+   "buy_date": "20261201",
+   "buy_px": null,
+   "sell_date": null,
+   "sell_px": null,
+   "margin": 0.044,
+   "ret_pct": null,
+   "note": "缺口-2.2%未达承接线-2.5%"
+  },
+  {
+   "signal_date": "20261130",
+   "code": "601811.SH",
+   "name": "新华文轩",
+   "rank": 1,
+   "pool": "fb2",
+   "buy_date": "20261201",
+   "buy_px": null,
+   "sell_date": null,
+   "sell_px": null,
+   "margin": 0.328,
+   "ret_pct": null,
+   "note": "缺口-1.6%未达承接线-2.5%"
+  },
+  {
+   "signal_date": "20261130",
+   "code": "603898.SH",
+   "name": "好莱客",
+   "rank": 1,
+   "pool": "fb3",
+   "buy_date": "20261201",
+   "buy_px": null,
+   "sell_date": null,
+   "sell_px": null,
+   "margin": 0.209,
+   "ret_pct": null,
+   "note": "缺口-1.5%未达承接线-2.5%"
   }
  ],
  "trades_executed_recent": [
@@ -18312,6 +18298,10 @@
   {
    "month": "202611",
    "ret_pct": 4.05
+  },
+  {
+   "month": "202612",
+   "ret_pct": 0.01
   }
  ]
 }
