@@ -2,8 +2,8 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-02 14:59:44",
-  "n": 22
+  "updated": "2026-12-02 16:23:55",
+  "n": 23
  },
  "records": [
   {
@@ -600,8 +600,34 @@
    "floor_pct": -2.5,
    "condition": "风控中(连续第13日): 只接恐慌深跌 —— 开盘缺口≤-2.5%才买, 仓位按40%执行; 缺口不够深则当日空仓; 若竞价缺口 ≥0.5%→60% 则按该比例减仓(照常成交, 不弃单)",
    "fallbacks": [],
-   "state": "planned",
+   "state": "void",
    "recorded_at": "2026-12-01 18:55:29",
+   "buy_px": null,
+   "sell_px": null,
+   "gap_pct": 0.392,
+   "ret_gross_pct": null,
+   "ret_net_pct": null,
+   "weighted_pct": null,
+   "exec": null,
+   "note": "风控未触发(缺口 +0.39% 未达 -2.5%), 按规则空仓"
+  },
+  {
+   "signal_date": "20261202",
+   "buy_date": "20261203",
+   "sell_date": "20261204",
+   "code": "603236.SH",
+   "name": "移远通信",
+   "rank": 1,
+   "score": 0.0,
+   "strategy": "dip",
+   "regime_ok": false,
+   "allow_buy": false,
+   "plan_pos_pct": 0.0,
+   "floor_pct": null,
+   "condition": "当日主力池仅 1 只达标, 横截面 z 分无参照(标准差为 0, 按 0 计) < 门槛 1: 当日无横截面可比, 空仓不参与(与回测 min_top1_score 同口径)",
+   "fallbacks": [],
+   "state": "planned",
+   "recorded_at": "2026-12-02 16:23:53",
    "buy_px": null,
    "sell_px": null,
    "gap_pct": null,
@@ -613,13 +639,13 @@
   }
  ],
  "stats": {
-  "n_signal": 22,
+  "n_signal": 23,
   "n_closed": 0,
   "n_holding": 0,
   "n_planned": 1,
-  "n_void": 21,
+  "n_void": 22,
   "void_reasons": {
-   "风控未触发": 21
+   "风控未触发": 22
   }
  }
 }
