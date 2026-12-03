@@ -1,7 +1,7 @@
 {
- "update_time": "2026-12-03 20:07:20",
+ "update_time": "2026-12-03 22:06:03",
  "signal_date": "2026-12-03",
- "config_fp": "f4e09f1f5e2d",
+ "config_fp": "180ce783fcf5",
  "plan": {
   "buy_date": "2026-12-04",
   "buy_point": "开盘集合竞价(09:15-09:25挂单, 09:25成交)",
@@ -62,6 +62,23 @@
    "pool_n": 14
   }
  ],
+ "review": {
+  "publish_date": "2026-12-02",
+  "buy_date": "2026-12-03",
+  "items": [
+   {
+    "code": "603236.SH",
+    "name": "移远通信",
+    "close": 86.78,
+    "pct": -4.97,
+    "high_ref": 96.09,
+    "low_ref": 89.6,
+    "state": "break"
+   }
+  ],
+  "n_accept": 0,
+  "n_break": 1
+ },
  "capacity": {
   "code": "603706.SH",
   "amt_yi": 2.85,
