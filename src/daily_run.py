@@ -119,7 +119,8 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 29,         # 227b: 卖出端滑点归零(收盘集合竞价), 挂单卡补 sell_rule, 合计 20.9pp
+        "plan_ver": 30,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
+                                # 227b: 卖出端滑点归零(收盘集合竞价), 挂单卡补 sell_rule, 合计 20.9pp
     }
     raw = json.dumps(key, sort_keys=True, ensure_ascii=False, default=str)
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
@@ -1816,6 +1817,45 @@ def main():
         if len(track) >= track_keep:
             break
 
+    # ---- 第二百七十八轮: 上一期(买入日=今日)持仓复核 ----
+    # 价格行为的强信号全部在 T+1 收盘才成立(接受/破位), 用不到 T+1 开盘的买入决策上;
+    # 但它们刚好是"今天收盘后、明天 T+2 卖出前"最有用的信息, 所以放在这里。
+    # 实测(1500 日 346 笔): 接受组 38 笔单笔 +8.14%/胜率 94.7%; 破位组 101 笔 -1.06%/37.6%;
+    # 且破位票 T+2 日内平均 +0.85%(57% 上涨), **开盘卖比收盘卖低 0.81pp**,
+    # 所以文案明确写"按计划收盘卖, 勿开盘割"。
+    _review = None
+    try:
+        _prev = next((r for r in history
+                      if r.get("picks")
+                      and str(r.get("buy_date", "")).replace("-", "") == str(signal_date)), None)
+        if _prev:
+            _items = []
+            for _pk in _prev["picks"][:1]:   # 单吊口径: 第 1 名即实际买入票
+                _r1 = row_of(signal_date, _pk["code"])
+                _r0 = row_of(str(_prev.get("publish_date", "")).replace("-", ""), _pk["code"])
+                if _r1 is None or _r0 is None:
+                    continue
+                _c, _h0, _l0 = float(_r1["close"]), float(_r0["high"]), float(_r0["low"])
+                _st = "accept" if _c > _h0 else ("break" if _c < _l0 else "neutral")
+                _items.append({
+                    "code": _pk["code"], "name": _pk.get("name", ""),
+                    "close": round(_c, 2),
+                    "pct": (round(float(_r1["pct"]), 2)
+                            if pd.notna(_r1.get("pct")) else None),
+                    "high_ref": round(_h0, 2), "low_ref": round(_l0, 2),
+                    "state": _st,
+                })
+            if _items:
+                _review = {
+                    "publish_date": _prev.get("publish_date", ""),
+                    "buy_date": _prev.get("buy_date", ""),
+                    "items": _items,
+                    "n_accept": sum(1 for x in _items if x["state"] == "accept"),
+                    "n_break": sum(1 for x in _items if x["state"] == "break"),
+                }
+    except Exception:  # noqa: BLE001  复核是展示层, 任何异常都不该拖垮计划生成
+        _review = None
+
     latest = {
         "update_time": datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M:%S"),
         "signal_date": _fmt(signal_date),
@@ -1840,6 +1880,7 @@ def main():
         "regime": regime_info,
         "stats": {k: v for k, v in stats.items()},
         "picks": verified,
+        "review": _review,        # 第二百七十八轮: 昨日买入票的接受/破位复核(T 日收盘口径)
         "capacity": _cap,         # 第二百六十轮: 开盘一笔能装多少钱(实盘执行口径)
         "fillin": fill_info,      # 第二百四十八轮: 补位腿(破位/深低开)的明日名单
         "plans": _plans,          # 第一百七十六轮: 明日计划(双方案, 人工执行)

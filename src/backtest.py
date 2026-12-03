@@ -795,8 +795,24 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                 trades.append(_trade(p, "skip", d,
                                      note=f"top1领先{p['score']-p['_top2']:.2f}高于上限{float(_mh):.2f}"))
                 continue
+            # 第二百七十八轮: 结构位入场闸门(可选; 缺省空=与旧口径逐位等价)。
+            # 判读卡的反证价(T 日最低)同时也是"承接是否还在"的分界: T+1 开盘就已经
+            # 跳到反证价下方, 说明隔夜发生了新的破坏, 这笔判断的前提在买入前就失效了。
+            # 与固定阈值缺口闸门(gap_below)的区别: 那个按"跌了多少"衡量, 这里按
+            # "相对结构位在哪"衡量 —— 同一 -2% 缺口, 结构位深的票仍在位上, 结构位浅的票已破位。
+            _pen = ex.get("pa_entry") or {}
+            if _pen.get("require_above_falsify"):
+                _fp0 = (p.get("pa") or {}).get("falsify_price")
+                if _fp0 and float(row["open"]) < float(_fp0) * (
+                        1 - float(_pen.get("tol_pct", 0.0)) / 100):
+                    trades.append(_trade(p, "skip", d, note="开盘已在结构位下方(破位不接)"))
+                    continue
             qualified.append({**p, "_row": row, "_gap": gap, "_lim_px": _lim_px,
-                              "_pct_sig": _pct_sig})
+                              "_pct_sig": _pct_sig,
+                              # 第二百七十八轮: T 日最高, 供"接受"判定(T+1 收盘站上它)
+                              "_sig_high": (float(sig_row.loc[
+                                  sig_row["ts_code"] == p["code"], "high"].iloc[0])
+                                  if (sig_row["ts_code"] == p["code"]).any() else None)})
         if not qualified:
             return
         # 每笔固定占组合总资产 frac%(与达标数量解耦, 防恐慌晨逆向选择),
@@ -1162,6 +1178,21 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
         for h in holding:
             cur_idx = idx   # 停牌顺延分支会把 idx 覆盖成子表索引, 后续判断统一用 cur_idx
             due_i = int(h.get("due_idx", h.get("buy_idx", 0) + 1 + hold_extra))
+            # 第二百七十八轮: 接受确认延后卖(可选; 缺省空=与旧口径逐位等价)。
+            # "接受"= T+1 收盘站上 T 日最高 —— 手册里"价格在新高之上被接受"的定义。
+            # 实测(346 笔): 这类票 38 笔(11%), 单笔 +8.14%/胜率 94.7%, 其余 308 笔 +1.12%;
+            # 且 T+2 收盘后再持一天 +0.64% vs 其余 -0.06%。右尾已经确认, 多给它一天。
+            # 只对**首次到期**的持仓生效一次, 尾腿(_deferred)不重复延。
+            _pe2 = ex.get("pa_exit") or {}
+            if _pe2.get("defer_on_accept") and not h.get("_acc_defer") and not h.get("_deferred"):
+                _sh = h.get("_sig_high")
+                _bd = h.get("buy_date")
+                _sub0 = per_code.get(h["code"])
+                if (_sh and _sub0 is not None and _bd in _sub0.index
+                        and float(_sub0.loc[_bd]["close"]) > float(_sh)):
+                    due_i += max(1, int(_pe2.get("defer_days", 1)))
+                    h["due_idx"] = due_i
+                    h["_acc_defer"] = True
             if cur_idx < due_i:
                 remaining.append(h)   # 未到卖出时点(持有期延长/跨日分批的尾腿)
                 continue
@@ -1243,6 +1274,24 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
             #   这 49 笔贡献了全部复利(等权 +3154%, 其余 526 笔合计 -53%) —— 右尾已经把利润
             #   全部前置到开盘这一刻, 再等收盘只是把它交回去。
             hfrac = frac_open
+            # 第二百七十八轮: 价格行为反证出场(可选; 缺省空=与旧口径逐位等价)。
+            # 判读卡给每笔写下反证价(T 日最低, falsify_price): T+1 收盘跌破即"承接失败",
+            # 那么 T+2 就不该再等到收盘 —— 按开盘价先走, 把"判断已错"这件事立刻执行。
+            # 与 sell_close_if_profit_below(浮亏延卖)方向相反, 两者测的是不同的东西:
+            # 后者看"我现在赚没赚"(幅度), 这里看"结构破没破"(位置)。结构破位后继续持有
+            # 等收盘, 是在用"已经证明错了的判断"赌日内反弹。
+            _pe = ex.get("pa_exit") or {}
+            if _pe and (not sold_at_close):
+                _fp = (h.get("pa") or {}).get("falsify_price")
+                _bd = h.get("buy_date")
+                if _fp and _bd in sub.index:
+                    _b1 = sub.loc[_bd]
+                    _vr = _b1.get("vol_ratio")
+                    _vmin = _pe.get("vol_ratio_min")
+                    _ok_v = (_vmin is None or _vr is None or float(_vr) >= float(_vmin))
+                    if _ok_v and float(_b1["close"]) < float(_fp) * (1 - float(_pe.get("tol_pct", 0.0)) / 100):
+                        hfrac = 1.0
+                        note = (note + " T+1破反证价开盘卖").strip()
             sfg = ex.get("sell_full_if_open_gain")
             if (not sold_at_close) and sfg and open_adj / h["buy_eff"] - 1 >= float(sfg) / 100:
                 hfrac = 1.0

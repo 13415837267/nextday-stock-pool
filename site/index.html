@@ -275,6 +275,34 @@ function fillCard(f, d) {
   </div>`;
 }
 
+function reviewCard(r) {
+  if (!r || !Array.isArray(r.items) || !r.items.length) return "";
+  const rows = r.items.map(x => {
+    const st = x.state === "accept" ? ["接受", "up", "站上前日最高"]
+             : x.state === "break" ? ["破位", "down", "跌破前日最低"]
+             : ["中性", "", "前日区间内"];
+    return `<tr>
+      <td>${esc(x.name || "")} <span style="color:var(--muted)">${esc(x.code || "")}</span></td>
+      <td class="${pctCls(x.pct)}">${pctStr(x.pct)}</td>
+      <td class="${st[1]}" style="font-weight:600">${st[0]}</td>
+      <td style="color:var(--muted);font-size:12px">${st[2]} ${numStr(x.low_ref)}–${numStr(x.high_ref)}</td>
+    </tr>`;
+  }).join("");
+  const nb = r.n_break || 0;
+  const note = nb > 0
+    ? `破位 ${nb} 只：承接已失败，但<b>别在明天开盘割</b> —— 这类票 T+2 日内平均 +0.85%（57% 上涨），开盘卖比收盘卖低 0.81pp，按计划收盘走。`
+    : `无破位。接受组是右尾所在（实测 +8.14%/胜率 95%），按计划持有到收盘。`;
+  return `
+  <div class="card">
+    <div class="block-title" style="margin-top:0">持仓复核 · 买入日 ${esc(fmtDate(r.buy_date))}</div>
+    <table class="ctable">
+      <thead><tr><th>股票</th><th>当日</th><th>结构</th><th>前日区间</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div style="color:var(--muted);font-size:12px;margin-top:8px">${note}</div>
+  </div>`;
+}
+
 function trackCard(track) {
   if (!Array.isArray(track) || !track.length) return "";
   const rows = track.map(t => `
@@ -344,12 +372,13 @@ async function load() {
 
     let html = "";
     if (m) html += mainCard(m, d);
+    if (d.review) html += reviewCard(d.review);
     if (f) html += fillCard(f, d);
     if (!m && !f) {
       const why = fErr ? ("补位计算失败：" + fErr) : ((d.fillin && d.fillin.note) || "");
       html = '<div class="empty">今日无操作计划'
            + (why ? `<br><span style="font-size:12px">${esc(why)}</span>` : "")
-           + "</div>";
+           + "</div>" + html;
     } else if (!m && f) {
       html = '<div class="empty" style="padding:0 0 14px">主策略空仓 · 只做补位</div>' + html;
     } else if (m && !f && fErr && d.fillin && d.fillin.enabled) {
