@@ -2,7 +2,7 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-03 01:29:00",
+  "updated": "2026-12-03 18:14:39",
   "n": 23
  },
  "records": [
@@ -626,26 +626,26 @@
    "floor_pct": null,
    "condition": "当日主力池仅 1 只达标, 横截面 z 分无参照(标准差为 0, 按 0 计) < 门槛 1: 当日无横截面可比, 空仓不参与(与回测 min_top1_score 同口径)",
    "fallbacks": [],
-   "state": "planned",
+   "state": "void",
    "recorded_at": "2026-12-02 16:23:53",
    "buy_px": null,
    "sell_px": null,
-   "gap_pct": null,
+   "gap_pct": -0.887,
    "ret_gross_pct": null,
    "ret_net_pct": null,
    "weighted_pct": null,
    "exec": null,
-   "note": ""
+   "note": "风控未触发(缺口 -0.89% 未达 None%), 按规则空仓"
   }
  ],
  "stats": {
   "n_signal": 23,
   "n_closed": 0,
   "n_holding": 0,
-  "n_planned": 1,
-  "n_void": 22,
+  "n_planned": 0,
+  "n_void": 23,
   "void_reasons": {
-   "风控未触发": 22
+   "风控未触发": 23
   }
  }
 }
