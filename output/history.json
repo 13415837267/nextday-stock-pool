@@ -6,6 +6,25 @@
  },
  "records": [
   {
+   "publish_date": "2026-12-03",
+   "buy_date": "2026-12-04",
+   "sell_date": "2026-12-07",
+   "regime_ok": true,
+   "picks": [
+    {
+     "code": "603706.SH",
+     "name": "603706.SH",
+     "close": 21.16,
+     "pct": -5.66,
+     "reasons": "回调-5.7%、量比0.98(缩量)、20日动量23%、乖离-4.7%、换手7.0%、次日竞价深低开承接",
+     "pool": "main",
+     "strategy_cn": "主力·趋势缩量回调"
+    }
+   ],
+   "status": "待结算",
+   "config_fp": "24579d30fbef"
+  },
+  {
    "publish_date": "2026-12-02",
    "buy_date": "2026-12-03",
    "sell_date": "2026-12-04",
@@ -21,8 +40,25 @@
      "strategy_cn": "主力·趋势缩量回调"
     }
    ],
-   "status": "待结算",
-   "config_fp": "24579d30fbef"
+   "status": "持仓中",
+   "config_fp": "24579d30fbef",
+   "executed": {
+    "rank": 1,
+    "code": "603236.SH",
+    "name": "移远通信",
+    "buy_date": "2026-12-03",
+    "buy_px": 90.51,
+    "sell_date": "2026-12-04",
+    "sell_px": null,
+    "ret_pct": null,
+    "position_pct": 100.0,
+    "pos_note": null,
+    "gap_pct": -0.89,
+    "pool_n": null,
+    "chain": [],
+    "holding": true
+   },
+   "skipped_codes": []
   },
   {
    "publish_date": "2026-12-01",
@@ -40,10 +76,13 @@
      "strategy_cn": "主力·趋势缩量回调"
     }
    ],
-   "status": "待结算",
+   "status": "无成交",
    "config_fp": "24579d30fbef",
    "skip_chain": [
     "第1名 东方环宇: 缺口0.4%未达承接线-2.5%"
+   ],
+   "skipped_codes": [
+    "603706.SH"
    ]
   },
   {

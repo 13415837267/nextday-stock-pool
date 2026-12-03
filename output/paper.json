@@ -2,8 +2,8 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-03 18:14:39",
-  "n": 23
+  "updated": "2026-12-03 18:45:01",
+  "n": 24
  },
  "records": [
   {
@@ -636,13 +636,39 @@
    "weighted_pct": null,
    "exec": null,
    "note": "风控未触发(缺口 -0.89% 未达 None%), 按规则空仓"
+  },
+  {
+   "signal_date": "20261203",
+   "buy_date": "20261204",
+   "sell_date": "20261207",
+   "code": "603706.SH",
+   "name": "603706.SH",
+   "rank": 1,
+   "score": 2.087,
+   "strategy": "dip",
+   "regime_ok": true,
+   "allow_buy": false,
+   "plan_pos_pct": 0.0,
+   "floor_pct": null,
+   "condition": "大盘中位数+0.6%而个股超额-6.2pp→不参与(个股独跌): 个股独立下跌(非系统性错杀), 当日不参与(与回测 knife_tiers mult=0 同口径)",
+   "fallbacks": [],
+   "state": "planned",
+   "recorded_at": "2026-12-03 18:44:57",
+   "buy_px": null,
+   "sell_px": null,
+   "gap_pct": null,
+   "ret_gross_pct": null,
+   "ret_net_pct": null,
+   "weighted_pct": null,
+   "exec": null,
+   "note": ""
   }
  ],
  "stats": {
-  "n_signal": 23,
+  "n_signal": 24,
   "n_closed": 0,
   "n_holding": 0,
-  "n_planned": 0,
+  "n_planned": 1,
   "n_void": 23,
   "void_reasons": {
    "风控未触发": 23
