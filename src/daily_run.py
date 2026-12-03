@@ -118,7 +118,8 @@ def _config_fp(cfg: dict) -> str:
         # 26: 260b 容量块补卖端（收盘前 5 分钟可卖 / 100 万需提前多少分钟）。
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
-        "plan_ver": 28,         # 227b: 卖出端滑点归零(收盘集合竞价), 挂单卡补 sell_rule, 合计 20.9pp
+        # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
+        "plan_ver": 29,         # 227b: 卖出端滑点归零(收盘集合竞价), 挂单卡补 sell_rule, 合计 20.9pp
     }
     raw = json.dumps(key, sort_keys=True, ensure_ascii=False, default=str)
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
@@ -610,6 +611,13 @@ def _build_plans(cfg: dict, day, signal_date: str, verified: list, ranked: list,
         _observe.append(
             f"开盘涨幅 < {float(ex.get('skip_open_gain', 10.0)):g}% 且非一字/非停牌才买得到"
             " [回测口径]")
+        # 第二百七十七轮: 价格行为判读(结构/努力-结果/接受-拒绝/区间保留/相对强弱)。
+        # 只做展示, 不改变 allow_buy 与仓位; 反证价放 abort 而不是 observe ——
+        # 它回答的是"什么证据说明这笔判断错了", 不是"再观察什么"。
+        _pa = mp.get("pa") or {}
+        for _k in ("structure", "effort", "auction", "retain", "relative"):
+            if _pa.get(_k):
+                _observe.append("价格行为·" + str(_pa[_k]))
         plans["main"] = {
             "strategy": "dip",
             "strategy_cn": "主方案 · 抄底(缩量阴线回调)",
@@ -625,7 +633,8 @@ def _build_plans(cfg: dict, day, signal_date: str, verified: list, ranked: list,
                 f"开盘涨幅 >= {float(ex.get('skip_open_gain', 10.0)):g}%(一字/接近涨停) [回测口径]",
                 "停牌或全天无成交 [回测口径]",
                 "开盘跌幅 <= -5%: 深破位, 修复概率显著下降 [未回测, 经验规则]",
-            ],
+            ] + ([f"价格行为反证: {_pa['falsify']}"] if _pa.get("falsify") else []),
+            "pa": _pa,
             "exit": "T+2 当日 15:00 收盘集合竞价卖出(持满整个 T+2 交易日)",
             # 第一百八十三轮: 具体日期(信号日 / 买入日 / 卖出日), 页面画时间轴用。
             "dates": {
@@ -1857,6 +1866,7 @@ def main():
         "regime_ok": regime_info["ok"],
         "picks": [{"code": p["code"], "name": p["name"], "close": p["close"],
                    "pct": p["pct"], "reasons": p["reasons"],
+                   "pa": p.get("pa"),
                    "pool": p.get("pool", "main"),
                    "strategy_cn": p.get("strategy_cn", p.get("strategy", "dip"))} for p in verified],
         "status": "待结算",

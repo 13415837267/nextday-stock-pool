@@ -1056,6 +1056,20 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                             continue
                         pick_frac *= float(_t.get("mult", 1.0))
                         break
+            # 第二百七十七轮: 价格行为弃单(可选; 缺省空=与旧口径逐位等价)。
+            # 与 selection 级门槛的关键区别: 这里**只在评分第 1 名上判**, 不剔除候选池,
+            # 因此不改变横截面 z 分的分母, 也不改变 pool_n(池深分档)——
+            # 同一条件放在 selection 里实测 1500 日 154.0%→114.1%, 跌的不是判读本身,
+            # 是"剔除候选→池深变浅→仓位档位下移"这条副作用链。
+            # 判据来自判读卡(price_action.card): ud_vol20=20日涨/跌量比, reject10=近10日冲高回落次数。
+            _pg = ex.get("pa_gate") or {}
+            if _pg:
+                _pa = p.get("pa") or {}
+                _ud, _rj = _pa.get("ud_vol20"), _pa.get("reject10")
+                _ub, _rm = _pg.get("ud_vol_below"), _pg.get("reject10_min")
+                if ((_ub is not None and _ud is not None and float(_ud) < float(_ub))
+                        or (_rm is not None and _rj is not None and int(_rj) >= int(_rm))):
+                    pick_frac = 0.0
             # 第一百九十六轮: **名义无杠杆**的漏洞。事件加仓(mkt_boost_tiers ×1.5)会让
             #   pick_frac>1, 下面两行随即按 max(1.0, pick_frac) 放宽融资额度 —— 于是
             #   execution.leverage=1.0 的账户在实际成交里仍有 71/365 笔透支 50%。

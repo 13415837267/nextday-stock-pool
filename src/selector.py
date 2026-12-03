@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 from .config import board_of, load_config
+from .price_action import card as pa_card
 
 # 策略中文名(多策略合并池的展示标签: daily_run/site/回测成交记录共用同一套命名)
 STRATEGY_CN = {
@@ -226,6 +227,57 @@ def build_indicators(panel: pd.DataFrame) -> pd.DataFrame:
     _den = np.sqrt(_vx * _vy)
     put("ctc20", (_cov / _den.replace(0, np.nan)).clip(-1, 1))
     del _x, _y, _mx, _my, _mxy, _mxx, _myy, _vx, _vy, _cov, _den
+
+    # ------------------------------------------------------------------
+    # 第二百七十七轮: 价格行为判读层 —— 《价格行为的思想与知识》十四条的变量化。
+    # 与 184 轮四因子同一纪律: **只加列**; 是否成为门槛由 selection.dip_* 决定(默认 None=不启用),
+    # 是否出现在页面上由 picks[*].pa 决定, 都不参与评分(255 轮: 评分是筛子, 不是尺子)。
+    #   swing_low  前波段低点 = T-20..T-3 的最低复权价(不含 T-2/T-1/T 三日), 即"结构位"。
+    #              单根 K 线的含义取决于它在整段走势里的位置(道氏/Brooks): T 日盘中跌破它,
+    #              "趋势内回调"就变成"结构破位", 同一个 -4% 阴线是两件事。
+    #   ud_vol20   20 日上涨日成交量 / 下跌日成交量(威科夫"努力—结果")。<1 = 跌日放量、涨日缩量,
+    #              供给占优(派发); >1 = 涨日放量、跌日缩量, 需求占优(收集)。
+    #   reject10   近 10 日"冲高回落"次数: 盘中创 20 日新高但收盘回到前高之下(拍卖理论"拒绝")。
+    #   accept10   近 10 日"收盘站上前 20 日高"次数(拍卖理论"接受")。
+    #   rng_pos20  收盘在 20 日区间的位置(0=区间最低, 1=最高) —— "推进保留了多少"。
+    #   rs20       20 日收益 - 当日全市场中位(横截面相对强弱)。
+    # 六列均只用到 T 日及之前数据; 复权口径, 对 flast 免疫。
+    # 内存: float32 x6, 2500 日面板(约 1400 万行)约 +340MB, 与 184 轮同量级。
+    _la = panel["low"] * k
+    _ha = panel["high"] * k
+    if f32:
+        _la = _la.astype("float32", copy=False)
+        _ha = _ha.astype("float32", copy=False)
+    _gpa = _la.groupby(_code, sort=False)
+    put("swing_low", _gpa.transform(lambda s: s.shift(3).rolling(18, min_periods=12).min()))
+    _lo20 = _gpa.transform(lambda s: s.rolling(20, min_periods=15).min())
+    _hi20 = _ha.groupby(_code, sort=False).transform(
+        lambda s: s.rolling(20, min_periods=15).max())
+    put("rng_pos20", ((panel["close_adj"] - _lo20)
+                      / (_hi20 - _lo20).replace(0, np.nan)).clip(0, 1))
+    _up_v = panel["vol"].where(panel["pct"] > 0, 0.0)
+    _dn_v = panel["vol"].where(panel["pct"] < 0, 0.0)
+    _up20 = _up_v.groupby(_code, sort=False).transform(
+        lambda s: s.rolling(20, min_periods=15).sum())
+    _dn20 = _dn_v.groupby(_code, sort=False).transform(
+        lambda s: s.rolling(20, min_periods=15).sum())
+    put("ud_vol20", (_up20 / _dn20.replace(0, np.nan)).clip(0, 10))
+    # 前 20 日高(先 shift 再 rolling): 与 dist_high20 同口径, 避免"当日 high 必然等于区间最高"。
+    # 注意分子必须用**复权** high/close: _ph 是复权口径, 拿未复权价比, 除权票会被误判成
+    # "创新高/回落"(实测 34103 个候选: 口径混用时 reject10≥2 有 5004 个, 修正后 3389 个)。
+    _ph = _ha.groupby(_code, sort=False).transform(
+        lambda s: s.shift(1).rolling(20, min_periods=15).max())
+    _rej = ((_ha > _ph) & (panel["close_adj"] < _ph)).astype("float32")
+    _acc = (panel["close_adj"] > _ph).astype("float32")
+    put("reject10", _rej.groupby(_code, sort=False).transform(
+        lambda s: s.rolling(10, min_periods=6).sum()))
+    put("accept10", _acc.groupby(_code, sort=False).transform(
+        lambda s: s.rolling(10, min_periods=6).sum()))
+    # 相对强弱(横截面): 20 日收益 - 当日全市场中位。第277轮实测 Q1 最弱档 +0.562% →
+    # Q5 最强档 +0.111% —— 做 2 日反弹时"弱的更弹", 故只作判读卡观察, 不设"只买强票"门槛。
+    put("rs20", panel["mom20"] - panel["mom20"].groupby(
+        panel["trade_date"], sort=False).transform("median"))
+    del _la, _ha, _gpa, _lo20, _hi20, _up_v, _dn_v, _up20, _dn20, _ph, _rej, _acc
     return panel
 
 
@@ -450,6 +502,13 @@ def _select_one(
             trend &= df["on_abs10"] <= sel_cfg["dip_on_abs10_max"]
         if sel_cfg.get("dip_ctc20_max") is not None:        # 20日价量相关性上限(低CTC更优)
             trend &= df["ctc20"] <= sel_cfg["dip_ctc20_max"]
+        # 第二百七十七轮: 价格行为可选门槛(默认不配置=不启用, 与旧口径逐位一致)
+        if sel_cfg.get("dip_ud_vol_min") is not None:       # 威科夫努力-结果: 涨日量/跌日量下限
+            trend &= df["ud_vol20"] >= sel_cfg["dip_ud_vol_min"]
+        if sel_cfg.get("dip_reject10_max") is not None:     # 拍卖拒绝: 近10日冲高回落次数上限
+            trend &= df["reject10"] <= sel_cfg["dip_reject10_max"]
+        if sel_cfg.get("dip_rng_pos20_max") is not None:    # 区间保留: 20日区间位置上限
+            trend &= df["rng_pos20"] <= sel_cfg["dip_rng_pos20_max"]
         df = df[trend]
         stats["trend_ok"] = int(len(df))
         if df.empty:
@@ -806,6 +865,9 @@ def _select_one(
             "reasons": "、".join(reasons),
             "strategy": mode,
             "strategy_cn": STRATEGY_CN.get(mode, mode),
+            # 第二百七十七轮: 价格行为判读卡(结构位/努力-结果/接受-拒绝/反证价)。
+            # 只下发到页面与 latest.json, 不参与评分/仓位; 缺列时 card() 自动降级为"-"。
+            "pa": pa_card(r),
         })
     return picks, stats
 
