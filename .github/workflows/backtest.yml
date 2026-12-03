@@ -10,6 +10,10 @@ on:
         description: "回测交易日数(默认取 config.yaml)"
         required: false
         default: ""
+      config:
+        description: "配置文件路径(默认 config.yaml; 实验用 configs/*.yaml, 结果不提交)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -46,13 +50,15 @@ jobs:
           TZ: Asia/Shanghai
           ZZSHARE_TOKEN: ${{ secrets.ZZSHARE_TOKEN }}
         run: |
-          if [ -n "${{ github.event.inputs.days }}" ]; then
-            python -m src.backtest --days ${{ github.event.inputs.days }}
-          else
-            python -m src.backtest
-          fi
+          ARGS=""
+          if [ -n "${{ github.event.inputs.config }}" ]; then ARGS="$ARGS --config ${{ github.event.inputs.config }}"; fi
+          if [ -n "${{ github.event.inputs.days }}" ]; then ARGS="$ARGS --days ${{ github.event.inputs.days }}"; fi
+          echo "python -m src.backtest $ARGS"
+          python -m src.backtest $ARGS
 
       - name: 提交回测报告(中文留痕)
+        # 实验配置(非 config.yaml)只跑不留痕: 避免实验口径覆盖正式回测存档与页面数字
+        if: ${{ github.event.inputs.config == '' || github.event.inputs.config == 'config.yaml' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
