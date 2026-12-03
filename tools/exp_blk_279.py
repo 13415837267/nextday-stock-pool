@@ -78,10 +78,9 @@ def table_posfrac(ok: pd.DataFrame) -> None:
     src["档"] = src.apply(label, axis=1)
     g = src.groupby("档")["ret_pct"].agg(
         n="size", mean="mean", win=lambda s: (s > 0).mean() * 100)
-    # 真实组合贡献 = 单笔 × 仓位
-    contrib = src.groupby("档").apply(
-        lambda d: (d["ret_pct"] * d["pos_frac"]).mean(), include_groups=False)
-    g["仓位加权"] = contrib
+    # 真实组合贡献 = 单笔 × 仓位（先乘再分组，兼容 pandas 2.0 与 3.x）
+    src["_contrib"] = src["ret_pct"] * src["pos_frac"]
+    g["仓位加权"] = src.groupby("档")["_contrib"].mean()
     print(g.round(3).sort_index().to_string())
     print("\n  注: '仓位加权' 才是对组合的真实贡献；0.4 档的票质量与满仓档接近，"
           "但贡献只有四成。")
