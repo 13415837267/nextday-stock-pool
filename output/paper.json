@@ -2,8 +2,8 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-04 05:35:29",
-  "n": 24
+  "updated": "2026-12-04 19:09:00",
+  "n": 25
  },
  "records": [
   {
@@ -652,8 +652,34 @@
    "floor_pct": null,
    "condition": "大盘中位数+0.6%而个股超额-6.2pp→不参与(个股独跌): 个股独立下跌(非系统性错杀), 当日不参与(与回测 knife_tiers mult=0 同口径)",
    "fallbacks": [],
-   "state": "planned",
+   "state": "void",
    "recorded_at": "2026-12-03 18:44:57",
+   "buy_px": null,
+   "sell_px": null,
+   "gap_pct": -0.756,
+   "ret_gross_pct": null,
+   "ret_net_pct": null,
+   "weighted_pct": null,
+   "exec": null,
+   "note": "信号日决策为不买"
+  },
+  {
+   "signal_date": "20261204",
+   "buy_date": "20261207",
+   "sell_date": "20261208",
+   "code": "603286.SH",
+   "name": "日盈电子",
+   "rank": 1,
+   "score": 1.201,
+   "strategy": "dip",
+   "regime_ok": false,
+   "allow_buy": true,
+   "plan_pos_pct": 40.0,
+   "floor_pct": -2.5,
+   "condition": "风控中(连续第1日): 只接恐慌深跌 —— 开盘缺口≤-2.5%才买, 仓位按40%执行; 缺口不够深则当日空仓; 若竞价缺口 ≥0.5%→60% 则按该比例减仓(照常成交, 不弃单); 全市场下跌(中位数-4.3%)→回100%仓",
+   "fallbacks": [],
+   "state": "planned",
+   "recorded_at": "2026-12-04 19:08:58",
    "buy_px": null,
    "sell_px": null,
    "gap_pct": null,
@@ -665,13 +691,14 @@
   }
  ],
  "stats": {
-  "n_signal": 24,
+  "n_signal": 25,
   "n_closed": 0,
   "n_holding": 0,
   "n_planned": 1,
-  "n_void": 23,
+  "n_void": 24,
   "void_reasons": {
-   "风控未触发": 23
+   "风控未触发": 23,
+   "信号日决策为不买": 1
   }
  }
 }
