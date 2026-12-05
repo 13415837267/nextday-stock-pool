@@ -135,3 +135,6 @@ output/w257*.log
 # 第258轮: 补位对照中间产物(bt_skip_258.py 可重建)
 output/w258*.pkl
 output/w258*.log
+
+# 第280轮: 归因/实验的本地中间产物(bt_save_280.py 可重建)
+out/
