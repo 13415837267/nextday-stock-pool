@@ -1449,6 +1449,34 @@ def main():
     # 第九十二轮: 无缺口门槛时, 文案统一为"开盘价直接成交", 不再输出承接线百分比
     _bg = cfg["execution"].get("block_gap_below", cfg["execution"].get("buy_gap_below"))
     _bg_txt = f"(执行承接线{_bg}%)" if _bg else "(不设缺口门槛, 按开盘价买入)"
+    # 第二百八十轮: 市场压力读数 —— 跌停家数占全市场比重(只作读数, 不进任何仓位规则)。
+    # 全史 727 笔按信号日跌停占比分档(3200 日, 2013-10~2026-12):
+    #   <0.5%   546 笔 单笔 +1.260% 胜率 59.0%
+    #   0.5~1%   87 笔 单笔 +2.543% 胜率 65.5%   (前半 +3.59 / 后半 +2.19)
+    #   >=1%     94 笔 单笔 +2.598% 胜率 70.2%   (前半 +2.06 / 后半 +3.64)
+    # 分半窗同向, 0.5% 是清晰的分界线, 不是尖峰。
+    # **为什么不做成加仓规则**: 在同一批日子加仓, 近似回算的净值 x1.9 但最大回撤从
+    #   -20.8% 涨到 -42.3% —— 2015-08 的最大回撤源头正是这些"高期望日"。
+    #   收益与回撤是同一枚硬币, 详见第280轮报告。
+    _dn = _up = _dnr = None
+    if day_df is not None and len(day_df):
+        _live = day_df[(day_df["is_paused"] == 0) & (day_df["low_limit"] > 0)
+                       & (day_df["pre_close"] > 0)]
+        if len(_live):
+            _dn = int((_live["close"] <= _live["low_limit"] + 0.005).sum())
+            _up = int((_live["close"] >= _live["high_limit"] - 0.005).sum())
+            _dnr = round(_dn / len(_live) * 100, 3)
+    _band = None
+    if _dnr is not None:
+        if _dnr >= 1.0:
+            _band = {"n": 94, "mean": 2.598, "win": 70.2,
+                     "note": "极端恐慌档: 历史单笔 +2.60% / 胜率 70%"}
+        elif _dnr >= 0.5:
+            _band = {"n": 87, "mean": 2.543, "win": 65.5,
+                     "note": "深度恐慌档: 历史单笔 +2.54% / 胜率 66%"}
+        else:
+            _band = {"n": 546, "mean": 1.260, "win": 59.0,
+                     "note": "常态档: 历史单笔 +1.26% / 胜率 59%"}
     regime_info = {
         "ok": bool(reg_row["trade_ok"]) if reg_row is not None else True,
         "breadth": round(float(reg_row["breadth"]), 3) if reg_row is not None else None,
@@ -1456,6 +1484,8 @@ def main():
         "block_days": consec,
         "max_block_days": max_block,
         "reenter_frac": over_frac if over_limit else None,
+        # T 日收盘即可知; 只用于"今天的期望在哪一档"的自我校准, 不改变任何成交或仓位
+        "stress": {"dn": _dn, "up": _up, "dn_ratio": _dnr, "band": _band},
         "note": "宽度/市场指数达标, 可正常开仓" if (reg_row is not None and reg_row["trade_ok"])
                 else (f"大盘风控连续第{consec}日, 超过{max_block}日上限: 次日按{over_frac:.0%}仓位参与候选池"
                       f"{_bg_txt}"

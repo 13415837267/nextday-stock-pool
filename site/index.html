@@ -149,6 +149,14 @@ function mainCard(m, d) {
       ((cap.sell_ladder || []).filter(x => x.wait).map(x => `${x.wan} 万需前 ${x.wait} 分钟`).join("；")
         .replace(/^/, "，") || ""))
   );
+  // 第280轮: 市场压力读数 —— 跌停家数占全市场比重(T 日收盘即可知)。
+  // 3200 日 727 笔实测: <0.5% 档单笔 +1.26%/59%, 0.5~1% 档 +2.54%/66%, >=1% 档 +2.60%/70%,
+  // 分半窗同向。它不改仓位(同一批日子加仓会让最大回撤从 -22.9% 涨到 -42.3%),
+  // 只用来校准"今天该用多大的信心执行这一笔"。
+  const stx = (d.regime && d.regime.stress) ? d.regime.stress : null;
+  const stTxt = (!stx || stx.dn == null) ? "" :
+    `跌停 ${stx.dn} 家 · 涨停 ${stx.up} 家 · 占全市场 ${Number(stx.dn_ratio).toFixed(2)}%` +
+    (stx.band ? ` —— ${stx.band.note}` : "");
   return `
   <div class="card">
     <div class="stock">
@@ -177,6 +185,7 @@ function mainCard(m, d) {
     </div>
 
     ${capTxt ? `<div class="order" style="margin-top:12px"><div class="k">开盘容量</div><div class="rule">${esc(capTxt)}</div></div>` : ""}
+    ${stTxt ? `<div class="order" style="margin-top:12px"><div class="k">市场压力</div><div class="rule">${esc(stTxt)}</div></div>` : ""}
     ${obs.length ? `<div class="block-title">观察</div><ul class="rules">${obs.map(x => "<li>" + esc(x) + "</li>").join("")}</ul>` : ""}
     ${abt.length ? `<div class="block-title" style="color:var(--red)">放弃条件</div><ul class="rules abort">${abt.map(x => "<li>" + esc(x) + "</li>").join("")}</ul>` : ""}
   </div>`;
