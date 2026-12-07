@@ -2,8 +2,8 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-07 11:29:53",
-  "n": 25
+  "updated": "2026-12-08 05:49:45",
+  "n": 26
  },
  "records": [
   {
@@ -678,8 +678,45 @@
    "floor_pct": -2.5,
    "condition": "风控中(连续第1日): 只接恐慌深跌 —— 开盘缺口≤-2.5%才买, 仓位按40%执行; 缺口不够深则当日空仓; 若竞价缺口 ≥0.5%→60% 则按该比例减仓(照常成交, 不弃单); 全市场下跌(中位数-4.3%)→回100%仓",
    "fallbacks": [],
-   "state": "planned",
+   "state": "holding",
    "recorded_at": "2026-12-04 19:08:58",
+   "buy_px": 50.92,
+   "sell_px": null,
+   "gap_pct": -4.34,
+   "ret_gross_pct": null,
+   "ret_net_pct": null,
+   "weighted_pct": null,
+   "exec": {
+    "open": 50.92,
+    "high": 53.8,
+    "low": 49.6,
+    "close": 50.06,
+    "open_rank": 0.3143,
+    "vwap_prem_pct": 1.561,
+    "amount_yi": 2.522,
+    "part_100w_pct": 0.1586,
+    "part_1000w_pct": 1.5861
+   },
+   "note": "按 T+1 开盘价成交(回测同口径)",
+   "pos_frac": 0.4
+  },
+  {
+   "signal_date": "20261207",
+   "buy_date": "20261208",
+   "sell_date": "20261209",
+   "code": "603887.SH",
+   "name": "城地香江",
+   "rank": 1,
+   "score": 0.888,
+   "strategy": "dip",
+   "regime_ok": false,
+   "allow_buy": false,
+   "plan_pos_pct": 20.0,
+   "floor_pct": null,
+   "condition": "首选评分 0.89 < 门槛 1(横截面 z 分): 当日质量不足, 空仓不参与(与回测 min_top1_score 同口径)",
+   "fallbacks": [],
+   "state": "planned",
+   "recorded_at": "2026-12-08 05:49:44",
    "buy_px": null,
    "sell_px": null,
    "gap_pct": null,
@@ -691,9 +728,9 @@
   }
  ],
  "stats": {
-  "n_signal": 25,
+  "n_signal": 26,
   "n_closed": 0,
-  "n_holding": 0,
+  "n_holding": 1,
   "n_planned": 1,
   "n_void": 24,
   "void_reasons": {

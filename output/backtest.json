@@ -1,17 +1,17 @@
 {
  "meta": {
-  "run_time": "2026-12-07 11:29:26",
+  "run_time": "2026-12-08 05:49:43",
   "start": "20200925",
-  "end": "20261204",
-  "days": 1499,
+  "end": "20261207",
+  "days": 1500,
   "initial_capital": 1000000.0,
   "rules": "T+1开盘买入/T+2收盘卖出（15:00）/复利/佣金万2.5+印花税万5+滑点买0卖0"
  },
  "metrics": {
-  "总收益率%": 25579.69,
-  "年化收益率%": 154.14,
+  "总收益率%": 25405.2,
+  "年化收益率%": 153.7,
   "最大回撤%": -17.21,
-  "卡玛比率": 8.96,
+  "卡玛比率": 8.93,
   "夏普比率": 3.01,
   "交易次数": 346,
   "胜率%": 62.72,
@@ -20,16 +20,16 @@
   "空仓天数": 1153,
   "风控空仓天数": 0,
   "跳过买入次数": 985,
-  "总费用(元)": 14266725.0,
-  "同期市场等权基准%": 42.75,
+  "总费用(元)": 14292408.0,
+  "同期市场等权基准%": 41.93,
   "主策略笔数": 322,
   "补位笔数": 24,
   "补位·破位": 9,
   "补位·深低开": 15,
-  "补位触发": 1410,
+  "补位触发": 1411,
   "让位天数": 0,
   "补位冷却跳过": 169,
-  "补位放弃": 1216
+  "补位放弃": 1217
  },
  "equity": [
   {
@@ -6027,6 +6027,10 @@
   {
    "d": "2026-12-04",
    "nav": 256812169.0
+  },
+  {
+   "d": "2026-12-07",
+   "nav": 255067171.0
   }
  ],
  "benchmark": [
@@ -12025,13 +12029,17 @@
   {
    "d": "2026-12-04",
    "nav": 1427481.0
+  },
+  {
+   "d": "2026-12-07",
+   "nav": 1419285.0
   }
  ],
  "trades_recent": [
   {
    "signal_date": "20260910",
    "code": "002515.SZ",
-   "name": "002515.SZ",
+   "name": "金字火腿",
    "rank": 1,
    "pool": "main",
    "buy_date": "20260911",
@@ -12045,7 +12053,7 @@
   {
    "signal_date": "20260911",
    "code": "603113.SH",
-   "name": "603113.SH",
+   "name": "金能科技",
    "rank": 1,
    "pool": "main",
    "buy_date": "20260914",
@@ -12059,7 +12067,7 @@
   {
    "signal_date": "20260914",
    "code": "002041.SZ",
-   "name": "002041.SZ",
+   "name": "登海种业",
    "rank": 1,
    "pool": "main",
    "buy_date": "20260915",
@@ -12073,7 +12081,7 @@
   {
    "signal_date": "20260915",
    "code": "000017.SZ",
-   "name": "000017.SZ",
+   "name": "深中华A",
    "rank": 1,
    "pool": "main",
    "buy_date": "20260916",
@@ -12087,7 +12095,7 @@
   {
    "signal_date": "20260916",
    "code": "002100.SZ",
-   "name": "002100.SZ",
+   "name": "天康生物",
    "rank": 1,
    "pool": "main",
    "buy_date": "20260917",
@@ -12101,7 +12109,7 @@
   {
    "signal_date": "20260917",
    "code": "601212.SH",
-   "name": "601212.SH",
+   "name": "白银有色",
    "rank": 1,
    "pool": "main",
    "buy_date": "20260918",
@@ -12115,7 +12123,7 @@
   {
    "signal_date": "20260918",
    "code": "600176.SH",
-   "name": "600176.SH",
+   "name": "中国巨石",
    "rank": 1,
    "pool": "main",
    "buy_date": "20260921",
@@ -12129,7 +12137,7 @@
   {
    "signal_date": "20260923",
    "code": "002855.SZ",
-   "name": "002855.SZ",
+   "name": "捷荣技术",
    "rank": 1,
    "pool": "main",
    "buy_date": "20260924",
@@ -12143,7 +12151,7 @@
   {
    "signal_date": "20260924",
    "code": "600869.SH",
-   "name": "600869.SH",
+   "name": "远东股份",
    "rank": 1,
    "pool": "main",
    "buy_date": "20260928",
@@ -12157,7 +12165,7 @@
   {
    "signal_date": "20260928",
    "code": "002201.SZ",
-   "name": "002201.SZ",
+   "name": "九鼎新材",
    "rank": 1,
    "pool": "main",
    "buy_date": "20260929",
@@ -12171,7 +12179,7 @@
   {
    "signal_date": "20260929",
    "code": "603375.SH",
-   "name": "603375.SH",
+   "name": "盛景微",
    "rank": 1,
    "pool": "main",
    "buy_date": "20260930",
@@ -12185,7 +12193,7 @@
   {
    "signal_date": "20260930",
    "code": "603353.SH",
-   "name": "603353.SH",
+   "name": "和顺石油",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261008",
@@ -12199,7 +12207,7 @@
   {
    "signal_date": "20261008",
    "code": "605580.SH",
-   "name": "605580.SH",
+   "name": "恒盛能源",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261009",
@@ -12213,7 +12221,7 @@
   {
    "signal_date": "20261009",
    "code": "601956.SH",
-   "name": "601956.SH",
+   "name": "东贝集团",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261012",
@@ -12227,7 +12235,7 @@
   {
    "signal_date": "20261012",
    "code": "603328.SH",
-   "name": "603328.SH",
+   "name": "依顿电子",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -12252,7 +12260,7 @@
   {
    "signal_date": "20261013",
    "code": "000513.SZ",
-   "name": "000513.SZ",
+   "name": "丽珠集团",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261014",
@@ -12266,7 +12274,7 @@
   {
    "signal_date": "20261014",
    "code": "003001.SZ",
-   "name": "003001.SZ",
+   "name": "中岩大地",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -12291,7 +12299,7 @@
   {
    "signal_date": "20261015",
    "code": "601579.SH",
-   "name": "601579.SH",
+   "name": "会稽山",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261016",
@@ -12305,7 +12313,7 @@
   {
    "signal_date": "20261016",
    "code": "601579.SH",
-   "name": "601579.SH",
+   "name": "会稽山",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261019",
@@ -12319,7 +12327,7 @@
   {
    "signal_date": "20261019",
    "code": "601579.SH",
-   "name": "601579.SH",
+   "name": "会稽山",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261020",
@@ -12333,7 +12341,7 @@
   {
    "signal_date": "20261020",
    "code": "603001.SH",
-   "name": "603001.SH",
+   "name": "奥康国际",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261021",
@@ -12347,7 +12355,7 @@
   {
    "signal_date": "20261021",
    "code": "600356.SH",
-   "name": "600356.SH",
+   "name": "恒丰纸业",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261022",
@@ -12361,7 +12369,7 @@
   {
    "signal_date": "20261022",
    "code": "000504.SZ",
-   "name": "000504.SZ",
+   "name": "南华生物",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261023",
@@ -12375,7 +12383,7 @@
   {
    "signal_date": "20261023",
    "code": "603755.SH",
-   "name": "603755.SH",
+   "name": "日辰股份",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261026",
@@ -12389,7 +12397,7 @@
   {
    "signal_date": "20261026",
    "code": "603068.SH",
-   "name": "603068.SH",
+   "name": "博通集成",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261027",
@@ -12403,7 +12411,7 @@
   {
    "signal_date": "20261027",
    "code": "002614.SZ",
-   "name": "002614.SZ",
+   "name": "奥佳华",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261028",
@@ -12417,7 +12425,7 @@
   {
    "signal_date": "20261028",
    "code": "002811.SZ",
-   "name": "002811.SZ",
+   "name": "郑中设计",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261029",
@@ -12431,7 +12439,7 @@
   {
    "signal_date": "20261029",
    "code": "603200.SH",
-   "name": "603200.SH",
+   "name": "上海洗霸",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -12456,7 +12464,7 @@
   {
    "signal_date": "20261030",
    "code": "603992.SH",
-   "name": "603992.SH",
+   "name": "松霖科技",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261102",
@@ -12470,7 +12478,7 @@
   {
    "signal_date": "20261102",
    "code": "600285.SH",
-   "name": "600285.SH",
+   "name": "羚锐制药",
    "rank": 1,
    "pool": "fb1",
    "buy_date": "20261103",
@@ -12484,7 +12492,7 @@
   {
    "signal_date": "20261102",
    "code": "605162.SH",
-   "name": "605162.SH",
+   "name": "新中港",
    "rank": 1,
    "pool": "fb2",
    "buy_date": "20261103",
@@ -12498,7 +12506,7 @@
   {
    "signal_date": "20261102",
    "code": "600558.SH",
-   "name": "600558.SH",
+   "name": "大西洋",
    "rank": 1,
    "pool": "fb3",
    "buy_date": "20261103",
@@ -12512,7 +12520,7 @@
   {
    "signal_date": "20261103",
    "code": "605189.SH",
-   "name": "605189.SH",
+   "name": "富春染织",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261104",
@@ -12526,7 +12534,7 @@
   {
    "signal_date": "20261104",
    "code": "600573.SH",
-   "name": "600573.SH",
+   "name": "惠泉啤酒",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261105",
@@ -12540,7 +12548,7 @@
   {
    "signal_date": "20261105",
    "code": "002626.SZ",
-   "name": "002626.SZ",
+   "name": "金达威",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261106",
@@ -12554,7 +12562,7 @@
   {
    "signal_date": "20261105",
    "code": "002484.SZ",
-   "name": "",
+   "name": "江海股份",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -12581,7 +12589,7 @@
   {
    "signal_date": "20261106",
    "code": "603767.SH",
-   "name": "603767.SH",
+   "name": "中马传动",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261109",
@@ -12595,7 +12603,7 @@
   {
    "signal_date": "20261110",
    "code": "600872.SH",
-   "name": "600872.SH",
+   "name": "中炬高新",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261111",
@@ -12609,7 +12617,7 @@
   {
    "signal_date": "20261111",
    "code": "600732.SH",
-   "name": "600732.SH",
+   "name": "爱旭股份",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261112",
@@ -12623,7 +12631,7 @@
   {
    "signal_date": "20261112",
    "code": "002368.SZ",
-   "name": "002368.SZ",
+   "name": "太极股份",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261113",
@@ -12637,7 +12645,7 @@
   {
    "signal_date": "20261113",
    "code": "603341.SH",
-   "name": "603341.SH",
+   "name": "龙旗科技",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261116",
@@ -12651,7 +12659,7 @@
   {
    "signal_date": "20261116",
    "code": "603683.SH",
-   "name": "603683.SH",
+   "name": "晶华新材",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261117",
@@ -12665,7 +12673,7 @@
   {
    "signal_date": "20261117",
    "code": "002275.SZ",
-   "name": "002275.SZ",
+   "name": "桂林三金",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261118",
@@ -12679,7 +12687,7 @@
   {
    "signal_date": "20261118",
    "code": "603286.SH",
-   "name": "603286.SH",
+   "name": "日盈电子",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261119",
@@ -12693,7 +12701,7 @@
   {
    "signal_date": "20261119",
    "code": "603901.SH",
-   "name": "603901.SH",
+   "name": "永创智能",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261120",
@@ -12707,7 +12715,7 @@
   {
    "signal_date": "20261120",
    "code": "000700.SZ",
-   "name": "000700.SZ",
+   "name": "模塑科技",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261123",
@@ -12721,7 +12729,7 @@
   {
    "signal_date": "20261120",
    "code": "605376.SH",
-   "name": "",
+   "name": "博迁新材",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -12748,7 +12756,7 @@
   {
    "signal_date": "20261123",
    "code": "601107.SH",
-   "name": "601107.SH",
+   "name": "四川成渝",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261124",
@@ -12762,7 +12770,7 @@
   {
    "signal_date": "20261124",
    "code": "002867.SZ",
-   "name": "002867.SZ",
+   "name": "周大生",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261125",
@@ -12776,7 +12784,7 @@
   {
    "signal_date": "20261125",
    "code": "600510.SH",
-   "name": "600510.SH",
+   "name": "黑牡丹",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261126",
@@ -12790,7 +12798,7 @@
   {
    "signal_date": "20261126",
    "code": "603345.SH",
-   "name": "603345.SH",
+   "name": "安井食品",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261127",
@@ -12804,7 +12812,7 @@
   {
    "signal_date": "20261127",
    "code": "600499.SH",
-   "name": "600499.SH",
+   "name": "科达制造",
    "rank": 1,
    "pool": "fb1",
    "buy_date": "20261130",
@@ -12818,7 +12826,7 @@
   {
    "signal_date": "20261127",
    "code": "603616.SH",
-   "name": "603616.SH",
+   "name": "韩建河山",
    "rank": 1,
    "pool": "fb2",
    "buy_date": "20261130",
@@ -12832,7 +12840,7 @@
   {
    "signal_date": "20261127",
    "code": "000400.SZ",
-   "name": "000400.SZ",
+   "name": "许继电气",
    "rank": 1,
    "pool": "fb3",
    "buy_date": "20261130",
@@ -12846,7 +12854,7 @@
   {
    "signal_date": "20261130",
    "code": "605599.SH",
-   "name": "605599.SH",
+   "name": "菜百股份",
    "rank": 1,
    "pool": "fb1",
    "buy_date": "20261201",
@@ -12860,7 +12868,7 @@
   {
    "signal_date": "20261130",
    "code": "601811.SH",
-   "name": "601811.SH",
+   "name": "新华文轩",
    "rank": 1,
    "pool": "fb2",
    "buy_date": "20261201",
@@ -12874,7 +12882,7 @@
   {
    "signal_date": "20261130",
    "code": "603898.SH",
-   "name": "603898.SH",
+   "name": "好莱客",
    "rank": 1,
    "pool": "fb3",
    "buy_date": "20261201",
@@ -12888,7 +12896,7 @@
   {
    "signal_date": "20261201",
    "code": "603706.SH",
-   "name": "603706.SH",
+   "name": "东方环宇",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261202",
@@ -12902,7 +12910,7 @@
   {
    "signal_date": "20261202",
    "code": "603236.SH",
-   "name": "603236.SH",
+   "name": "移远通信",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261203",
@@ -12916,7 +12924,7 @@
   {
    "signal_date": "20261203",
    "code": "603706.SH",
-   "name": "603706.SH",
+   "name": "东方环宇",
    "rank": 1,
    "pool": "main",
    "buy_date": "20261204",
@@ -12932,7 +12940,7 @@
   {
    "signal_date": "20230227",
    "code": "002722.SZ",
-   "name": "002722.SZ",
+   "name": "物产金轮",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -12957,7 +12965,7 @@
   {
    "signal_date": "20230303",
    "code": "002882.SZ",
-   "name": "002882.SZ",
+   "name": "金龙羽",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -12982,7 +12990,7 @@
   {
    "signal_date": "20230406",
    "code": "600853.SH",
-   "name": "600853.SH",
+   "name": "龙建股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13007,7 +13015,7 @@
   {
    "signal_date": "20230414",
    "code": "002599.SZ",
-   "name": "002599.SZ",
+   "name": "盛通股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13032,7 +13040,7 @@
   {
    "signal_date": "20230421",
    "code": "002153.SZ",
-   "name": "002153.SZ",
+   "name": "石基信息",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13057,7 +13065,7 @@
   {
    "signal_date": "20230425",
    "code": "000615.SZ",
-   "name": "",
+   "name": "*ST美谷",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -13084,7 +13092,7 @@
   {
    "signal_date": "20230516",
    "code": "603019.SH",
-   "name": "603019.SH",
+   "name": "中科曙光",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13109,7 +13117,7 @@
   {
    "signal_date": "20230529",
    "code": "600165.SH",
-   "name": "",
+   "name": "宁科生物",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -13136,7 +13144,7 @@
   {
    "signal_date": "20230602",
    "code": "600088.SH",
-   "name": "600088.SH",
+   "name": "中视传媒",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13161,7 +13169,7 @@
   {
    "signal_date": "20230614",
    "code": "600310.SH",
-   "name": "600310.SH",
+   "name": "广西能源",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13186,7 +13194,7 @@
   {
    "signal_date": "20230626",
    "code": "601599.SH",
-   "name": "601599.SH",
+   "name": "浙文影业",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13211,7 +13219,7 @@
   {
    "signal_date": "20230705",
    "code": "002599.SZ",
-   "name": "002599.SZ",
+   "name": "盛通股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13236,7 +13244,7 @@
   {
    "signal_date": "20230707",
    "code": "603779.SH",
-   "name": "603779.SH",
+   "name": "威龙股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13261,7 +13269,7 @@
   {
    "signal_date": "20230712",
    "code": "002281.SZ",
-   "name": "002281.SZ",
+   "name": "光迅科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13286,7 +13294,7 @@
   {
    "signal_date": "20230714",
    "code": "003038.SZ",
-   "name": "003038.SZ",
+   "name": "鑫铂股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13311,7 +13319,7 @@
   {
    "signal_date": "20230718",
    "code": "603042.SH",
-   "name": "603042.SH",
+   "name": "华脉科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13336,7 +13344,7 @@
   {
    "signal_date": "20230720",
    "code": "002992.SZ",
-   "name": "002992.SZ",
+   "name": "宝明科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13361,7 +13369,7 @@
   {
    "signal_date": "20230726",
    "code": "002976.SZ",
-   "name": "002976.SZ",
+   "name": "瑞玛精密",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13386,7 +13394,7 @@
   {
    "signal_date": "20230727",
    "code": "002463.SZ",
-   "name": "002463.SZ",
+   "name": "沪电股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13411,7 +13419,7 @@
   {
    "signal_date": "20230804",
    "code": "002211.SZ",
-   "name": "002211.SZ",
+   "name": "ST宏达",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13436,7 +13444,7 @@
   {
    "signal_date": "20230904",
    "code": "603979.SH",
-   "name": "603979.SH",
+   "name": "金诚信",
    "rank": 1,
    "pool": "fb1",
    "strategy": "momentum",
@@ -13461,7 +13469,7 @@
   {
    "signal_date": "20230915",
    "code": "600753.SH",
-   "name": "600753.SH",
+   "name": "ST海钦",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13486,7 +13494,7 @@
   {
    "signal_date": "20231025",
    "code": "002192.SZ",
-   "name": "002192.SZ",
+   "name": "融捷股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13511,7 +13519,7 @@
   {
    "signal_date": "20231031",
    "code": "002514.SZ",
-   "name": "002514.SZ",
+   "name": "*ST宝馨",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13536,7 +13544,7 @@
   {
    "signal_date": "20231102",
    "code": "600839.SH",
-   "name": "600839.SH",
+   "name": "四川长虹",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13561,7 +13569,7 @@
   {
    "signal_date": "20231109",
    "code": "000010.SZ",
-   "name": "000010.SZ",
+   "name": "*ST美丽",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13586,7 +13594,7 @@
   {
    "signal_date": "20231116",
    "code": "600798.SH",
-   "name": "600798.SH",
+   "name": "宁波海运",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13611,7 +13619,7 @@
   {
    "signal_date": "20231122",
    "code": "002387.SZ",
-   "name": "002387.SZ",
+   "name": "维信诺",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13636,7 +13644,7 @@
   {
    "signal_date": "20231124",
    "code": "600114.SH",
-   "name": "600114.SH",
+   "name": "东睦股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13661,7 +13669,7 @@
   {
    "signal_date": "20231129",
    "code": "002181.SZ",
-   "name": "002181.SZ",
+   "name": "粤传媒",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13686,7 +13694,7 @@
   {
    "signal_date": "20231222",
    "code": "603444.SH",
-   "name": "",
+   "name": "吉比特",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -13713,7 +13721,7 @@
   {
    "signal_date": "20240103",
    "code": "601595.SH",
-   "name": "601595.SH",
+   "name": "上海电影",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13738,7 +13746,7 @@
   {
    "signal_date": "20240122",
    "code": "603985.SH",
-   "name": "",
+   "name": "恒润股份",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -13765,7 +13773,7 @@
   {
    "signal_date": "20240129",
    "code": "600844.SH",
-   "name": "600844.SH",
+   "name": "金煤科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13790,7 +13798,7 @@
   {
    "signal_date": "20240207",
    "code": "603363.SH",
-   "name": "",
+   "name": "傲农生物",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -13817,7 +13825,7 @@
   {
    "signal_date": "20240305",
    "code": "000972.SZ",
-   "name": "000972.SZ",
+   "name": "*ST中基",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13842,7 +13850,7 @@
   {
    "signal_date": "20240307",
    "code": "603032.SH",
-   "name": "603032.SH",
+   "name": "德新科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13867,7 +13875,7 @@
   {
    "signal_date": "20240315",
    "code": "600469.SH",
-   "name": "600469.SH",
+   "name": "风神股份",
    "rank": 1,
    "pool": "fb1",
    "strategy": "momentum",
@@ -13892,7 +13900,7 @@
   {
    "signal_date": "20240319",
    "code": "000020.SZ",
-   "name": "000020.SZ",
+   "name": "深华发Ａ",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13917,7 +13925,7 @@
   {
    "signal_date": "20240322",
    "code": "002248.SZ",
-   "name": "002248.SZ",
+   "name": "华东数控",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -13942,7 +13950,7 @@
   {
    "signal_date": "20240328",
    "code": "600458.SH",
-   "name": "600458.SH",
+   "name": "时代新材",
    "rank": 1,
    "pool": "fb1",
    "strategy": "momentum",
@@ -13967,7 +13975,7 @@
   {
    "signal_date": "20240402",
    "code": "002698.SZ",
-   "name": "002698.SZ",
+   "name": "博实股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14017,7 +14025,7 @@
   {
    "signal_date": "20240411",
    "code": "000809.SZ",
-   "name": "",
+   "name": "和展能源",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -14044,7 +14052,7 @@
   {
    "signal_date": "20240415",
    "code": "002141.SZ",
-   "name": "",
+   "name": "贤丰控股",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -14071,7 +14079,7 @@
   {
    "signal_date": "20240430",
    "code": "603876.SH",
-   "name": "603876.SH",
+   "name": "鼎胜新材",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14096,7 +14104,7 @@
   {
    "signal_date": "20240508",
    "code": "000589.SZ",
-   "name": "000589.SZ",
+   "name": "贵州轮胎",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14121,7 +14129,7 @@
   {
    "signal_date": "20240510",
    "code": "603657.SH",
-   "name": "603657.SH",
+   "name": "春光科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14146,7 +14154,7 @@
   {
    "signal_date": "20240514",
    "code": "002984.SZ",
-   "name": "002984.SZ",
+   "name": "森麒麟",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14171,7 +14179,7 @@
   {
    "signal_date": "20240515",
    "code": "002987.SZ",
-   "name": "002987.SZ",
+   "name": "京北方",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14196,7 +14204,7 @@
   {
    "signal_date": "20240516",
    "code": "000504.SZ",
-   "name": "000504.SZ",
+   "name": "南华生物",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14221,7 +14229,7 @@
   {
    "signal_date": "20240521",
    "code": "002712.SZ",
-   "name": "002712.SZ",
+   "name": "思美传媒",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14246,7 +14254,7 @@
   {
    "signal_date": "20240606",
    "code": "002713.SZ",
-   "name": "",
+   "name": "东易日盛",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -14273,7 +14281,7 @@
   {
    "signal_date": "20240621",
    "code": "002640.SZ",
-   "name": "",
+   "name": "跨境通",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -14300,7 +14308,7 @@
   {
    "signal_date": "20240712",
    "code": "002713.SZ",
-   "name": "",
+   "name": "东易日盛",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -14327,7 +14335,7 @@
   {
    "signal_date": "20240731",
    "code": "000886.SZ",
-   "name": "000886.SZ",
+   "name": "海南高速",
    "rank": 1,
    "pool": "fb1",
    "strategy": "momentum",
@@ -14352,7 +14360,7 @@
   {
    "signal_date": "20240805",
    "code": "002806.SZ",
-   "name": "002806.SZ",
+   "name": "华锋股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14377,7 +14385,7 @@
   {
    "signal_date": "20240807",
    "code": "002355.SZ",
-   "name": "002355.SZ",
+   "name": "兴民智通",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14402,7 +14410,7 @@
   {
    "signal_date": "20240809",
    "code": "002982.SZ",
-   "name": "002982.SZ",
+   "name": "湘佳股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14427,7 +14435,7 @@
   {
    "signal_date": "20240813",
    "code": "002717.SZ",
-   "name": "",
+   "name": "*ST岭南",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -14454,7 +14462,7 @@
   {
    "signal_date": "20240904",
    "code": "002405.SZ",
-   "name": "002405.SZ",
+   "name": "四维图新",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14479,7 +14487,7 @@
   {
    "signal_date": "20240924",
    "code": "000652.SZ",
-   "name": "000652.SZ",
+   "name": "泰达股份",
    "rank": 1,
    "pool": "fb1",
    "strategy": "momentum",
@@ -14504,7 +14512,7 @@
   {
    "signal_date": "20240927",
    "code": "002406.SZ",
-   "name": "002406.SZ",
+   "name": "远东传动",
    "rank": 1,
    "pool": "fb1",
    "strategy": "momentum",
@@ -14529,7 +14537,7 @@
   {
    "signal_date": "20241009",
    "code": "600987.SH",
-   "name": "600987.SH",
+   "name": "航民股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14554,7 +14562,7 @@
   {
    "signal_date": "20241011",
    "code": "600358.SH",
-   "name": "600358.SH",
+   "name": "国旅联合",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14579,7 +14587,7 @@
   {
    "signal_date": "20241015",
    "code": "601038.SH",
-   "name": "601038.SH",
+   "name": "一拖股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14604,7 +14612,7 @@
   {
    "signal_date": "20241017",
    "code": "000546.SZ",
-   "name": "000546.SZ",
+   "name": "金圆股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14629,7 +14637,7 @@
   {
    "signal_date": "20241024",
    "code": "002899.SZ",
-   "name": "002899.SZ",
+   "name": "英派斯",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14654,7 +14662,7 @@
   {
    "signal_date": "20241029",
    "code": "002741.SZ",
-   "name": "002741.SZ",
+   "name": "光华科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14679,7 +14687,7 @@
   {
    "signal_date": "20241101",
    "code": "603615.SH",
-   "name": "603615.SH",
+   "name": "茶花股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14704,7 +14712,7 @@
   {
    "signal_date": "20241105",
    "code": "600702.SH",
-   "name": "600702.SH",
+   "name": "舍得酒业",
    "rank": 1,
    "pool": "fb1",
    "strategy": "momentum",
@@ -14729,7 +14737,7 @@
   {
    "signal_date": "20241108",
    "code": "600962.SH",
-   "name": "600962.SH",
+   "name": "国投电子",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14754,7 +14762,7 @@
   {
    "signal_date": "20241112",
    "code": "600463.SH",
-   "name": "600463.SH",
+   "name": "空港股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14779,7 +14787,7 @@
   {
    "signal_date": "20241114",
    "code": "002253.SZ",
-   "name": "002253.SZ",
+   "name": "川大智胜",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14804,7 +14812,7 @@
   {
    "signal_date": "20241118",
    "code": "002272.SZ",
-   "name": "002272.SZ",
+   "name": "川润股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14829,7 +14837,7 @@
   {
    "signal_date": "20241120",
    "code": "600180.SH",
-   "name": "600180.SH",
+   "name": "*ST瑞茂",
    "rank": 1,
    "pool": "fb1",
    "strategy": "momentum",
@@ -14854,7 +14862,7 @@
   {
    "signal_date": "20241122",
    "code": "002513.SZ",
-   "name": "002513.SZ",
+   "name": "蓝丰生化",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14879,7 +14887,7 @@
   {
    "signal_date": "20241126",
    "code": "000536.SZ",
-   "name": "000536.SZ",
+   "name": "华映科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14904,7 +14912,7 @@
   {
    "signal_date": "20241203",
    "code": "603920.SH",
-   "name": "603920.SH",
+   "name": "世运电路",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14929,7 +14937,7 @@
   {
    "signal_date": "20241206",
    "code": "002816.SZ",
-   "name": "002816.SZ",
+   "name": "*ST和科",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14954,7 +14962,7 @@
   {
    "signal_date": "20241209",
    "code": "000973.SZ",
-   "name": "000973.SZ",
+   "name": "佛塑科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -14979,7 +14987,7 @@
   {
    "signal_date": "20241213",
    "code": "600800.SH",
-   "name": "600800.SH",
+   "name": "渤海化学",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15004,7 +15012,7 @@
   {
    "signal_date": "20241217",
    "code": "002095.SZ",
-   "name": "002095.SZ",
+   "name": "生意宝",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15029,7 +15037,7 @@
   {
    "signal_date": "20250103",
    "code": "002583.SZ",
-   "name": "",
+   "name": "海能达",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -15056,7 +15064,7 @@
   {
    "signal_date": "20250120",
    "code": "603200.SH",
-   "name": "603200.SH",
+   "name": "上海洗霸",
    "rank": 1,
    "pool": "fb1",
    "strategy": "momentum",
@@ -15081,7 +15089,7 @@
   {
    "signal_date": "20250123",
    "code": "600714.SH",
-   "name": "600714.SH",
+   "name": "金瑞矿业",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15106,7 +15114,7 @@
   {
    "signal_date": "20250127",
    "code": "002397.SZ",
-   "name": "002397.SZ",
+   "name": "梦洁股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15131,7 +15139,7 @@
   {
    "signal_date": "20250206",
    "code": "600821.SH",
-   "name": "600821.SH",
+   "name": "金开新能",
    "rank": 1,
    "pool": "fb1",
    "strategy": "momentum",
@@ -15156,7 +15164,7 @@
   {
    "signal_date": "20250211",
    "code": "603291.SH",
-   "name": "603291.SH",
+   "name": "联合水务",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15181,7 +15189,7 @@
   {
    "signal_date": "20250213",
    "code": "000063.SZ",
-   "name": "000063.SZ",
+   "name": "中兴通讯",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15206,7 +15214,7 @@
   {
    "signal_date": "20250218",
    "code": "600358.SH",
-   "name": "600358.SH",
+   "name": "国旅联合",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15231,7 +15239,7 @@
   {
    "signal_date": "20250224",
    "code": "603068.SH",
-   "name": "603068.SH",
+   "name": "博通集成",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15256,7 +15264,7 @@
   {
    "signal_date": "20250227",
    "code": "000681.SZ",
-   "name": "000681.SZ",
+   "name": "视觉中国",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15281,7 +15289,7 @@
   {
    "signal_date": "20250303",
    "code": "002354.SZ",
-   "name": "002354.SZ",
+   "name": "天娱数科",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15306,7 +15314,7 @@
   {
    "signal_date": "20250307",
    "code": "002036.SZ",
-   "name": "002036.SZ",
+   "name": "联创电子",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15331,7 +15339,7 @@
   {
    "signal_date": "20250310",
    "code": "603918.SH",
-   "name": "603918.SH",
+   "name": "金桥信息",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15356,7 +15364,7 @@
   {
    "signal_date": "20250313",
    "code": "002779.SZ",
-   "name": "002779.SZ",
+   "name": "中坚科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15381,7 +15389,7 @@
   {
    "signal_date": "20250319",
    "code": "002778.SZ",
-   "name": "002778.SZ",
+   "name": "中晟高科",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15406,7 +15414,7 @@
   {
    "signal_date": "20250325",
    "code": "605100.SH",
-   "name": "605100.SH",
+   "name": "华丰股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15431,7 +15439,7 @@
   {
    "signal_date": "20250328",
    "code": "603716.SH",
-   "name": "603716.SH",
+   "name": "塞力医疗",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15456,7 +15464,7 @@
   {
    "signal_date": "20250403",
    "code": "002196.SZ",
-   "name": "002196.SZ",
+   "name": "方正电机",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15481,7 +15489,7 @@
   {
    "signal_date": "20250407",
    "code": "002693.SZ",
-   "name": "",
+   "name": "双成药业",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -15508,7 +15516,7 @@
   {
    "signal_date": "20250418",
    "code": "600243.SH",
-   "name": "",
+   "name": "*ST海华",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -15535,7 +15543,7 @@
   {
    "signal_date": "20250506",
    "code": "605303.SH",
-   "name": "605303.SH",
+   "name": "园林股份",
    "rank": 1,
    "pool": "fb1",
    "strategy": "momentum",
@@ -15560,7 +15568,7 @@
   {
    "signal_date": "20250509",
    "code": "002042.SZ",
-   "name": "002042.SZ",
+   "name": "华孚时尚",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15585,7 +15593,7 @@
   {
    "signal_date": "20250513",
    "code": "600828.SH",
-   "name": "600828.SH",
+   "name": "茂业商业",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15610,7 +15618,7 @@
   {
    "signal_date": "20250515",
    "code": "603110.SH",
-   "name": "603110.SH",
+   "name": "东方材料",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15635,7 +15643,7 @@
   {
    "signal_date": "20250521",
    "code": "002251.SZ",
-   "name": "002251.SZ",
+   "name": "步步高",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15660,7 +15668,7 @@
   {
    "signal_date": "20250523",
    "code": "002354.SZ",
-   "name": "002354.SZ",
+   "name": "天娱数科",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15685,7 +15693,7 @@
   {
    "signal_date": "20250528",
    "code": "600744.SH",
-   "name": "600744.SH",
+   "name": "华银电力",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15710,7 +15718,7 @@
   {
    "signal_date": "20250530",
    "code": "600592.SH",
-   "name": "600592.SH",
+   "name": "龙溪股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15735,7 +15743,7 @@
   {
    "signal_date": "20250610",
    "code": "603359.SH",
-   "name": "603359.SH",
+   "name": "*ST东珠",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15760,7 +15768,7 @@
   {
    "signal_date": "20250612",
    "code": "603223.SH",
-   "name": "603223.SH",
+   "name": "恒通股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15785,7 +15793,7 @@
   {
    "signal_date": "20250613",
    "code": "600793.SH",
-   "name": "600793.SH",
+   "name": "宜宾纸业",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15810,7 +15818,7 @@
   {
    "signal_date": "20250626",
    "code": "600521.SH",
-   "name": "600521.SH",
+   "name": "华海药业",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15835,7 +15843,7 @@
   {
    "signal_date": "20250701",
    "code": "002181.SZ",
-   "name": "002181.SZ",
+   "name": "粤传媒",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15860,7 +15868,7 @@
   {
    "signal_date": "20250704",
    "code": "603215.SH",
-   "name": "603215.SH",
+   "name": "比依股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15885,7 +15893,7 @@
   {
    "signal_date": "20250715",
    "code": "002805.SZ",
-   "name": "002805.SZ",
+   "name": "丰元股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15910,7 +15918,7 @@
   {
    "signal_date": "20250718",
    "code": "603123.SH",
-   "name": "603123.SH",
+   "name": "翠微股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15935,7 +15943,7 @@
   {
    "signal_date": "20250723",
    "code": "002263.SZ",
-   "name": "002263.SZ",
+   "name": "大东南",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15960,7 +15968,7 @@
   {
    "signal_date": "20250725",
    "code": "600644.SH",
-   "name": "600644.SH",
+   "name": "乐山电力",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -15985,7 +15993,7 @@
   {
    "signal_date": "20250730",
    "code": "002721.SZ",
-   "name": "002721.SZ",
+   "name": "金一文化",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16010,7 +16018,7 @@
   {
    "signal_date": "20250801",
    "code": "002951.SZ",
-   "name": "002951.SZ",
+   "name": "金时科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16035,7 +16043,7 @@
   {
    "signal_date": "20250807",
    "code": "000880.SZ",
-   "name": "000880.SZ",
+   "name": "潍柴重机",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16060,7 +16068,7 @@
   {
    "signal_date": "20250814",
    "code": "002775.SZ",
-   "name": "002775.SZ",
+   "name": "文科股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16085,7 +16093,7 @@
   {
    "signal_date": "20250819",
    "code": "601595.SH",
-   "name": "601595.SH",
+   "name": "上海电影",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16110,7 +16118,7 @@
   {
    "signal_date": "20250821",
    "code": "601089.SH",
-   "name": "601089.SH",
+   "name": "福元医药",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16135,7 +16143,7 @@
   {
    "signal_date": "20250827",
    "code": "002775.SZ",
-   "name": "002775.SZ",
+   "name": "文科股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16160,7 +16168,7 @@
   {
    "signal_date": "20250829",
    "code": "603161.SH",
-   "name": "603161.SH",
+   "name": "科华控股",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16185,7 +16193,7 @@
   {
    "signal_date": "20250904",
    "code": "002536.SZ",
-   "name": "002536.SZ",
+   "name": "飞龙股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16210,7 +16218,7 @@
   {
    "signal_date": "20250909",
    "code": "002052.SZ",
-   "name": "002052.SZ",
+   "name": "同洲电子",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16235,7 +16243,7 @@
   {
    "signal_date": "20250910",
    "code": "600637.SH",
-   "name": "600637.SH",
+   "name": "东方明珠",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16260,7 +16268,7 @@
   {
    "signal_date": "20250912",
    "code": "002871.SZ",
-   "name": "002871.SZ",
+   "name": "伟隆股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16285,7 +16293,7 @@
   {
    "signal_date": "20250917",
    "code": "603177.SH",
-   "name": "603177.SH",
+   "name": "德创环保",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16310,7 +16318,7 @@
   {
    "signal_date": "20250919",
    "code": "002600.SZ",
-   "name": "002600.SZ",
+   "name": "领益智造",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16335,7 +16343,7 @@
   {
    "signal_date": "20250923",
    "code": "002251.SZ",
-   "name": "002251.SZ",
+   "name": "步步高",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16360,7 +16368,7 @@
   {
    "signal_date": "20250926",
    "code": "002905.SZ",
-   "name": "002905.SZ",
+   "name": "金逸影视",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16385,7 +16393,7 @@
   {
    "signal_date": "20250930",
    "code": "002968.SZ",
-   "name": "002968.SZ",
+   "name": "新大正",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16410,7 +16418,7 @@
   {
    "signal_date": "20251010",
    "code": "603127.SH",
-   "name": "603127.SH",
+   "name": "昭衍新药",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16435,7 +16443,7 @@
   {
    "signal_date": "20251014",
    "code": "002335.SZ",
-   "name": "002335.SZ",
+   "name": "科华数据",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16460,7 +16468,7 @@
   {
    "signal_date": "20251022",
    "code": "002295.SZ",
-   "name": "002295.SZ",
+   "name": "精艺股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16485,7 +16493,7 @@
   {
    "signal_date": "20251024",
    "code": "605055.SH",
-   "name": "605055.SH",
+   "name": "迎丰股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16510,7 +16518,7 @@
   {
    "signal_date": "20251028",
    "code": "000506.SZ",
-   "name": "000506.SZ",
+   "name": "招金黄金",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16535,7 +16543,7 @@
   {
    "signal_date": "20251030",
    "code": "600629.SH",
-   "name": "600629.SH",
+   "name": "华建集团",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16560,7 +16568,7 @@
   {
    "signal_date": "20251104",
    "code": "600711.SH",
-   "name": "600711.SH",
+   "name": "盛屯矿业",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16585,7 +16593,7 @@
   {
    "signal_date": "20251106",
    "code": "603903.SH",
-   "name": "603903.SH",
+   "name": "中持股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16610,7 +16618,7 @@
   {
    "signal_date": "20251112",
    "code": "002320.SZ",
-   "name": "002320.SZ",
+   "name": "海峡股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16635,7 +16643,7 @@
   {
    "signal_date": "20251114",
    "code": "600601.SH",
-   "name": "600601.SH",
+   "name": "方正科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16660,7 +16668,7 @@
   {
    "signal_date": "20251120",
    "code": "002160.SZ",
-   "name": "002160.SZ",
+   "name": "常铝股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16685,7 +16693,7 @@
   {
    "signal_date": "20251209",
    "code": "000695.SZ",
-   "name": "000695.SZ",
+   "name": "滨海能源",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16710,7 +16718,7 @@
   {
    "signal_date": "20251218",
    "code": "603327.SH",
-   "name": "603327.SH",
+   "name": "福蓉科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16735,7 +16743,7 @@
   {
    "signal_date": "20251222",
    "code": "603815.SH",
-   "name": "",
+   "name": "交建股份",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -16762,7 +16770,7 @@
   {
    "signal_date": "20251223",
    "code": "600868.SH",
-   "name": "600868.SH",
+   "name": "梅雁吉祥",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16787,7 +16795,7 @@
   {
    "signal_date": "20251225",
    "code": "000735.SZ",
-   "name": "000735.SZ",
+   "name": "罗牛山",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16812,7 +16820,7 @@
   {
    "signal_date": "20251229",
    "code": "001330.SZ",
-   "name": "001330.SZ",
+   "name": "博纳影业",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16837,7 +16845,7 @@
   {
    "signal_date": "20260106",
    "code": "001359.SZ",
-   "name": "001359.SZ",
+   "name": "平安电工",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16862,7 +16870,7 @@
   {
    "signal_date": "20260108",
    "code": "601869.SH",
-   "name": "601869.SH",
+   "name": "长飞光纤",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16887,7 +16895,7 @@
   {
    "signal_date": "20260113",
    "code": "002536.SZ",
-   "name": "002536.SZ",
+   "name": "飞龙股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16912,7 +16920,7 @@
   {
    "signal_date": "20260116",
    "code": "600537.SH",
-   "name": "",
+   "name": "*ST亿晶",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -16939,7 +16947,7 @@
   {
    "signal_date": "20260119",
    "code": "603696.SH",
-   "name": "603696.SH",
+   "name": "安记食品",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16964,7 +16972,7 @@
   {
    "signal_date": "20260121",
    "code": "603698.SH",
-   "name": "603698.SH",
+   "name": "航天工程",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -16989,7 +16997,7 @@
   {
    "signal_date": "20260126",
    "code": "600775.SH",
-   "name": "600775.SH",
+   "name": "南京熊猫",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17014,7 +17022,7 @@
   {
    "signal_date": "20260128",
    "code": "002465.SZ",
-   "name": "002465.SZ",
+   "name": "海格通信",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17039,7 +17047,7 @@
   {
    "signal_date": "20260202",
    "code": "002428.SZ",
-   "name": "002428.SZ",
+   "name": "云南锗业",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17064,7 +17072,7 @@
   {
    "signal_date": "20260205",
    "code": "603090.SH",
-   "name": "603090.SH",
+   "name": "宏盛股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17089,7 +17097,7 @@
   {
    "signal_date": "20260210",
    "code": "000603.SZ",
-   "name": "000603.SZ",
+   "name": "盛达资源",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17114,7 +17122,7 @@
   {
    "signal_date": "20260213",
    "code": "000603.SZ",
-   "name": "000603.SZ",
+   "name": "盛达资源",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17139,7 +17147,7 @@
   {
    "signal_date": "20260226",
    "code": "000995.SZ",
-   "name": "000995.SZ",
+   "name": "皇台酒业",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17164,7 +17172,7 @@
   {
    "signal_date": "20260227",
    "code": "605287.SH",
-   "name": "605287.SH",
+   "name": "德才股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17189,7 +17197,7 @@
   {
    "signal_date": "20260306",
    "code": "002009.SZ",
-   "name": "002009.SZ",
+   "name": "天奇股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17214,7 +17222,7 @@
   {
    "signal_date": "20260309",
    "code": "605033.SH",
-   "name": "605033.SH",
+   "name": "美邦股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17239,7 +17247,7 @@
   {
    "signal_date": "20260311",
    "code": "600331.SH",
-   "name": "600331.SH",
+   "name": "宏达股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17264,7 +17272,7 @@
   {
    "signal_date": "20260414",
    "code": "000876.SZ",
-   "name": "000876.SZ",
+   "name": "新希望",
    "rank": 1,
    "pool": "fb1",
    "strategy": "momentum",
@@ -17289,7 +17297,7 @@
   {
    "signal_date": "20260421",
    "code": "002729.SZ",
-   "name": "002729.SZ",
+   "name": "好利科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17314,7 +17322,7 @@
   {
    "signal_date": "20260423",
    "code": "002370.SZ",
-   "name": "002370.SZ",
+   "name": "亚太药业",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17339,7 +17347,7 @@
   {
    "signal_date": "20260428",
    "code": "605162.SH",
-   "name": "605162.SH",
+   "name": "新中港",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17364,7 +17372,7 @@
   {
    "signal_date": "20260430",
    "code": "600654.SH",
-   "name": "600654.SH",
+   "name": "中安科",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17389,7 +17397,7 @@
   {
    "signal_date": "20260508",
    "code": "603659.SH",
-   "name": "603659.SH",
+   "name": "璞泰来",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17414,7 +17422,7 @@
   {
    "signal_date": "20260512",
    "code": "002940.SZ",
-   "name": "002940.SZ",
+   "name": "昂利康",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17439,7 +17447,7 @@
   {
    "signal_date": "20260514",
    "code": "600510.SH",
-   "name": "600510.SH",
+   "name": "黑牡丹",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17464,7 +17472,7 @@
   {
    "signal_date": "20260605",
    "code": "002885.SZ",
-   "name": "002885.SZ",
+   "name": "京泉华",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17489,7 +17497,7 @@
   {
    "signal_date": "20260616",
    "code": "000603.SZ",
-   "name": "",
+   "name": "盛达资源",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -17516,7 +17524,7 @@
   {
    "signal_date": "20260701",
    "code": "002585.SZ",
-   "name": "002585.SZ",
+   "name": "双星新材",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17541,7 +17549,7 @@
   {
    "signal_date": "20260710",
    "code": "600961.SH",
-   "name": "600961.SH",
+   "name": "株冶集团",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17566,7 +17574,7 @@
   {
    "signal_date": "20260730",
    "code": "002841.SZ",
-   "name": "002841.SZ",
+   "name": "视源股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17591,7 +17599,7 @@
   {
    "signal_date": "20260805",
    "code": "600650.SH",
-   "name": "600650.SH",
+   "name": "锦江在线",
    "rank": 1,
    "pool": "fb1",
    "strategy": "momentum",
@@ -17616,7 +17624,7 @@
   {
    "signal_date": "20260811",
    "code": "600486.SH",
-   "name": "600486.SH",
+   "name": "扬农化工",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17641,7 +17649,7 @@
   {
    "signal_date": "20260813",
    "code": "002545.SZ",
-   "name": "002545.SZ",
+   "name": "东方铁塔",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17666,7 +17674,7 @@
   {
    "signal_date": "20260818",
    "code": "000820.SZ",
-   "name": "000820.SZ",
+   "name": "ST节能",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17691,7 +17699,7 @@
   {
    "signal_date": "20260820",
    "code": "002703.SZ",
-   "name": "002703.SZ",
+   "name": "浙江世宝",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17716,7 +17724,7 @@
   {
    "signal_date": "20260824",
    "code": "002131.SZ",
-   "name": "002131.SZ",
+   "name": "利欧股份",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17741,7 +17749,7 @@
   {
    "signal_date": "20260828",
    "code": "002674.SZ",
-   "name": "002674.SZ",
+   "name": "兴业科技",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17766,7 +17774,7 @@
   {
    "signal_date": "20260901",
    "code": "603124.SH",
-   "name": "603124.SH",
+   "name": "江南新材",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17791,7 +17799,7 @@
   {
    "signal_date": "20260903",
    "code": "002589.SZ",
-   "name": "002589.SZ",
+   "name": "瑞康医药",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17816,7 +17824,7 @@
   {
    "signal_date": "20260909",
    "code": "002655.SZ",
-   "name": "002655.SZ",
+   "name": "共达电声",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17841,7 +17849,7 @@
   {
    "signal_date": "20261012",
    "code": "603328.SH",
-   "name": "603328.SH",
+   "name": "依顿电子",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17866,7 +17874,7 @@
   {
    "signal_date": "20261014",
    "code": "003001.SZ",
-   "name": "003001.SZ",
+   "name": "中岩大地",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17891,7 +17899,7 @@
   {
    "signal_date": "20261029",
    "code": "603200.SH",
-   "name": "603200.SH",
+   "name": "上海洗霸",
    "rank": 1,
    "pool": "main",
    "strategy": "dip",
@@ -17916,7 +17924,7 @@
   {
    "signal_date": "20261105",
    "code": "002484.SZ",
-   "name": "",
+   "name": "江海股份",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -17943,7 +17951,7 @@
   {
    "signal_date": "20261120",
    "code": "605376.SH",
-   "name": "",
+   "name": "博迁新材",
    "rank": null,
    "pool": "fill",
    "strategy": "dip",
@@ -17966,6 +17974,18 @@
    "_fillin": true,
    "fill_path": "破位",
    "fill_rk": 1
+  }
+ ],
+ "open_positions": [
+  {
+   "signal_date": "20261204",
+   "code": "603286.SH",
+   "name": "日盈电子",
+   "buy_date": "20261207",
+   "buy_px": 50.91999816894531,
+   "cost_pct": 40.3,
+   "last_px": 50.060001373291016,
+   "unrealized_pct": -1.69
   }
  ],
  "monthly": [
@@ -18271,7 +18291,7 @@
   },
   {
    "month": "202612",
-   "ret_pct": 0.02
+   "ret_pct": -0.66
   }
  ]
 }
