@@ -19,13 +19,16 @@ from matplotlib import font_manager as fm
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-for p in ["/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-          "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"]:
+_CJK_TTF = "/tmp/NotoSansCJK.ttf"
+if not os.path.exists(_CJK_TTF):
     try:
-        fm.fontManager.addfont(p)
+        from fontTools.ttLib import TTCollection
+        TTCollection("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc").fonts[0].save(_CJK_TTF)
     except Exception:
         pass
-plt.rcParams["font.sans-serif"] = ["Noto Sans CJK SC", "Noto Serif CJK SC", "DejaVu Sans"]
+if os.path.exists(_CJK_TTF):
+    fm.fontManager.addfont(_CJK_TTF)
+plt.rcParams["font.sans-serif"] = ["Noto Sans CJK JP", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
 
