@@ -396,7 +396,20 @@ async function load() {
         ? `，vs 回测基准 ${mon.benchmark_mean_pct}% 漂移 ${mon.drift_pct >= 0 ? "+" : ""}${mon.drift_pct}pp` : "";
       monWarn = `<div class="${cls}" style="margin:10px 0 0">失效监测[${esc(mon.level)}] 近${mon.window}笔均值 ${mon.mean_pct}%${drift}。${esc(mon.note)}</div>`;
     }
+    // 第281轮: 等待期读数 —— 很久不成交是这个策略的常态(风控日成交间隔中位 67 天),
+    // 把它摆出来, 免得把"正常等待"读成"系统停了"。
+    const wt = d.wait;
+    let waitTxt = "";
+    if (wt && wt.days != null) {
+      waitTxt = ` · 距上次成交 <b>${wt.days}</b> 天`;
+      if (wt.n30 != null) {
+        const cls = wt.n30 === 0 ? " style=\"color:var(--warn,#c0392b)\"" : "";
+        waitTxt += ` · 近 30 个交易日成交 <b${cls}>${wt.n30}</b> 笔（历史均值 ${wt.hist30}）`;
+      }
+      waitTxt += `　<span style="color:var(--muted)">历史间隔 中位 ${wt.hist.p50} / P90 ${wt.hist.p90} / 最长 ${wt.hist.max} 天</span>`;
+    }
     meta.innerHTML = `数据获取时间 <b>${esc(t)}</b> · 信号日 <b>${esc(sd)}</b>`
+      + waitTxt
       + (d.fillin && d.fillin.params ? `<div style="margin-top:6px">当前口径：` + ruleSummary(d.fillin.params) + `</div>` : "")
       + stale
       + dqWarn

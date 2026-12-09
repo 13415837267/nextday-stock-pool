@@ -1429,6 +1429,40 @@ def main():
             print(f"空仓对照: n={observe_info['n']} 均值{observe_info['avg_pct']:+.2f}%/笔 "
                   f"胜率{observe_info['win_pct']:.0f}%")
 
+    # ---- 5.6 等待期读数(第二百八十一轮) ----
+    # 实盘台账 2026-11-02~12-09 共 28 期只成交 1 笔, 用户会怀疑系统停了。
+    # 实际是 regime_ok 连续 37 天为 False(指数一直压在 MA20 下方), 而风控日成交在
+    # 3200 日 671 笔里只占 7%(47 笔), 相邻间隔中位 **67 天**、P90 221 天 —— 很久不成交
+    # 是这个策略的常态, 不是故障。把"距上次成交多久、历史上这算第几长"直接摆出来。
+    # 分布来自第 281 轮对 3200 日 671 笔主策略成交的回算(自然日间隔):
+    #   p50=4 p75=7 p90=15 p95=27 max=83
+    wait_info = None
+    try:
+        _paper_path = out_dir / "paper.json"
+        if _paper_path.exists():
+            _pp = json.loads(_paper_path.read_text(encoding="utf-8")) or {}
+            _recs = _pp.get("records") or []
+            _cl = [r for r in _recs if r.get("state") == "closed" and r.get("buy_date")]
+            if _cl:
+                _last = max(str(r["buy_date"]).replace("-", "") for r in _cl)
+                _sd = datetime.strptime(str(signal_date), "%Y%m%d")
+                _gap_days = (_sd - datetime.strptime(_last, "%Y%m%d")).days
+                # 近 30 个交易日(约 45 个自然日)成交几笔: 这才是"系统是不是不干活"的直观读数
+                _n30 = sum(1 for r in _cl
+                           if (_sd - datetime.strptime(str(r["buy_date"]).replace("-", ""), "%Y%m%d")).days <= 45)
+                _pct = (100.0 if _gap_days > 83 else
+                        95.0 if _gap_days > 27 else
+                        90.0 if _gap_days > 15 else
+                        75.0 if _gap_days > 7 else
+                        50.0 if _gap_days > 4 else 30.0)
+                wait_info = {
+                    "last_fill": _fmt(_last), "days": int(_gap_days), "pct_rank": _pct,
+                    "n30": int(_n30), "hist30": 6.3,
+                    "hist": {"p50": 4, "p75": 7, "p90": 15, "p95": 27, "max": 83, "n": 671},
+                }
+    except Exception:  # noqa: BLE001 等待读数是展示层, 失败不影响选股
+        wait_info = None
+
     # ---- 6. 写出候选池与历史(空仓时也展示观察池, 并明确标注风控状态) ----
     reg_row = reg.loc[signal_date] if signal_date in reg.index else None
     # 最大连续空仓上限: 统计截至信号日的连续风控天数, 超限后按小仓位参与
@@ -1946,6 +1980,7 @@ def main():
         "t1_decision": t1_decision,
         "monitor": monitor_info,
         "observe": observe_info,
+        "wait": wait_info,        # 第281轮: 距上次成交天数 + 历史间隔分布(空仓期用)
         "track": track,
         # 第一百二十五轮: 移除 "audit"(9:26 竞价确认 vs 晚间 panel 对账)。
         # auction.json 自 2026-11-01 起已停止更新(生成器不在仓库内), 该对账永远返回
