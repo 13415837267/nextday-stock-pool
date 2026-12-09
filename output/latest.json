@@ -88,7 +88,9 @@
    }
   ],
   "n_accept": 0,
-  "n_break": 1
+  "n_break": 1,
+  "bought": false,
+  "planned_pos_pct": 0.0
  },
  "capacity": {
   "code": "603898.SH",
