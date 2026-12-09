@@ -6,6 +6,40 @@
  },
  "records": [
   {
+   "publish_date": "2026-12-09",
+   "buy_date": "2026-12-10",
+   "sell_date": "2026-12-11",
+   "regime_ok": false,
+   "picks": [
+    {
+     "code": "603898.SH",
+     "name": "好莱客",
+     "close": 13.75,
+     "pct": -3.58,
+     "reasons": "回调-3.6%、量比0.57(缩量)、20日动量7%、乖离-3.1%、换手2.1%、次日竞价深低开承接",
+     "pa": {
+      "structure": "前波段低点 12.60（现价高 9.1%）",
+      "effort": "涨日量/跌日量 1.28（需求占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 2 次（突破被接受）",
+      "retain": "收盘在 20 日区间 38% 处",
+      "relative": "20日相对强弱 17.3pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 13.66（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 12.60",
+      "falsify_price": 13.66,
+      "structure_price": 12.6,
+      "ud_vol20": 1.28,
+      "reject10": 0,
+      "accept10": 2,
+      "rng_pos20": 0.383,
+      "rs20": 17.32
+     },
+     "pool": "main",
+     "strategy_cn": "主力·趋势缩量回调"
+    }
+   ],
+   "status": "待结算",
+   "config_fp": "282132469c3e"
+  },
+  {
    "publish_date": "2026-12-08",
    "buy_date": "2026-12-09",
    "sell_date": "2026-12-10",
@@ -37,7 +71,10 @@
     }
    ],
    "status": "待结算",
-   "config_fp": "180ce783fcf5"
+   "config_fp": "180ce783fcf5",
+   "skip_chain": [
+    "第1名 好莱客: 缺口-0.8%未达承接线-2.5%"
+   ]
   },
   {
    "publish_date": "2026-12-07",
@@ -70,10 +107,13 @@
      "strategy_cn": "主力·趋势缩量回调"
     }
    ],
-   "status": "待结算",
+   "status": "无成交",
    "config_fp": "180ce783fcf5",
    "skip_chain": [
     "第1名 城地香江: 缺口-0.5%未达承接线-2.5%"
+   ],
+   "skipped_codes": [
+    "603887.SH"
    ]
   },
   {
