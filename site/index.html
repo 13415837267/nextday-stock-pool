@@ -318,17 +318,25 @@ function reviewCard(r) {
     </tr>`;
   }).join("");
   const nb = r.n_break || 0;
-  const note = nb > 0
+  // 第二百八十一轮: 区分"昨天真的买了"与"昨天系统判定不做"。
+  // r.bought === false 表示昨日仓位是 0(池深不足/风控), 没有持仓可卖 ——
+  // 此时再说"别在明天开盘割"会误导。旧数据没有 bought 字段(undefined)时保持原文案。
+  const bought = r.bought !== false;
+  const holdNote = nb > 0
     ? `破位 ${nb} 只：承接已失败，但<b>别在明天开盘割</b> —— 这类票 T+2 日内平均 +0.85%（57% 上涨），开盘卖比收盘卖低 0.81pp，按计划收盘走。`
     : `无破位。接受组是右尾所在（实测 +8.14%/胜率 95%），按计划持有到收盘。`;
+  const posTxt = (r.planned_pos_pct == null) ? "0%" : (r.planned_pos_pct + "%");
+  const skipNote = `昨日系统判定仓位 ${posTxt}，<b>没有买入</b>，这里只是把这只票的 T+1 结构补完：`
+    + (nb > 0 ? `收盘跌破前日最低（承接失败）。` : `收盘收在前日区间内或上方。`)
+    + ` 它不影响今天的任何决定。`;
   return `
   <div class="card">
-    <div class="block-title" style="margin-top:0">持仓复核 · 买入日 ${esc(fmtDate(r.buy_date))}</div>
+    <div class="block-title" style="margin-top:0">${bought ? "持仓复核 · 买入日 " + esc(fmtDate(r.buy_date)) : "昨日候选复核 · 未买入（" + esc(fmtDate(r.buy_date)) + "）"}</div>
     <table class="ctable">
       <thead><tr><th>股票</th><th>当日</th><th>结构</th><th>前日区间</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
-    <div style="color:var(--muted);font-size:12px;margin-top:8px">${note}</div>
+    <div style="color:var(--muted);font-size:12px;margin-top:8px">${bought ? holdNote : skipNote}</div>
   </div>`;
 }
 

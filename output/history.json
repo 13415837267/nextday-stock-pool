@@ -37,7 +37,10 @@
     }
    ],
    "status": "待结算",
-   "config_fp": "282132469c3e"
+   "config_fp": "282132469c3e",
+   "allow_buy": true,
+   "position_pct": 0.0,
+   "pool_n": 8
   },
   {
    "publish_date": "2026-12-08",

@@ -1898,9 +1898,16 @@ def main():
                     "state": _st,
                 })
             if _items:
+                # 第二百八十一轮: 复核卡原先默认"昨日已买入", 但系统判定不做(仓位 0)时
+                # 根本没买 —— 2026-12-08/09 连续两期第 1 名都是好莱客, 两期仓位都是 0
+                # (池深 8 只 + 风控连续第 10 日), 页面却写"昨日已买入", 读者会以为持仓被套。
+                # position_pct 从第 281 轮起写入 history; 旧记录为 None -> 保持原文案(未知)。
+                _pos_prev = _prev.get("position_pct")
                 _review = {
                     "publish_date": _prev.get("publish_date", ""),
                     "buy_date": _prev.get("buy_date", ""),
+                    "bought": (None if _pos_prev is None else bool(float(_pos_prev) > 0)),
+                    "planned_pos_pct": (None if _pos_prev is None else round(float(_pos_prev), 1)),
                     "items": _items,
                     "n_accept": sum(1 for x in _items if x["state"] == "accept"),
                     "n_break": sum(1 for x in _items if x["state"] == "break"),
@@ -1957,6 +1964,13 @@ def main():
         "buy_date": _fmt(buy_d) if buy_d else "",
         "sell_date": _fmt(sell_d) if sell_d else "",
         "regime_ok": regime_info["ok"],
+        # 第二百八十一轮: 记住"这一期到底让不让买、让买多少"。
+        # 复核卡要靠它区分"昨日已买入、今天破位"与"昨日系统判定不做、今天只是复盘",
+        # 两者在页面上的含义完全不同(后者没有持仓可卖)。
+        "allow_buy": bool((t1_decision or {}).get("allow_buy")),
+        "position_pct": (round(float((t1_decision or {}).get("position_pct") or 0.0), 1)
+                         if (t1_decision or {}).get("allow_buy") else 0.0),
+        "pool_n": (t1_decision or {}).get("pool_n"),
         "picks": [{"code": p["code"], "name": p["name"], "close": p["close"],
                    "pct": p["pct"], "reasons": p["reasons"],
                    "pa": p.get("pa"),
