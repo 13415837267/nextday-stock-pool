@@ -2,7 +2,7 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-09 14:48:42",
+  "updated": "2026-12-09 15:18:37",
   "n": 27
  },
  "records": [
@@ -745,26 +745,26 @@
    "floor_pct": null,
    "condition": "恐慌型波动日(高波动+市场20日下跌): 全额空仓, 不参与任何买入; 另: 首选评分 0.65 < 门槛 1(横截面 z 分), 即使风控解除也不参与",
    "fallbacks": [],
-   "state": "planned",
+   "state": "void",
    "recorded_at": "2026-12-08 15:46:23",
    "buy_px": null,
    "sell_px": null,
-   "gap_pct": null,
+   "gap_pct": -0.771,
    "ret_gross_pct": null,
    "ret_net_pct": null,
    "weighted_pct": null,
    "exec": null,
-   "note": ""
+   "note": "风控未触发(缺口 -0.77% 未达 None%), 按规则空仓"
   }
  ],
  "stats": {
   "n_signal": 27,
   "n_closed": 1,
   "n_holding": 0,
-  "n_planned": 1,
-  "n_void": 25,
+  "n_planned": 0,
+  "n_void": 26,
   "void_reasons": {
-   "风控未触发": 24,
+   "风控未触发": 25,
    "信号日决策为不买": 1
   },
   "win_pct": 100.0,
