@@ -924,6 +924,7 @@ def main():
     # 那个条件会让"数据尚未出全的早槽"(如 16:00 主槽)反复重算上一交易日, 白烧 runner 且可能
     # 用旧数据刷新 output。数据没出全时这里直接跳过, 交给后续重试槽; 数据出全后自然放行。
     _latest_path = ROOT / "output" / "latest.json"
+    _prev: dict = {}
     _prev_sig = ""
     _prev_fp = ""
     if _latest_path.exists():
@@ -932,19 +933,19 @@ def main():
             _prev_sig = str(_prev.get("signal_date") or "")
             _prev_fp = str(_prev.get("config_fp") or "")
         except Exception:  # noqa: BLE001 latest.json损坏时视为未处理, 正常重算
-            _prev_sig, _prev_fp = "", ""
+            _prev, _prev_sig, _prev_fp = {}, "", ""
     # 口径指纹: 选股/执行的关键参数一变, 同一信号日也必须重算 —— 否则改完策略后,
     # 幂等闸门会以"这天已处理过"为由继续展示旧口径的结果, 三端静默不一致。
     _fp = _config_fp(cfg)
     if _prev_sig == _fmt(signal_date) and _prev_fp == _fp:
-        # 第一百四十八轮: 幂等跳过时仍刷新 update_time —— 数据内容不变不重算,
-        # 但"更新于"时间戳应反映最近一次检查(北京时间), 否则多次手动触发后页面时间停在首跑时刻
-        try:
-            _prev["update_time"] = datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M:%S")
-            _latest_path.write_text(json.dumps(_prev, ensure_ascii=False, indent=2), encoding="utf-8")
-        except Exception:  # noqa: BLE001 时间戳刷新失败不影响幂等语义
-            pass
-        print(f"信号日{_fmt(signal_date)}已处理过(latest.json一致, 口径{_fp}), 幂等跳过(仅刷新更新时间戳)")
+        # 第二百八十一轮: 幂等跳过时**不再回写 latest.json**。
+        # 第一百四十八轮曾在这里刷新 update_time(本意是让页面显示"系统刚检查过")。
+        # 实测代价(2026-12-08 数据): GitHub schedule 槽位被队列整体延迟约 8.9 小时,
+        # 16:07 槽实际次日 01:00 执行、20:07 槽次日 04:20 执行 —— 这些空转槽每次都把
+        # update_time 刷成"次日凌晨", 于是页面显示的"更新于"从当天 16:25 一路漂到次日 07:28,
+        # 看起来像"数据到次日早上才出", 实际数据当天下午就已落库。
+        # update_time 的语义应严格是"这份数据的产出时刻", 检查时刻不写进数据文件。
+        print(f"信号日{_fmt(signal_date)}已处理过(latest.json一致, 口径{_fp}), 幂等跳过")
         return
     if _prev_sig == _fmt(signal_date):
         print(f"信号日{_fmt(signal_date)}已处理过但口径已变更({_prev_fp or '无'}→{_fp}), 按新口径重算")
@@ -1771,6 +1772,27 @@ def main():
                               f"{int(fp.get('deep_skip') or 0) + int(fp['deep_rank_max'])} 层，"
                               f"开盘跌 {fp['deep_lo']}%~{fp['deep_hi']}% 就买")),
                 }
+                # 第二百八十一轮: 把"名单较上期换了几只"显式写出来。
+                # 补位名单按"9 个窗口距高点跌幅"排名, 长期阴跌股会连续多日在榜(实测最近 10 个
+                # 信号日: 利通电子 6 天、泰坦股份/淳中科技各 5 天, 相邻两日重叠 1.3/3)。名单每天
+                # 都在变(完全相同的只有 1/9), 但读者只看到一屏静态三行, 合理反应就是
+                # "这模块是不是卡住了"。变化写进数据后, 页面能直接说"换入谁、换出谁"。
+                try:
+                    _pfill = (_prev.get("fillin") or {}) if isinstance(_prev, dict) else {}
+                    _plist = _pfill.get("cands") or []
+                    _pc = [str(x.get("code")) for x in _plist if x.get("code")]
+                    _pname = {str(x.get("code")): x.get("name") for x in _plist}
+                    _cc = [c["code"] for c in _cands]
+                    fill_info["diff"] = {
+                        "prev_sig": str(_prev.get("signal_date") or ""),
+                        "in": [{"code": c["code"], "name": c["name"]} for c in _cands
+                               if c["code"] not in _pc],
+                        "out": [{"code": x, "name": _pname.get(x) or names.get(x, "")}
+                                for x in _pc if x not in _cc],
+                        "same": bool(_pc) and _pc == _cc,
+                    }
+                except Exception:  # noqa: BLE001 变化对比是展示层, 失败不影响名单
+                    pass
         except Exception as _e:      # noqa: BLE001  补位失败不能拖垮主流程
             fill_info = {"enabled": True, "error": f"{type(_e).__name__}: {_e}"}
 

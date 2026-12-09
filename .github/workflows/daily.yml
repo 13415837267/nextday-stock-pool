@@ -3,23 +3,24 @@ name: 每日选股更新
 
 on:
   schedule:
-    # 主槽定在北京 16:07(收盘后 1 小时, 尽早出结果), 其后为补数据槽。
-    # 注意: 16:07 时数据源当日全市场行情未必已出全, daily_run 会解析到"上一交易日"并因
-    # latest.json 一致而幂等跳过(不产错数据也不空转失败), 由 16:37/17:17/18:47/20:07 槽在数据
-    # 出全后自动补上 —— 因此主槽提前到 16:07 是安全的, 但真正落地时间取决于数据源发布时刻。
-    # 每日(含周末)触发: 周末若无新数据会幂等跳过; 保留周末槽是为了兜住上周五延迟/失败未跑的情况。
-    # GitHub schedule 是排队触发, 高峰期延迟可达数小时, 故用多槽覆盖同一时间窗, 由幂等守卫收敛。
+    # ── 第二百八十一轮: 槽位从 6 个减到 4 个, 并把"重试"从调度层搬进 job 内 ──
+    # 实测(2026-12-05~12-08): GitHub 的 schedule 队列对本仓库整体延迟约 8.9 小时,
+    # 且槽位相对间隔原样保留 —— 16:07 槽次日 01:00 执行、16:37 槽 01:26、17:17 槽 01:49、
+    # 18:47 槽 02:52、20:07 槽 04:20、次日 06:07 槽 07:28。结果是"什么时候更新"由
+    # 哪个延迟槽先落地决定, 页面更新时间被拖到次日凌晨, 而数据其实当天下午就出了。
     #
-    # 全部槽位错开整点(2026-11-03 实测): 原先五槽都在 :00, GitHub 调度器在整点最拥堵,
-    # 11-02 的五次定时全部晚点 1.3~5.3 小时执行; 11-03 的 16:00/17:00/18:00/20:00 四槽
-    # 直接一槽未触发(11:18 之后 9 小时无任何运行, 20:34 靠手工 dispatch 才补上当日数据)。
-    # 错峰 + 主槽后补一个 16:37 的十分钟级补位槽, 只降低被丢概率; 要"必有"仍需仓库外触发器。
-    - cron: "7 8 * * *"    # 北京 16:07 主槽
-    - cron: "37 8 * * *"   # 北京 16:37 补位槽: 主槽被调度器丢弃时同日补一次
-    - cron: "17 9 * * *"   # 北京 17:17 重试1
-    - cron: "47 10 * * *"  # 北京 18:47 重试2
-    - cron: "7 12 * * *"   # 北京 20:07 重试3
-    - cron: "7 22 * * *"   # 北京次日 06:07 补漏槽: 前一交易日全部延迟/失败时的最后兜底
+    # 新结构:
+    #   ① 北京 07:07 主槽 —— 按 8.9h 的已知延迟, 实际落地在 16:00 前后; 落地后由
+    #      wait_daily.py 在 job 内轮询当日行情, 出全即产出。延迟从此只影响"何时开始",
+    #      不影响"开始后多久拿到数据"。
+    #   ② 北京 16:07 —— 若调度延迟消失, 这是准时的正班槽。
+    #   ③ 北京 17:37 —— 数据源晚发时的补位。
+    #   ④ 次日 06:07 —— 低峰兜底, 覆盖前一交易日全部失败的情况。
+    # 早于 15:05 启动的运行会由 guard 直接跳过(当日收盘数据不可能存在), 不空烧 8 分钟。
+    - cron: "7 23 * * *"   # 北京 07:07 主槽(延迟 ~8.9h 后落在 16:00 前后, 内部等待数据出全)
+    - cron: "7 8 * * *"    # 北京 16:07 准时保险槽
+    - cron: "37 9 * * *"   # 北京 17:37 补位槽
+    - cron: "7 22 * * *"   # 北京次日 06:07 低峰兜底
   push:
     branches: [main]          # main 一有更新(策略优化/数据提交)即重新部署网页, 保证站点与 main 始终一致
     paths-ignore:             # auction.json 已停更(竞价确认 workflow 已删除), 保留忽略以防历史文件变动触发全量
@@ -48,28 +49,40 @@ concurrency:
 jobs:
   daily:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 210
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: 幂等检查(该数据日已处理则本槽跳过, 密集重试槽靠它收敛)
+      - name: 幂等检查(该数据日已处理/当日数据尚不可能存在则跳过)
         id: guard
         run: |
           # 判定口径由"执行日"改为"数据日": latest.json 的 signal_date 即最近一次已处理的交易日。
           # 它等于今天(北京) => 今日收盘数据已落库, 后续重试槽全部跳过。
-          # 它小于今天 => 上一交易日未处理(含 schedule 延迟跨日), 不跳过, 交给 daily_run 补算。
+          # 第二百八十一轮补第二道: 15:05 之前启动的运行, 当日收盘数据在物理上不可能存在,
+          # 若上一数据日距今 <= 4 天(覆盖周末+短假), 说明只是跨日空转 —— 直接跳过,
+          # 不再让延迟到凌晨的槽位白烧 8 分钟、也不让它们回写最新时间戳。
           today=$(TZ=Asia/Shanghai date +%F)
+          # 10# 前缀防 bash 把 "09" 当八进制报错(value too great for base)
+          hour=$((10#$(TZ=Asia/Shanghai date +%H)))
           prev_sig=$(python3 -c "import json;print(json.load(open('output/latest.json',encoding='utf-8')).get('signal_date',''))" 2>/dev/null || echo "")
-          echo "今日=$today 已处理数据日=$prev_sig"
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$prev_sig" = "$today" ]; then
-            echo "信号日 $prev_sig 已处理, 本槽跳过"
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
+          echo "今日=$today 当前${hour}时 已处理数据日=$prev_sig"
+          skip=false
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ -n "$prev_sig" ] && [ "$prev_sig" = "$today" ]; then
+              echo "信号日 $prev_sig 已处理, 本槽跳过"
+              skip=true
+            elif [ -n "$prev_sig" ] && [ "$hour" -lt 15 ]; then
+              gap=$(( ( $(date -d "$today" +%s) - $(date -d "$prev_sig" +%s) ) / 86400 ))
+              if [ "$gap" -le 4 ]; then
+                echo "15点前启动且上一数据日距今 ${gap} 天, 当日数据不可能存在, 本槽跳过"
+                skip=true
+              fi
+            fi
           fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
 
       - name: 配置 Python
         if: steps.guard.outputs.skip != 'true'
@@ -83,6 +96,13 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+
+      - name: 等待当日行情出全(仅在调度触发时, 最多 120 分钟)
+        if: steps.guard.outputs.skip != 'true' && github.event_name == 'schedule'
+        env:
+          TZ: Asia/Shanghai
+          ZZSHARE_TOKEN: ${{ secrets.ZZSHARE_TOKEN }}
+        run: python tools/wait_daily.py --max-min 120 --interval 300
 
       - name: 运行每日选股
         if: steps.guard.outputs.skip != 'true'

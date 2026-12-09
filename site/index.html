@@ -254,6 +254,25 @@ function fillCard(f, d) {
   else if (f.blocked) warn = "今天主策略有票 → 补位不做，钱留给主策略。";
   else if (f.note) warn = "";
 
+  // 第二百八十一轮: 名单与上期的进出对比。
+  // 补位按"9 窗口超跌排名"选, 长期阴跌股会连续多日在榜(最近 10 个信号日相邻两日重叠 1.3/3),
+  // 只看这一屏会以为模块卡住了 —— 把"换入/换出"直接写出来。
+  const df = f.diff || null;
+  let diffTxt = "";
+  if (df && df.prev_sig) {
+    const dshort = String(df.prev_sig).slice(5);
+    if (df.same) {
+      diffTxt = `较上期（${dshort}）名单相同`;
+    } else {
+      const ins = (df.in || []).map(x => x.name || x.code).filter(Boolean);
+      const outs = (df.out || []).map(x => x.name || x.code).filter(Boolean);
+      const parts = [];
+      if (ins.length) parts.push("换入 " + ins.join("、"));
+      if (outs.length) parts.push("换出 " + outs.join("、"));
+      diffTxt = `较上期（${dshort}）：` + (parts.join("；") || "仅顺序变化");
+    }
+  }
+
   return `
   <div class="card fill">
     <div class="fill-head">
@@ -262,6 +281,7 @@ function fillCard(f, d) {
       <span class="pct ${pctCls(f.idx_dist)}" style="font-size:14px">指数 ${pctTxt}</span>
     </div>
     <div class="tagline">${esc(f.note || "")}</div>
+    ${diffTxt ? `<div class="sub" style="margin-top:6px;color:var(--muted)">${esc(diffTxt)}</div>` : ""}
 
     <div class="grid" style="margin-top:14px">
       <div class="kv"><div class="k">路径仓位</div><div class="v">${pos == null ? "-" : pos + "%"}</div></div>
