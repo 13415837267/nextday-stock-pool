@@ -161,9 +161,12 @@ function mainCard(m, d) {
   // 到底是"不买"还是"轻仓买"; 这里把 t1_decision 的判定压成一句放在最上面。
   const vd = tt.verdict || null;
   const vColor = !vd ? "" : (vd.action === "buy" ? "#27ae60" : vd.action === "watch" ? "#e67e22" : "#7f8c8d");
+  const vExtra = (vd && Array.isArray(vd.factors) && vd.factors.length > 1)
+    ? `　<span style="color:var(--muted);font-size:11px">同时：${esc(vd.factors.join(" · "))}</span>`
+    : "";
   const vTxt = !vd ? "" : `<div style="margin:12px 0 0;padding:9px 12px;border-radius:6px;border-left:4px solid ${vColor};background:rgba(127,140,141,.08)">
       <b style="color:${vColor};font-size:15px">${esc(vd.label)}</b>
-      <span style="color:var(--muted);font-size:12px;margin-left:8px">${esc(vd.why)}</span>
+      <span style="color:var(--muted);font-size:12px;margin-left:8px">${esc(vd.why)}</span>${vExtra}
     </div>`;
   return `
   <div class="card">
@@ -190,7 +193,7 @@ function mainCard(m, d) {
       <div class="kv"><div class="k">买入方式</div><div class="v">${esc((d.plan && d.plan.buy_point) || dt.buy || "-")}</div></div>
       <div class="kv"><div class="k">卖出方式</div><div class="v">${esc((d.plan && d.plan.sell_point) || m.exit || "-")}</div></div>
       <div class="kv"><div class="k">参考仓位</div><div class="v">${m.position_pct == null ? "-" : esc(m.position_pct) + "%"}${pnTxt ? `<span style="color:var(--muted);font-size:12px;font-weight:400;margin-left:6px">${pnTxt}</span>` : ""}</div></div>
-      <div class="kv"><div class="k">评分</div><div class="v">${m.score == null ? "-" : esc(Number(m.score).toFixed(2))}</div></div>
+      <div class="kv"><div class="k">评分</div><div class="v">${m.score == null ? "-" : esc(Number(m.score).toFixed(2))}${m.score_band && m.score_band.n15 ? `<span style="color:var(--muted);font-size:11px;font-weight:400;margin-left:6px">同档 ${esc(m.score_band.band)}：${m.score_band.n15} 笔 / 单笔 ${m.score_band.m15}% / 胜率 ${m.score_band.w15}%</span>` : ""}</div></div>
     </div>
 
     ${capTxt ? `<div class="order" style="margin-top:12px"><div class="k">开盘容量</div><div class="rule">${esc(capTxt)}</div></div>` : ""}

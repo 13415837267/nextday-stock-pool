@@ -600,9 +600,16 @@ def _build_plans(cfg: dict, day, signal_date: str, verified: list, ranked: list,
         if not t1.get("allow_buy"):
             _observe.append(f"系统口径: 空仓 —— {t1.get('buy_note') or '当日不参与'}")
         else:
-            _observe.append(
-                f"系统口径: 可按 {t1.get('position_pct')}% 仓位参与"
-                + (f"; {_gat}" if _gat else ""))
+            _posv = float(t1.get("position_pct") or 0)
+            if _posv <= 0:
+                # 第281轮: allow_buy=True 但仓位被池深/评分档压成 0 时, 原文案写
+                # "可按 0.0% 仓位参与" —— 读起来像"可以参与, 只是仓位 0", 自相矛盾。
+                _why0 = t1.get("pool_tier_note") or "评分/池深不足"
+                _observe.append(f"系统口径: 今日不做 —— 仓位被压到 0（{_why0}）")
+            else:
+                _observe.append(
+                    f"系统口径: 可按 {_posv:g}% 仓位参与"
+                    + (f"; {_gat}" if _gat else ""))
         # 第254轮: 池深档降到 0(11 只以下不做)时, "参考仓位 0%"有两个可能的原因 ——
         #   评分不够、或池子太窄。allow_buy=False 时上面那条只写了评分原因(来自 buy_note),
         #   池深这条要单独补一句, 否则用户看到 "0%" 会以为"评分够了就能买"。
@@ -1747,6 +1754,16 @@ def main():
         _verdict = {"action": "buy",
                     "label": f"今日买入 {t1_decision['position_pct']:g}% 仓",
                     "why": "开盘直接买，不设缺口门槛"}
+    # 把"同时生效的压制项"列全: 单选一个原因会让人以为"只差一个条件",
+    # 实际往往两三个闸一起压着(2026-12-10: 池深 3 + 评分 0.48 + 风控第 11 日)。
+    _factors = []
+    if _pn_today < 11:
+        _factors.append(f"池深 {_pn_today} < 11")
+    if not allow_buy:
+        _factors.append("大盘风控")
+    if _gate is not None and _top_score is not None and float(_top_score) < float(_gate):
+        _factors.append(f"评分 {float(_top_score):.2f} < {float(_gate):g}")
+    _verdict["factors"] = _factors
     t1_decision["verdict"] = _verdict
 
     # 第一百七十六轮: 明日计划双方案(主抄底 / 副追高)。放在 latest 之前算好,
