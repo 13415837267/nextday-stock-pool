@@ -1917,19 +1917,43 @@ def main():
 
     track_keep = int(cfg["pages"].get("track_keep_days", 20))
     track = []
+
+    def _track_row(pub: str, buy: str, sell: str, code: str, name: str) -> dict | None:
+        """策略口径: T+1 开盘买 → T+2 收盘卖。
+
+        第二百八十一轮修正: 原实现算的是"信号日收盘 → 最新收盘" —— 那既不是策略的买入价,
+        也不是卖出价。信号日后涨 10% 但 T+1 高开 8% 的票, 策略只赚 2%, 旧口径会显示 +10%。
+        这是最容易被读成"策略收益"的一张表, 必须按实际买卖价算。
+        """
+        bd = str(buy or "").replace("-", "")
+        sd = str(sell or "").replace("-", "")
+        rb = row_of(bd, code) if bd else None
+        if rb is None:
+            return {"signal_date": pub, "code": code, "name": name, "buy_px": None,
+                    "sell_px": None, "ret_pct": None, "state": "待买入"}
+        try:
+            bpx = float(rb["open"])
+        except Exception:  # noqa: BLE001
+            return None
+        if bpx <= 0:
+            return None
+        rs = row_of(sd, code) if sd else None
+        if rs is not None:
+            spx, state = float(rs["close"]), "已结算"
+        else:
+            _c = close_of.get(code)
+            spx, state = (float(_c) if _c else bpx), "持有中"
+        return {"signal_date": pub, "code": code, "name": name,
+                "buy_px": round(bpx, 2), "sell_px": round(spx, 2),
+                "ret_pct": round((spx / bpx - 1) * 100, 2), "state": state}
+
     if verified:
         _p0 = verified[0]
-        if _p0.get("code") and _p0.get("close"):
-            _c1 = close_of.get(_p0["code"])
-            if _c1:
-                track.append({
-                    "signal_date": _fmt(signal_date),
-                    "code": _p0["code"],
-                    "name": _p0.get("name", ""),
-                    "close": round(float(_p0["close"]), 2),
-                    "latest_close": round(float(_c1), 2),
-                    "chg_pct": round((float(_c1) / float(_p0["close"]) - 1) * 100, 2),
-                })
+        if _p0.get("code"):
+            _row = _track_row(_fmt(signal_date), _fmt(buy_d) if buy_d else "",
+                              _fmt(sell_d) if sell_d else "", _p0["code"], _p0.get("name", ""))
+            if _row:
+                track.append(_row)
     for _r in history:
         if _r.get("publish_date") == _fmt(signal_date):
             continue
@@ -1937,19 +1961,12 @@ def main():
         if not _picks:
             continue
         _p1 = _picks[0]
-        if not (_p1.get("code") and _p1.get("close")):
+        if not _p1.get("code"):
             continue
-        _c1 = close_of.get(_p1["code"])
-        if not _c1:
-            continue
-        track.append({
-            "signal_date": _r.get("publish_date", ""),
-            "code": _p1["code"],
-            "name": _p1.get("name", ""),
-            "close": round(float(_p1["close"]), 2),
-            "latest_close": round(float(_c1), 2),
-            "chg_pct": round((float(_c1) / float(_p1["close"]) - 1) * 100, 2),
-        })
+        _row = _track_row(_r.get("publish_date", ""), _r.get("buy_date", ""),
+                          _r.get("sell_date", ""), _p1["code"], _p1.get("name", ""))
+        if _row:
+            track.append(_row)
         if len(track) >= track_keep:
             break
 
