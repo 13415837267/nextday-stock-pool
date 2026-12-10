@@ -483,6 +483,8 @@ _GAP_LADDER = [
 #   1500 日单调(0.69/1.25/1.62/2.12), 全史不单调(1.46/1.02/0.87/1.64, 1.5~1.8 反而最差)。
 # 不一致本身就是结论: 评分排序**没有稳定预测力**(横截面 IC +0.0026, t=+0.28, 第 1 名
 # 甚至低于全池均值)。所以本表只回答"这一笔落在哪个质量档", 不作为挑单或加仓依据。
+# 第二百八十一轮: 页面**必须同时显示两个窗口**。只给 1500 日那组(数字更好看)会让人把
+# "同档 +1.245%"读成"这一笔的期望", 而全史同档只有 +1.019% —— 单口径展示就是选择性呈现。
 _SCORE_BANDS = [
     {"lo": 1.0, "hi": 1.2, "n15": 65, "m15": 0.686, "w15": 47.7, "nall": 148, "mall": 1.464, "wall": 49.3},
     {"lo": 1.2, "hi": 1.5, "n15": 97, "m15": 1.245, "w15": 56.7, "nall": 223, "mall": 1.019, "wall": 55.2},
@@ -1734,14 +1736,18 @@ def main():
     # 第二百八十一轮: 一句话结论 —— 页面最顶部只显示这一句, 参数细节收在下面。
     # 起因: 12-09 的卡片上"参考仓位 0%"和"好莱客"并排, 读者看不出到底是"不买"
     # 还是"轻仓买"; 12-10 用户又问了两次"候选对不对"。把判定压成一句可读的话。
+    # 池深"不做"档的起点从 config 读, 不写死 11 —— 改 pool_n_tiers 时文案要跟着变,
+    # 否则会出现"配置说 8 只以下不做, 页面说 11 只以下不做"的分叉。
+    _pool_dead = min([int(t["min"]) for t in (ex.get("pool_n_tiers") or [])
+                      if float(t.get("mult", 1)) <= 0] or [11])
     if not verified:
         _verdict = {"action": "skip", "label": "今日无候选",
                     "why": "全市场没有同时满足跌幅 / 缩量 / 趋势的票"}
     elif not allow_buy:
         _verdict = {"action": "skip", "label": "今日不做", "why": buy_note}
     elif _pos_frac <= 0:
-        if _pn_today < 11:
-            _why = f"达标 {_pn_today} 只 < 11 —— 池窄 = 孤立回调, 不做"
+        if _pn_today < _pool_dead:
+            _why = f"达标 {_pn_today} 只 < {_pool_dead} —— 池窄 = 孤立回调, 不做"
         elif _top_score is not None and _gate is not None:
             _why = f"首选评分 {float(_top_score):.2f} < 门槛 {float(_gate):g}"
         else:
@@ -1758,8 +1764,8 @@ def main():
     # 把"同时生效的压制项"列全: 单选一个原因会让人以为"只差一个条件",
     # 实际往往两三个闸一起压着(2026-12-10: 池深 3 + 评分 0.48 + 风控第 11 日)。
     _factors = []
-    if _pn_today < 11:
-        _factors.append(f"池深 {_pn_today} < 11")
+    if _pn_today < _pool_dead:
+        _factors.append(f"池深 {_pn_today} < {_pool_dead}")
     if not allow_buy:
         _factors.append("大盘风控")
     if _gate is not None and _top_score is not None and float(_top_score) < float(_gate):
