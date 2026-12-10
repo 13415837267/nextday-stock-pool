@@ -417,8 +417,22 @@ async function load() {
       }
       waitTxt += `　<span style="color:var(--muted)">历史间隔 中位 ${wt.hist.p50} / P90 ${wt.hist.p90} / 最长 ${wt.hist.max} 天</span>`;
     }
+    // 第281轮: 今日数据未落库的显式提示。
+    // 只按"工作日 + 15:00 后 + 信号日不是今天"判断; 节假日会误报一次(次日自动消失),
+    // 宁可多提示一次, 也不要让"停更"看起来像"一切正常"。
+    let lagTxt = "";
+    try {
+      const now = new Date();
+      const wd = now.getDay();
+      const p2 = x => String(x).padStart(2, "0");
+      const todayStr = `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())}`;
+      if (sd && sd !== "-" && sd !== todayStr && wd >= 1 && wd <= 5 && now.getHours() >= 15) {
+        lagTxt = `<div class="warn" style="margin:8px 0 0">今日（${todayStr}）数据尚未落库，下面显示的是 <b>${esc(sd)}</b> 的名单。正常 16:00–19:00 更新；若一直没更新，会在次日早上自动补齐。</div>`;
+      }
+    } catch (e) { /* 提示失败不影响主渲染 */ }
     meta.innerHTML = `数据获取时间 <b>${esc(t)}</b> · 信号日 <b>${esc(sd)}</b>`
       + waitTxt
+      + lagTxt
       + (d.fillin && d.fillin.params ? `<div style="margin-top:6px">当前口径：` + ruleSummary(d.fillin.params) + `</div>` : "")
       + stale
       + dqWarn

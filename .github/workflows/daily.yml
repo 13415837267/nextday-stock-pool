@@ -41,6 +41,7 @@ permissions:
   pages: write
   id-token: write
   issues: write
+  actions: write     # 第281轮: 数据未更新时自调度一次(gh workflow run)
 
 concurrency:
   group: pages-deploy
@@ -110,6 +111,26 @@ jobs:
           TZ: Asia/Shanghai
           ZZSHARE_TOKEN: ${{ secrets.ZZSHARE_TOKEN }}   # 可选, 提升访问频率
         run: python -m src.daily_run
+
+      - name: 数据仍未更新则自调度一次(仅 schedule 触发, 无循环)
+        # 第281轮: 2026-12-10 的 16:07 与 17:37 两个定时槽都被 GitHub 队列吞掉,
+        # 页面一直停在 12-09, 直到一次 push 才顺带补跑。cron 丢槽时系统会静默停更 ——
+        # 这里让"当日已收盘但仍无数据"的运行主动补一次。
+        # dispatch 触发的运行 event 不是 schedule, 不会再进本步骤, 因此不会形成循环。
+        if: steps.guard.outputs.skip != 'true' && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sig=$(python3 -c "import json;print(json.load(open('output/latest.json',encoding='utf-8')).get('signal_date',''))" 2>/dev/null || echo "")
+          today=$(TZ=Asia/Shanghai date +%F)
+          hour=$((10#$(TZ=Asia/Shanghai date +%H)))
+          echo "数据日=$sig 今日=$today 当前=${hour}时"
+          if [ -n "$sig" ] && [ "$sig" != "$today" ] && [ "$hour" -ge 15 ]; then
+            echo "当日数据未落库, 触发一次补跑"
+            gh workflow run daily.yml --ref main || echo "自调度失败(权限/限流), 忽略"
+          else
+            echo "无需自调度"
+          fi
 
       - name: 数据质量硬闸(致命异常则失败告警, 防静默脏数据)
         if: steps.guard.outputs.skip != 'true'
