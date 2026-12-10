@@ -1723,6 +1723,32 @@ def main():
                           "评分入池": stats.get("scored")} if not verified else None),
     }
 
+    # 第二百八十一轮: 一句话结论 —— 页面最顶部只显示这一句, 参数细节收在下面。
+    # 起因: 12-09 的卡片上"参考仓位 0%"和"好莱客"并排, 读者看不出到底是"不买"
+    # 还是"轻仓买"; 12-10 用户又问了两次"候选对不对"。把判定压成一句可读的话。
+    if not verified:
+        _verdict = {"action": "skip", "label": "今日无候选",
+                    "why": "全市场没有同时满足跌幅 / 缩量 / 趋势的票"}
+    elif not allow_buy:
+        _verdict = {"action": "skip", "label": "今日不做", "why": buy_note}
+    elif _pos_frac <= 0:
+        if _pn_today < 11:
+            _why = f"达标 {_pn_today} 只 < 11 —— 池窄 = 孤立回调, 不做"
+        elif _top_score is not None and _gate is not None:
+            _why = f"首选评分 {float(_top_score):.2f} < 门槛 {float(_gate):g}"
+        else:
+            _why = "仓位档位为 0"
+        _verdict = {"action": "skip", "label": "今日不做", "why": _why}
+    elif floor_now:
+        _verdict = {"action": "watch",
+                    "label": f"条件买入 {t1_decision['position_pct']:g}% 仓",
+                    "why": f"只在开盘缺口 ≤ {floor_now:g}% 时买，否则今日空仓"}
+    else:
+        _verdict = {"action": "buy",
+                    "label": f"今日买入 {t1_decision['position_pct']:g}% 仓",
+                    "why": "开盘直接买，不设缺口门槛"}
+    t1_decision["verdict"] = _verdict
+
     # 第一百七十六轮: 明日计划双方案(主抄底 / 副追高)。放在 latest 之前算好,
     # 异常在其中被吞掉并写 alt_error, 不影响主流程出池。
     _plans = _build_plans(cfg, by_date[signal_date], _fmt(signal_date), verified, ranked,

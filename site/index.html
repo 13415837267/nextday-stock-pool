@@ -157,6 +157,14 @@ function mainCard(m, d) {
   const stTxt = (!stx || stx.dn == null) ? "" :
     `跌停 ${stx.dn} 家 · 涨停 ${stx.up} 家 · 占全市场 ${Number(stx.dn_ratio).toFixed(2)}%` +
     (stx.band ? ` —— ${stx.band.note}` : "");
+  // 第281轮: 一句话结论。12-09 的卡片把"参考仓位 0%"和股票名并排, 读者看不出
+  // 到底是"不买"还是"轻仓买"; 这里把 t1_decision 的判定压成一句放在最上面。
+  const vd = tt.verdict || null;
+  const vColor = !vd ? "" : (vd.action === "buy" ? "#27ae60" : vd.action === "watch" ? "#e67e22" : "#7f8c8d");
+  const vTxt = !vd ? "" : `<div style="margin:12px 0 0;padding:9px 12px;border-radius:6px;border-left:4px solid ${vColor};background:rgba(127,140,141,.08)">
+      <b style="color:${vColor};font-size:15px">${esc(vd.label)}</b>
+      <span style="color:var(--muted);font-size:12px;margin-left:8px">${esc(vd.why)}</span>
+    </div>`;
   return `
   <div class="card">
     <div class="stock">
@@ -164,6 +172,7 @@ function mainCard(m, d) {
       <span class="code">${esc(m.code || "")}</span>
       <span class="pct ${pctCls(m.pct)}">${pctStr(m.pct)}</span>
     </div>
+    ${vTxt}
     <div class="tagline">${m.signal ? esc(m.signal) : ""}</div>
 
     <div class="timeline">
