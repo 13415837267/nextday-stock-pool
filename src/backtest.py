@@ -29,6 +29,7 @@
 from __future__ import annotations
 
 import argparse
+import glob
 import json
 import math
 import os
@@ -249,8 +250,17 @@ def prepare_context(cfg: dict, days: int | None = None) -> dict:
 
     client = ZZClient(cfg)
     print(f"[1/4] 获取交易日历与行情面板(主窗口{n_days}日+预热{warmup}日)...")
-    all_days = client.trade_days(days=n_days + warmup + 5)
-    if len(all_days) < n_days + warmup:
+    try:
+        all_days = client.trade_days(days=n_days + warmup + 5)
+    except Exception as _e:  # noqa: BLE001 日历接口故障时退回本地缓存的文件名
+        all_days = []
+        print(f"  ⚠ 交易日历获取失败({type(_e).__name__}), 退回 data/panel 缓存日期")
+    if not all_days:
+        _files = sorted(glob.glob(os.path.join(cfg["data"].get("panel_dir", "data/panel"), "*.csv.gz")))
+        all_days = [os.path.basename(f)[:8] for f in _files][-(n_days + warmup + 5):]
+        if all_days:
+            print(f"  缓存可用日期 {all_days[0]} ~ {all_days[-1]}（共 {len(all_days)} 天）")
+    if not all_days or len(all_days) < n_days + warmup:
         raise RuntimeError(f"交易日不足: 需要{n_days + warmup}日, 仅获取{len(all_days)}日")
     panel_dates = all_days[-(n_days + warmup):]
     panel = fetch_panel(client, panel_dates, float32=True)
@@ -618,7 +628,19 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                 _topk = int(_dg.get("hot_top_n", _topk)) if _hot else int(_dg.get("cold_top_n", _topk))
         # 当日风控状态与承接线: 超限小仓参与日可用专属承接线 block_gap_below
         # (弱市环境参与时要求更深承接, 提高胜率; 缺省沿用常规承接线)
-        reg_row = reg.loc[d] if d in reg.index else None
+        #
+        # ★ 第二百八十一轮审计: 这里取的是**买入日 d 当天**的 trade_ok, 而 d 的 trade_ok
+        #   由 d 日收盘的 breadth(above_ma20 均值)与 mkt_idx(全市场等权指数)算出 ——
+        #   买入发生在 d 日开盘, 这两项当天还不可知。也就是说它构成一个**未来函数**:
+        #   "当天收盘走弱 → 当天开盘就少买", 等于提前知道了当天要跌。
+        #   对照: tools/paper_tape.py 用的是**信号日 T** 的 floor_pct(收盘后判定, 无未来),
+        #   两边因此会在"T 风控、T+1 风控解除"的日子里给出不同结论
+        #   (实例: 2026-12-02 移远通信, 实盘 void、结算端 exec −6.24%)。
+        #   默认保持旧行为(use_prev_day=false)以免静默改写全部历史口径; 置 true 后改用
+        #   d-1 日的 trade_ok(即"昨天收盘知道的状态决定今天开不开工"), 与实盘一致。
+        _use_prev = bool((cfg.get("regime") or {}).get("buy_use_prev_day", False))
+        _rd = (main_dates[idx - 1] if (_use_prev and idx > 0) else d)
+        reg_row = reg.loc[_rd] if _rd in reg.index else None
         day_ok = reg_row is None or bool(reg_row["trade_ok"])
         floor = ex.get("buy_gap_below", 0)
         if not day_ok:
