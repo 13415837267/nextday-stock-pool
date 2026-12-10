@@ -6,6 +6,43 @@
  },
  "records": [
   {
+   "publish_date": "2026-12-10",
+   "buy_date": "2026-12-11",
+   "sell_date": "2026-12-14",
+   "regime_ok": false,
+   "allow_buy": false,
+   "position_pct": 0.0,
+   "pool_n": 3,
+   "picks": [
+    {
+     "code": "000409.SZ",
+     "name": "云鼎科技",
+     "close": 9.2,
+     "pct": -4.17,
+     "reasons": "回调-4.2%、量比0.96(缩量)、20日动量7%、乖离5.7%、换手10.0%、次日竞价深低开承接",
+     "pa": {
+      "structure": "前波段低点 7.29（现价高 26.2%）",
+      "effort": "涨日量/跌日量 1.24（需求占优）",
+      "auction": "近10日冲高回落 1 次 / 收上前高 3 次（突破被接受）",
+      "retain": "收盘在 20 日区间 47% 处",
+      "relative": "20日相对强弱 14.7pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 9.03（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 7.29",
+      "falsify_price": 9.03,
+      "structure_price": 7.29,
+      "ud_vol20": 1.24,
+      "reject10": 1,
+      "accept10": 3,
+      "rng_pos20": 0.47,
+      "rs20": 14.65
+     },
+     "pool": "main",
+     "strategy_cn": "主力·趋势缩量回调"
+    }
+   ],
+   "status": "待结算",
+   "config_fp": "282132469c3e"
+  },
+  {
    "publish_date": "2026-12-09",
    "buy_date": "2026-12-10",
    "sell_date": "2026-12-11",
@@ -40,7 +77,10 @@
    "config_fp": "282132469c3e",
    "allow_buy": true,
    "position_pct": 0.0,
-   "pool_n": 8
+   "pool_n": 8,
+   "skip_chain": [
+    "第1名 好莱客: 缺口0.4%未达承接线-2.5%"
+   ]
   },
   {
    "publish_date": "2026-12-08",
@@ -73,10 +113,13 @@
      "strategy_cn": "主力·趋势缩量回调"
     }
    ],
-   "status": "待结算",
+   "status": "无成交",
    "config_fp": "180ce783fcf5",
    "skip_chain": [
     "第1名 好莱客: 缺口-0.8%未达承接线-2.5%"
+   ],
+   "skipped_codes": [
+    "603898.SH"
    ]
   },
   {
