@@ -119,8 +119,9 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 31,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
+        "plan_ver": 32,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
                                 # 281: 新增 wait(等待期读数) + t1_decision.verdict(一句话结论/压制项)
+                                # 32: 结算端改用信号日风控(与回测 buy_use_prev_day 对齐)
                                 # 227b: 卖出端滑点归零(收盘集合竞价), 挂单卡补 sell_rule, 合计 20.9pp
     }
     raw = json.dumps(key, sort_keys=True, ensure_ascii=False, default=str)
@@ -1279,10 +1280,15 @@ def main():
                     rec.pop("executed", None)     # 判定未成交: 清除可能的旧持仓记录
             continue
         # 买入日仓位系数与承接线(与回测口径一致)
-        bfrac = day_frac_map.get(buy_d, 1.0) if buy_d else 0.0
+        # ★ 第二百八十一轮: 用**信号日**(计划产出的那天收盘)的风控状态, 不用买入日。
+        #   回测已改 buy_use_prev_day=true(用 d-1 = 信号日); 这里若继续用 buy_d,
+        #   两边会在"T 日风控、T+1 解除"的日子给出相反结论 —— 2026-12-02 移远通信就是实例:
+        #   paper 判 void(T 日风控), 结算端却按 T+1 已解除成交并记 -6.24%。
+        _sig_d = str(signal_date).replace("-", "")
+        bfrac = day_frac_map.get(_sig_d, 1.0) if _sig_d else 0.0
         day_ok = bfrac > 0
         floor = ex.get("buy_gap_below", 0)
-        if day_ok and day_block_map.get(buy_d, False):
+        if day_ok and day_block_map.get(_sig_d, False):
             # 超限小仓参与日(风控期但允许小仓): 用专属承接线, 与回测口径一致
             floor = ex.get("block_gap_below", floor)
         rets, skipped, chain = [], [], []

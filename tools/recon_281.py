@@ -54,17 +54,20 @@ def main():
     print(f"回测 {res['meta']['start']} ~ {res['meta']['end']}: 成交 {len(tr)} 笔")
 
     bt = {_d(t["signal_date"]): t for t in tr}
-    live = {_d(r["signal_date"]): r for r in prs}
+    # 第二百八十一轮修正: 只有 state=closed 才算"实盘成交"; 原先把所有有 signal_date 的
+    # 记录都当成成交, 于是 void(空仓) 也会出现在 only_live 里, 对账结果失真。
+    live = {_d(r["signal_date"]): r for r in prs if r.get("state") == "closed"}
+    live_all = {_d(r["signal_date"]): r for r in prs}
     start = min(live)
     both, only_live, only_bt = [], [], []
-    for d in sorted(set(live) | set(bt)):
+    for d in sorted(set(live_all) | set(bt)):
         if d < start:
             continue
-        l, b = live.get(d), bt.get(d)
-        if l and b:
+        l, b = live_all.get(d), bt.get(d)
+        if l and l.get("state") == "closed" and b:
             both.append({"date": d, "live": l, "bt": b,
                          "same_code": _d(l.get("code", "")) == _d(b.get("code", ""))})
-        elif l:
+        elif l and l.get("state") == "closed":
             only_live.append({"date": d, "live": l})
         else:
             only_bt.append({"date": d, "bt": b})
