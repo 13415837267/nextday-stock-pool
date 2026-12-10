@@ -119,7 +119,8 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 30,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
+        "plan_ver": 31,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
+                                # 281: 新增 wait(等待期读数) + t1_decision.verdict(一句话结论/压制项)
                                 # 227b: 卖出端滑点归零(收盘集合竞价), 挂单卡补 sell_rule, 合计 20.9pp
     }
     raw = json.dumps(key, sort_keys=True, ensure_ascii=False, default=str)
