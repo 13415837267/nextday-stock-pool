@@ -1131,6 +1131,19 @@ def main():
     # ---- 5. 结算 T-2 发布池 ----
     out_dir = ROOT / "output"
     out_dir.mkdir(exist_ok=True)
+    # 第二百八十二轮: 实盘台账按信号日索引 —— 复核卡与候选跟踪都要回答"这天到底买没买",
+    # 唯一权威来源是 paper.json 的 state: closed=成交 / void=计划了但缺口没到 / planned=待定。
+    # 只看"计划仓位>0"会把 void 误判成已买入(风控日计划 20% 仓, 缺口没到照样空仓)。
+    _paper_by_date: dict[str, dict] = {}
+    try:
+        _pf_path = out_dir / "paper.json"
+        if _pf_path.exists():
+            for _pr in (json.loads(_pf_path.read_text(encoding="utf-8")) or {}).get("records") or []:
+                _pk = str(_pr.get("signal_date") or "").replace("-", "")
+                if _pk:
+                    _paper_by_date[_pk] = _pr
+    except Exception:  # noqa: BLE001 台账读不到只影响文案精度, 不影响选股
+        _paper_by_date = {}
     hist_path = out_dir / "history.json"
     if hist_path.exists():
         _data = json.loads(hist_path.read_text(encoding="utf-8"))
@@ -1959,12 +1972,27 @@ def main():
                 "buy_px": round(bpx, 2), "sell_px": round(spx, 2),
                 "ret_pct": round((spx / bpx - 1) * 100, 2), "state": state}
 
+    def _sys_of(pub: str, fallback_pos=None) -> dict:
+        """这一期系统到底买没买、计划多少仓 —— 台账优先, 没有则退回 history 字段。"""
+        _pr = _paper_by_date.get(str(pub).replace("-", "")) or {}
+        _st = _pr.get("state")
+        _ps = _pr.get("plan_pos_pct")
+        if _ps is None:
+            _ps = fallback_pos
+        return {"sys_state": _st,
+                "sys_pos": (None if _ps is None else round(float(_ps), 1)),
+                "traded": (None if _st is None else _st == "closed")}
+
     if verified:
         _p0 = verified[0]
         if _p0.get("code"):
             _row = _track_row(_fmt(signal_date), _fmt(buy_d) if buy_d else "",
                               _fmt(sell_d) if sell_d else "", _p0["code"], _p0.get("name", ""))
             if _row:
+                _row.update(_sys_of(_fmt(signal_date),
+                                    (t1_decision or {}).get("position_pct")))
+                if _row.get("sys_state") is None:
+                    _row["sys_state"] = "planned"
                 track.append(_row)
     for _r in history:
         if _r.get("publish_date") == _fmt(signal_date):
@@ -1978,6 +2006,7 @@ def main():
         _row = _track_row(_r.get("publish_date", ""), _r.get("buy_date", ""),
                           _r.get("sell_date", ""), _p1["code"], _p1.get("name", ""))
         if _row:
+            _row.update(_sys_of(_r.get("publish_date", ""), _r.get("position_pct")))
             track.append(_row)
         if len(track) >= track_keep:
             break
@@ -2016,11 +2045,28 @@ def main():
                 # (池深 8 只 + 风控连续第 10 日), 页面却写"昨日已买入", 读者会以为持仓被套。
                 # position_pct 从第 281 轮起写入 history; 旧记录为 None -> 保持原文案(未知)。
                 _pos_prev = _prev.get("position_pct")
+                # 第二百八十二轮: "买没买"以台账 state 为准, 不看计划仓位。
+                # 12-07 就是反例: 风控日计划 20% 仓, 开盘缺口没到 -2.5% -> void, 一手没买。
+                _prow = _paper_by_date.get(str(_prev.get("publish_date", "")).replace("-", "")) or {}
+                _pstate = _prow.get("state")
+                _ppos = _prow.get("plan_pos_pct")
+                if _pstate == "closed":
+                    _bought = True
+                elif _pstate == "void":
+                    _bought = False
+                elif _pos_prev is not None:
+                    _bought = bool(float(_pos_prev) > 0)
+                else:
+                    _bought = None
+                _plan_pos = _ppos if _ppos is not None else _pos_prev
                 _review = {
                     "publish_date": _prev.get("publish_date", ""),
                     "buy_date": _prev.get("buy_date", ""),
-                    "bought": (None if _pos_prev is None else bool(float(_pos_prev) > 0)),
-                    "planned_pos_pct": (None if _pos_prev is None else round(float(_pos_prev), 1)),
+                    "bought": _bought,
+                    "sys_state": _pstate,
+                    "gap_pct": _prow.get("gap_pct"),
+                    "floor_pct": _prow.get("floor_pct"),
+                    "planned_pos_pct": (None if _plan_pos is None else round(float(_plan_pos), 1)),
                     "items": _items,
                     "n_accept": sum(1 for x in _items if x["state"] == "accept"),
                     "n_break": sum(1 for x in _items if x["state"] == "break"),
