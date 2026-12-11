@@ -1,7 +1,7 @@
 {
- "update_time": "2026-12-10 18:31:03",
+ "update_time": "2026-12-11 07:54:42",
  "signal_date": "2026-12-10",
- "config_fp": "c4c03314909a",
+ "config_fp": "38fda3b3d4ad",
  "plan": {
   "buy_date": "2026-12-11",
   "buy_point": "开盘集合竞价(09:15-09:25挂单, 09:25成交)",
@@ -295,7 +295,6 @@
    "label": "今日不做",
    "why": "首选评分 0.48 < 门槛 1(横截面 z 分): 当日质量不足, 空仓不参与(与回测 min_top1_score 同口径)",
    "factors": [
-    "池深 3 < 11",
     "大盘风控",
     "评分 0.48 < 1"
    ]
@@ -303,13 +302,13 @@
  },
  "monitor": {
   "level": "样本不足",
-  "n": 4,
+  "n": 3,
   "window": 20,
-  "mean_pct": -3.31,
-  "win_pct": 25.0,
-  "note": "已结算4/20笔, 随实盘积累自动生效(期间维持现有风控纪律)",
+  "mean_pct": -2.33,
+  "win_pct": 33.3,
+  "note": "已结算3/20笔, 随实盘积累自动生效(期间维持现有风控纪律)",
   "benchmark_mean_pct": 1.14,
-  "drift_pct": -4.45,
+  "drift_pct": -3.47,
   "thresholds": {
    "watch_mean_pct": 1.0,
    "warn_mean_pct": 0.0,
@@ -318,9 +317,9 @@
   }
  },
  "observe": {
-  "n": 2,
-  "avg_pct": -2.68,
-  "win_pct": 50.0,
+  "n": 3,
+  "avg_pct": -3.87,
+  "win_pct": 33.3,
   "note": "风控空仓日对照: 若当日完全放行(其余执行闸不变)的虚拟top1收益, 前瞻验证风控机会成本(第45轮回顾: era后贡献+1183pp), 不参与决策"
  },
  "wait": {
@@ -343,161 +342,181 @@
    "signal_date": "2026-12-10",
    "code": "000409.SZ",
    "name": "云鼎科技",
-   "close": 9.2,
-   "latest_close": 9.2,
-   "chg_pct": 0.0
+   "buy_px": null,
+   "sell_px": null,
+   "ret_pct": null,
+   "state": "待买入"
   },
   {
    "signal_date": "2026-12-09",
    "code": "603898.SH",
    "name": "好莱客",
-   "close": 13.75,
-   "latest_close": 14.07,
-   "chg_pct": 2.33
+   "buy_px": 13.8,
+   "sell_px": 14.07,
+   "ret_pct": 1.96,
+   "state": "持有中"
   },
   {
    "signal_date": "2026-12-08",
    "code": "603898.SH",
    "name": "好莱客",
-   "close": 14.26,
-   "latest_close": 14.07,
-   "chg_pct": -1.33
+   "buy_px": 14.15,
+   "sell_px": 14.07,
+   "ret_pct": -0.57,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-12-07",
    "code": "603887.SH",
    "name": "城地香江",
-   "close": 8.28,
-   "latest_close": 8.08,
-   "chg_pct": -2.42
+   "buy_px": 8.24,
+   "sell_px": 8.11,
+   "ret_pct": -1.58,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-12-04",
    "code": "603286.SH",
    "name": "日盈电子",
-   "close": 53.23,
-   "latest_close": 54.9,
-   "chg_pct": 3.14
+   "buy_px": 50.92,
+   "sell_px": 53.4,
+   "ret_pct": 4.87,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-12-03",
    "code": "603706.SH",
    "name": "东方环宇",
-   "close": 21.16,
-   "latest_close": 18.39,
-   "chg_pct": -13.09
+   "buy_px": 21.0,
+   "sell_px": 20.08,
+   "ret_pct": -4.38,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-12-02",
    "code": "603236.SH",
    "name": "移远通信",
-   "close": 91.32,
-   "latest_close": 79.14,
-   "chg_pct": -13.34
+   "buy_px": 90.51,
+   "sell_px": 85.12,
+   "ret_pct": -5.96,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-12-01",
    "code": "603706.SH",
    "name": "东方环宇",
-   "close": 20.39,
-   "latest_close": 18.39,
-   "chg_pct": -9.81
+   "buy_px": 20.47,
+   "sell_px": 21.16,
+   "ret_pct": 3.37,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-11-30",
    "code": "605599.SH",
    "name": "菜百股份",
-   "close": 15.8,
-   "latest_close": 16.65,
-   "chg_pct": 5.38
+   "buy_px": 15.46,
+   "sell_px": 15.56,
+   "ret_pct": 0.65,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-11-27",
    "code": "600499.SH",
    "name": "科达制造",
-   "close": 12.98,
-   "latest_close": 13.43,
-   "chg_pct": 3.47
+   "buy_px": 12.87,
+   "sell_px": 12.72,
+   "ret_pct": -1.17,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-11-26",
    "code": "603345.SH",
    "name": "安井食品",
-   "close": 90.81,
-   "latest_close": 96.6,
-   "chg_pct": 6.38
+   "buy_px": 91.1,
+   "sell_px": 88.77,
+   "ret_pct": -2.56,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-11-25",
    "code": "600510.SH",
    "name": "黑牡丹",
-   "close": 6.66,
-   "latest_close": 8.17,
-   "chg_pct": 22.67
+   "buy_px": 6.67,
+   "sell_px": 6.89,
+   "ret_pct": 3.3,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-11-24",
    "code": "002867.SZ",
    "name": "周大生",
-   "close": 11.17,
-   "latest_close": 12.43,
-   "chg_pct": 11.28
+   "buy_px": 11.1,
+   "sell_px": 10.8,
+   "ret_pct": -2.7,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-11-23",
    "code": "601107.SH",
    "name": "四川成渝",
-   "close": 7.0,
-   "latest_close": 6.59,
-   "chg_pct": -5.86
+   "buy_px": 6.93,
+   "sell_px": 6.74,
+   "ret_pct": -2.74,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-11-20",
    "code": "000700.SZ",
    "name": "模塑科技",
-   "close": 13.11,
-   "latest_close": 17.06,
-   "chg_pct": 30.13
+   "buy_px": 12.86,
+   "sell_px": 15.73,
+   "ret_pct": 22.32,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-11-19",
    "code": "603901.SH",
    "name": "永创智能",
-   "close": 9.37,
-   "latest_close": 10.19,
-   "chg_pct": 8.75
+   "buy_px": 9.14,
+   "sell_px": 9.68,
+   "ret_pct": 5.91,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-11-18",
    "code": "603286.SH",
    "name": "日盈电子",
-   "close": 51.59,
-   "latest_close": 54.9,
-   "chg_pct": 6.42
+   "buy_px": 51.85,
+   "sell_px": 44.49,
+   "ret_pct": -14.19,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-11-17",
    "code": "002275.SZ",
    "name": "桂林三金",
-   "close": 12.92,
-   "latest_close": 13.0,
-   "chg_pct": 0.62
+   "buy_px": 12.92,
+   "sell_px": 12.51,
+   "ret_pct": -3.17,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-11-16",
    "code": "603683.SH",
    "name": "晶华新材",
-   "close": 16.35,
-   "latest_close": 13.6,
-   "chg_pct": -16.82
+   "buy_px": 16.33,
+   "sell_px": 13.9,
+   "ret_pct": -14.88,
+   "state": "已结算"
   },
   {
    "signal_date": "2026-11-13",
    "code": "603341.SH",
    "name": "龙旗科技",
-   "close": 36.23,
-   "latest_close": 31.45,
-   "chg_pct": -13.19
+   "buy_px": 35.91,
+   "sell_px": 34.27,
+   "ret_pct": -4.57,
+   "state": "已结算"
   }
  ],
  "data_quality": {
