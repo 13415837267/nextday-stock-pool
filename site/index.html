@@ -476,6 +476,31 @@ function windowCard(w) {
   </div>`;
 }
 
+function activityCard(a) {
+  if (!a || !Array.isArray(a.rows) || !a.rows.length) return "";
+  const fmtD = s => String(s || "").length === 8
+    ? `${String(s).slice(0, 4)}-${String(s).slice(4, 6)}-${String(s).slice(6)}` : String(s || "");
+  const rows = a.rows.map(r => `
+    <tr>
+      <td>${esc(r.label)}</td>
+      <td style="text-align:right">${r.days}</td>
+      <td style="text-align:right;color:var(--muted)">${r.pct.toFixed(1)}%</td>
+    </tr>`).join("");
+  return `
+  <div class="card">
+    <div class="block-title" style="margin-top:0">系统日常 · 全史 ${a.window.days} 个交易日（${esc(fmtD(a.window.start))} ~ ${esc(fmtD(a.window.end))}）</div>
+    <div style="font-size:13px;margin:2px 0 8px">${esc(a.note)}</div>
+    <table class="ctable">
+      <thead><tr><th>当日状态</th><th style="text-align:right">交易日</th><th style="text-align:right">占比</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div style="color:var(--muted);font-size:12px;margin-top:8px">
+      "今天不做"不是异常，是这套策略的常态：多数日子它在等一个足够深的开盘缺口，
+      而不是每天都要出手。真正的风险不是错过，而是在缺口没到时提前进场。
+    </div>
+  </div>`;
+}
+
 async function load() {
   const el = document.getElementById("main");
   const meta = document.getElementById("meta");
@@ -565,6 +590,7 @@ async function load() {
     }
     if (Array.isArray(d.track) && d.track.length) html += trackCard(d.track);
     if (d.window) html += windowCard(d.window);
+    if (d.activity) html += activityCard(d.activity);
     el.innerHTML = html;
 
     foot.innerHTML = esc(d.disclaimer || "本候选池为量化模型自动生成，仅供研究参考，不构成任何投资建议。股市有风险，入市需谨慎。");

@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 36,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
+        "plan_ver": 37,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
                                 # 281: 新增 wait(等待期读数) + t1_decision.verdict(一句话结论/压制项)
                                 # 32: 结算端改用信号日风控(与回测 buy_use_prev_day 对齐)
                                 # 33: 新增 window(任意1/3年持有分布 + 1年内回撤分布)
@@ -2184,6 +2184,18 @@ def main():
     except Exception:  # noqa: BLE001 区间读数是展示层, 失败不影响选股
         win_info = None
 
+    # ---- 第二百八十五轮: 系统日常 —— 全史每个交易日系统在做什么 ----
+    # "怎么老不交易"只靠等待期读数回答不了"这正常吗"。activity_stats.json 由
+    # tools/activity_285.py 从同一份回测逐笔记录归并: 成交 / 风控日缺口没到 / 评分不足 /
+    # 无候选, 四类各占多少天。它是 13 年的事实, 不随当日变化, 所以离线生成、随仓库版本化。
+    activity = None
+    try:
+        _act = out_dir / "activity_stats.json"
+        if _act.exists():
+            activity = json.loads(_act.read_text(encoding="utf-8")) or None
+    except Exception:  # noqa: BLE001 展示层, 失败不影响选股
+        activity = None
+
     latest = {
         "update_time": datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M:%S"),
         "signal_date": _fmt(signal_date),
@@ -2218,6 +2230,7 @@ def main():
         "wait": wait_info,        # 第281轮: 距上次成交天数 + 历史间隔分布(空仓期用)
         "track": track,
         "window": win_info,       # 第281轮: 任意1年/3年持有的收益分布 + 1年内最大回撤分布
+        "activity": activity,     # 第285轮: 全史每天在做什么(成交/风控缺口/评分/无候选)
         # 第一百二十五轮: 移除 "audit"(9:26 竞价确认 vs 晚间 panel 对账)。
         # auction.json 自 2026-11-01 起已停止更新(生成器不在仓库内), 该对账永远返回
         # checked=False, 属"永不执行却天天写一条 note"的僵尸路径; 前端 au.checked

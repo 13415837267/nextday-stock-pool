@@ -1,7 +1,7 @@
 {
- "update_time": "2026-12-11 19:04:27",
+ "update_time": "2026-12-11 21:28:40",
  "signal_date": "2026-12-11",
- "config_fp": "6f5c1e8c6f7a",
+ "config_fp": "9145e31f5bfa",
  "plan": {
   "buy_date": "2026-12-14",
   "buy_point": "开盘集合竞价(09:15-09:25挂单, 09:25成交)",
@@ -77,8 +77,8 @@
   "publish_date": "2026-12-10",
   "buy_date": "2026-12-11",
   "bought": false,
-  "sys_state": "planned",
-  "gap_pct": null,
+  "sys_state": "void",
+  "gap_pct": -3.152,
   "floor_pct": null,
   "planned_pos_pct": 0.0,
   "items": [
@@ -364,7 +364,7 @@
    "state": "待买入",
    "sys_state": "planned",
    "sys_pos": 0.0,
-   "traded": null
+   "traded": false
   },
   {
    "signal_date": "2026-12-10",
@@ -374,7 +374,7 @@
    "sell_px": 10.12,
    "ret_pct": 13.58,
    "state": "持有中",
-   "sys_state": "planned",
+   "sys_state": "void",
    "sys_pos": 0.0,
    "traded": false
   },
@@ -599,7 +599,7 @@
   "src": "backtest_3200.json",
   "span": [
    "2013-10-18",
-   "2026-12-10"
+   "2026-12-11"
   ],
   "n_years": 13.1,
   "y1": {
@@ -625,6 +625,48 @@
     "2023 +9.8%"
    ]
   }
+ },
+ "activity": {
+  "window": {
+   "start": "20131018",
+   "end": "20261211",
+   "days": 3200
+  },
+  "plans": 3138,
+  "trades": 666,
+  "rows": [
+   {
+    "key": "exec",
+    "label": "成交",
+    "days": 622,
+    "pct": 19.4
+   },
+   {
+    "key": "gap",
+    "label": "风控日 · 开盘缺口没到 −2.5%",
+    "days": 1322,
+    "pct": 41.3
+   },
+   {
+    "key": "score",
+    "label": "评分不足（首选 < 门槛 1.0）",
+    "days": 678,
+    "pct": 21.2
+   },
+   {
+    "key": "other",
+    "label": "其他（停牌 / 一字板 / 跌停顺延）",
+    "days": 35,
+    "pct": 1.1
+   },
+   {
+    "key": "none",
+    "label": "全市场无候选",
+    "days": 543,
+    "pct": 17.0
+   }
+  ],
+  "note": "全史 3200 个交易日里，只有 622 天真的下手（19.4%），共 666 笔。"
  },
  "data_quality": {
   "anomalies": [
