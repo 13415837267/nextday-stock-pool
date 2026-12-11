@@ -383,6 +383,48 @@ function trackCard(track) {
   </div>`;
 }
 
+function windowCard(w) {
+  if (!w || !w.y1 || !w.y3) return "";
+  const p = x => (x >= 0 ? "+" : "") + x.toFixed(1) + "%";
+  const c = x => (x >= 0 ? "up" : "down");
+  return `
+  <div class="card">
+    <div class="block-title" style="margin-top:0">你可能经历什么 · 全史 ${w.n_years} 年（${esc(w.span[0])} ~ ${esc(w.span[1])}）</div>
+    <table class="ctable">
+      <thead><tr><th>持有窗口</th><th>最差</th><th>P10</th><th>中位</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>任意 1 年</td>
+          <td class="${c(w.y1.worst)}">${p(w.y1.worst)}</td>
+          <td class="${c(w.y1.p10)}">${p(w.y1.p10)}</td>
+          <td class="${c(w.y1.median)}">${p(w.y1.median)}</td>
+          <td>${w.y1.neg}% 的 1 年窗口为负</td>
+        </tr>
+        <tr>
+          <td>任意 3 年</td>
+          <td class="${c(w.y3.worst)}">${p(w.y3.worst)}</td>
+          <td>-</td>
+          <td class="${c(w.y3.median)}">${p(w.y3.median)}</td>
+          <td>${w.y3.worst >= 0 ? "从未为负" : "出现过亏损窗口"}</td>
+        </tr>
+        <tr>
+          <td>任意 1 年内的最大回撤</td>
+          <td class="down">${w.dd1.worst.toFixed(1)}%</td>
+          <td>-</td>
+          <td class="down">${w.dd1.median.toFixed(1)}%</td>
+          <td>按窗口内峰值计</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="color:var(--muted);font-size:12px;margin-top:8px">
+      ${w.flat && w.flat.n
+        ? `单点年化会骗人：全史 ${w.flat.total} 个自然年里有 ${w.flat.n} 年低于 10%（${esc(w.flat.years.join(" / "))}）。`
+        : ""}
+      上表是同一段净值的滚动分布，含双边成本与滑点、1.0× 杠杆、不含补位。
+    </div>
+  </div>`;
+}
+
 async function load() {
   const el = document.getElementById("main");
   const meta = document.getElementById("meta");
@@ -471,6 +513,7 @@ async function load() {
       html += `<div class="warn" style="margin-top:0">补位名单计算失败：${esc(fErr)}（主计划不受影响）</div>`;
     }
     if (Array.isArray(d.track) && d.track.length) html += trackCard(d.track);
+    if (d.window) html += windowCard(d.window);
     el.innerHTML = html;
 
     foot.innerHTML = esc(d.disclaimer || "本候选池为量化模型自动生成，仅供研究参考，不构成任何投资建议。股市有风险，入市需谨慎。");

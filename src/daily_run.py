@@ -119,9 +119,10 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 32,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
+        "plan_ver": 33,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
                                 # 281: 新增 wait(等待期读数) + t1_decision.verdict(一句话结论/压制项)
                                 # 32: 结算端改用信号日风控(与回测 buy_use_prev_day 对齐)
+                                # 33: 新增 window(任意1/3年持有分布 + 1年内回撤分布)
                                 # 227b: 卖出端滑点归零(收盘集合竞价), 挂单卡补 sell_rule, 合计 20.9pp
     }
     raw = json.dumps(key, sort_keys=True, ensure_ascii=False, default=str)
@@ -2027,6 +2028,86 @@ def main():
     except Exception:  # noqa: BLE001  复核是展示层, 任何异常都不该拖垮计划生成
         _review = None
 
+    # ---- 第二百八十一轮: "你可能经历什么" —— 滚动持有窗口分布 ----
+    # 单点年化会让人以为"每年都能拿这个数"。实际上全史 13 个自然年里有 3 年接近零
+    # (2017 −0.7% / 2019 −0.1% / 2023 +6.1%), 中途还会有 −32% 的回撤。
+    # 这里直接用回测存档里的净值曲线, 算"任意 1 年 / 3 年持有"与"任意 1 年内最大回撤"
+    # 的分布 —— 让读者看到区间, 而不是一个点。只读存档, 不重算回测。
+    win_info = None
+    try:
+        _arch, _arch_name = None, ""
+        for _name in ("backtest_3200.json", "backtest.json"):
+            _ap = out_dir / _name
+            if not _ap.exists():
+                continue
+            _tmp = json.loads(_ap.read_text(encoding="utf-8")) or {}
+            _eq = _tmp.get("equity") or []
+            if len(_eq) > 400:
+                _arch, _arch_name = _tmp, _name
+                break
+        if _arch:
+            _eq = _arch["equity"]
+            _dates = [datetime.strptime(str(r["d"]), "%Y-%m-%d") for r in _eq]
+            _navs = [float(r["nav"]) for r in _eq]
+
+            def _window_pct(win_days: int, step: int = 3) -> list[float]:
+                """任意 win_days 自然日持有的收益(%), 每 step 个交易日取一个观测。"""
+                out = []
+                j = 0
+                for i in range(len(_dates)):
+                    tgt = _dates[i] - timedelta(days=win_days)
+                    if _dates[0] > tgt:
+                        continue
+                    while j + 1 < i and _dates[j + 1] <= tgt:
+                        j += 1
+                    if _dates[j] <= tgt and (i % step == 0):
+                        out.append((_navs[i] / _navs[j] - 1) * 100)
+                return out
+
+            def _q(v: list[float], p: float) -> float:
+                if not v:
+                    return 0.0
+                s = sorted(v)
+                k = min(len(s) - 1, max(0, int(round(p * (len(s) - 1)))))
+                return s[k]
+
+            _w1 = _window_pct(365)
+            _w3 = _window_pct(1095)
+            # 任意 1 年窗口内的最大回撤(窗口内局部峰值, 不引用窗口之前的峰值)
+            _dds = []
+            for i in range(0, len(_navs) - 245, 5):
+                seg = _navs[i:i + 245]
+                pk, worst = seg[0], 0.0
+                for v in seg:
+                    pk = max(pk, v)
+                    worst = min(worst, v / pk - 1)
+                _dds.append(worst * 100)
+            if _w1 and _w3:
+                # 自然年收益: 用来说明"平均年化"掩盖了什么(全史 13 年里有 3 年低于 10%)
+                _yend: dict[int, float] = {}
+                for _dt_, _nv_ in zip(_dates, _navs):
+                    _yend[_dt_.year] = _nv_
+                _yrs = sorted(_yend)
+                _yret = []
+                _prev_nav = _navs[0]
+                for _y in _yrs:
+                    _yret.append((_y, (_yend[_y] / _prev_nav - 1) * 100))
+                    _prev_nav = _yend[_y]
+                _flat = [f"{_y} {_r:+.1f}%" for _y, _r in _yret if _r < 10.0]
+                win_info = {
+                    "src": _arch_name,
+                    "span": [str(_arch["equity"][0]["d"]), str(_arch["equity"][-1]["d"])],
+                    "n_years": round(len(_navs) / 244.0, 1),
+                    "y1": {"worst": round(min(_w1), 1), "p10": round(_q(_w1, 0.10), 1),
+                           "median": round(_q(_w1, 0.50), 1),
+                           "neg": round(sum(1 for x in _w1 if x < 0) / len(_w1) * 100, 1)},
+                    "y3": {"worst": round(min(_w3), 1), "median": round(_q(_w3, 0.50), 1)},
+                    "dd1": {"median": round(_q(_dds, 0.50), 1), "worst": round(min(_dds), 1)},
+                    "flat": {"n": len(_flat), "total": len(_yret), "years": _flat[:5]},
+                }
+    except Exception:  # noqa: BLE001 区间读数是展示层, 失败不影响选股
+        win_info = None
+
     latest = {
         "update_time": datetime.now(TZ_CN).strftime("%Y-%m-%d %H:%M:%S"),
         "signal_date": _fmt(signal_date),
@@ -2060,6 +2141,7 @@ def main():
         "observe": observe_info,
         "wait": wait_info,        # 第281轮: 距上次成交天数 + 历史间隔分布(空仓期用)
         "track": track,
+        "window": win_info,       # 第281轮: 任意1年/3年持有的收益分布 + 1年内最大回撤分布
         # 第一百二十五轮: 移除 "audit"(9:26 竞价确认 vs 晚间 panel 对账)。
         # auction.json 自 2026-11-01 起已停止更新(生成器不在仓库内), 该对账永远返回
         # checked=False, 属"永不执行却天天写一条 note"的僵尸路径; 前端 au.checked
