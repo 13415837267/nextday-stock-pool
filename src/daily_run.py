@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 35,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
+        "plan_ver": 36,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
                                 # 281: 新增 wait(等待期读数) + t1_decision.verdict(一句话结论/压制项)
                                 # 32: 结算端改用信号日风控(与回测 buy_use_prev_day 对齐)
                                 # 33: 新增 window(任意1/3年持有分布 + 1年内回撤分布)
@@ -1787,8 +1787,14 @@ def main():
     # 还是"轻仓买"; 12-10 用户又问了两次"候选对不对"。把判定压成一句可读的话。
     # 池深"不做"档的起点从 config 读, 不写死 11 —— 改 pool_n_tiers 时文案要跟着变,
     # 否则会出现"配置说 8 只以下不做, 页面说 11 只以下不做"的分叉。
-    _pool_dead = min([int(t["min"]) for t in (ex.get("pool_n_tiers") or [])
-                      if float(t.get("mult", 1)) <= 0] or [11])
+    # 第二百八十三轮修正: 这里原来取的是"乘数<=0 的档里最小的 min", 而 tiers 里
+    # {min:1, mult:0.0} 正好是"1 只以下不做"那一档 -> 阈值退化成 1, 于是"池深 3 < 11"
+    # 这个原因再也不会出现在结论里(12-11 实测就这么丢了)。正确口径是
+    # **能拿到仓位的最小池深**(当前=11), 即 mult>0 的档里最小的 min。
+    _ptiers = ex.get("pool_n_tiers") or []
+    _alive = [int(t["min"]) for t in _ptiers if float(t.get("mult", 1)) > 0]
+    _pool_dead = (min(_alive) if _alive
+                  else (min([int(t["min"]) for t in _ptiers] or [10]) + 1))
     if not verified:
         _verdict = {"action": "skip", "label": "今日无候选",
                     "why": "全市场没有同时满足跌幅 / 缩量 / 趋势的票"}
