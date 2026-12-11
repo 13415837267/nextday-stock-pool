@@ -247,16 +247,58 @@ class ZZClient:
         return df
 
     def stock_names(self) -> pd.DataFrame:
-        """全市场代码-名称表(带7天缓存)。"""
+        """全市场代码-名称表(带 7 天缓存 + 仓库内兜底表)。
+
+        第二百八十二轮修正: **空表不入缓存, 也不覆盖已有缓存**。
+        2026-12-10 20:32 数据源返回 None(`_call` 把 None 转成空 DataFrame), 这份空表被
+        写成 stock_names.pkl 并按 7 天有效 —— 之后每次运行 `names` 都是空字典, 页面把
+        股票名显示成代码("000409.SZ 000409.SZ")。名称缺失不报错, 只是静默变丑, 所以
+        一直没人发现。
+
+        回退顺序: 新鲜且非空的 pkl -> 接口 -> 过期但非空的 pkl -> data/stock_names.csv。
+        """
         cache = self.cache_dir / "stock_names.pkl"
-        if cache.exists() and time.time() - cache.stat().st_mtime < 7 * 86400:
-            return pd.read_pickle(cache)
-        df = self._call(
-            self.api.stock_basic, exchange="ALL", list_status="L",
-            fields="ts_code,symbol,name,exchange,list_status",
-        )
-        df.to_pickle(cache)
-        return df
+        cur: pd.DataFrame | None = None
+        if cache.exists():
+            try:
+                _c = pd.read_pickle(cache)
+                if _c is not None and len(_c) > 0:
+                    cur = _c
+            except Exception:  # noqa: BLE001 缓存损坏按不存在处理
+                cur = None
+        if cur is not None and time.time() - cache.stat().st_mtime < 7 * 86400:
+            return cur
+
+        df = None
+        try:
+            df = self._call(
+                self.api.stock_basic, exchange="ALL", list_status="L",
+                fields="ts_code,symbol,name,exchange,list_status",
+            )
+        except Exception:  # noqa: BLE001 接口失败时退回缓存/兜底表, 不让名称拖垮选股
+            df = None
+
+        if df is not None and len(df) > 0:
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            df.to_pickle(cache)
+            # 仓库内兜底表: 30 天刷一次(5600 行约 250KB, 每天提交是无谓的 churn)
+            fb = ROOT / "data" / "stock_names.csv"
+            try:
+                if (not fb.exists()
+                        or time.time() - fb.stat().st_mtime > 30 * 86400):
+                    fb.parent.mkdir(parents=True, exist_ok=True)
+                    df.to_csv(fb, index=False)
+            except Exception:  # noqa: BLE001
+                pass
+            return df
+
+        if cur is not None:
+            return cur
+
+        fb = ROOT / "data" / "stock_names.csv"
+        if fb.exists():
+            return pd.read_csv(fb, dtype=str)
+        return pd.DataFrame(columns=["ts_code", "symbol", "name", "exchange", "list_status"])
 
 
 # ----------------------------------------------------------------------

@@ -6,6 +6,43 @@
  },
  "records": [
   {
+   "publish_date": "2026-12-11",
+   "buy_date": "2026-12-14",
+   "sell_date": "2026-12-15",
+   "regime_ok": false,
+   "allow_buy": false,
+   "position_pct": 0.0,
+   "pool_n": 3,
+   "picks": [
+    {
+     "code": "000628.SZ",
+     "name": "高新发展",
+     "close": 47.7,
+     "pct": -4.58,
+     "reasons": "回调-4.6%、量比0.70(缩量)、20日动量13%、乖离-2.3%、换手8.5%、次日竞价深低开承接",
+     "pa": {
+      "structure": "前波段低点 40.50（现价高 17.8%）",
+      "effort": "涨日量/跌日量 1.04（弱平衡）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 2 次（突破被接受）",
+      "retain": "收盘在 20 日区间 45% 处",
+      "relative": "20日相对强弱 18.2pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 46.99（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 40.50",
+      "falsify_price": 46.99,
+      "structure_price": 40.5,
+      "ud_vol20": 1.04,
+      "reject10": 0,
+      "accept10": 2,
+      "rng_pos20": 0.446,
+      "rs20": 18.17
+     },
+     "pool": "main",
+     "strategy_cn": "主力·趋势缩量回调"
+    }
+   ],
+   "status": "待结算",
+   "config_fp": "10155c04a98d"
+  },
+  {
    "publish_date": "2026-12-10",
    "buy_date": "2026-12-11",
    "sell_date": "2026-12-14",
@@ -16,7 +53,7 @@
    "picks": [
     {
      "code": "000409.SZ",
-     "name": "000409.SZ",
+     "name": "云鼎科技",
      "close": 9.2,
      "pct": -4.17,
      "reasons": "回调-4.2%、量比0.96(缩量)、20日动量7%、乖离5.7%、换手10.0%、次日竞价深低开承接",
@@ -39,8 +76,25 @@
      "strategy_cn": "主力·趋势缩量回调"
     }
    ],
-   "status": "待结算",
-   "config_fp": "c6c4c4bc9631"
+   "status": "持仓中",
+   "config_fp": "c6c4c4bc9631",
+   "executed": {
+    "rank": 1,
+    "code": "000409.SZ",
+    "name": "云鼎科技",
+    "buy_date": "2026-12-11",
+    "buy_px": 8.91,
+    "sell_date": "2026-12-14",
+    "sell_px": null,
+    "ret_pct": null,
+    "position_pct": 0.0,
+    "pos_note": "大盘中位数+0.0%而个股超额-4.2pp→不参与(个股独跌)",
+    "gap_pct": -3.15,
+    "pool_n": null,
+    "chain": [],
+    "holding": true
+   },
+   "skipped_codes": []
   },
   {
    "publish_date": "2026-12-09",
@@ -73,13 +127,16 @@
      "strategy_cn": "主力·趋势缩量回调"
     }
    ],
-   "status": "待结算",
+   "status": "无成交",
    "config_fp": "282132469c3e",
    "allow_buy": true,
    "position_pct": 0.0,
    "pool_n": 8,
    "skip_chain": [
     "第1名 好莱客: 缺口0.4%未达承接线-2.5%"
+   ],
+   "skipped_codes": [
+    "603898.SH"
    ]
   },
   {

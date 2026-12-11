@@ -119,10 +119,11 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 33,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
+        "plan_ver": 35,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
                                 # 281: 新增 wait(等待期读数) + t1_decision.verdict(一句话结论/压制项)
                                 # 32: 结算端改用信号日风控(与回测 buy_use_prev_day 对齐)
                                 # 33: 新增 window(任意1/3年持有分布 + 1年内回撤分布)
+                                # 34: 名称表修复(空缓存不再覆盖), 重算以恢复股票名称
                                 # 227b: 卖出端滑点归零(收盘集合竞价), 挂单卡补 sell_rule, 合计 20.9pp
     }
     raw = json.dumps(key, sort_keys=True, ensure_ascii=False, default=str)
@@ -972,6 +973,12 @@ def main():
 
     # ---- 1.5 数据质量校验(异常检测, 防脏数据进信号) ----
     anomalies = []
+    # 名称覆盖率: 名称表为空时页面会把股票名显示成代码(2026-12-10 空缓存事故)。
+    # 这不算脏数据, 但属于"系统在说错话", 必须报出来而不是静默降级。
+    _named = sum(1 for _c in day_df["ts_code"]
+                 if str(names.get(_c, "")).strip() and str(names.get(_c, "")) != str(_c))
+    if len(day_df) and _named / len(day_df) < 0.8:
+        anomalies.append(f"名称缺失: 仅{_named}/{len(day_df)}只有名称, 页面会显示代码")
     if len(day_df) < 3000:
         anomalies.append(f"全市场行数仅{len(day_df)}(<3000)")
     # 新股上市首日: pre_close=0, pct为脏值(如+7199%)属正常现象, 单独列示不计为异常
@@ -1150,6 +1157,23 @@ def main():
         history = _data.get("records", []) if isinstance(_data, dict) else _data
     else:
         history = []
+    # 第二百八十三轮: 名称回填 —— 2026-12-10 名称表空缓存期间写入的记录, name 退化成
+    # 代码("000409.SZ"); 这些历史行不会因为代码修好而自动变回中文名, 每天都会显示在
+    # "候选跟踪"里。按当前名称表补一遍, 只改明显是代码/空值的, 不碰正常名称。
+    _n_fix = 0
+    for _hr in history:
+        for _hp in (_hr.get("picks") or []):
+            _hc = str(_hp.get("code") or "")
+            _hn = str(_hp.get("name") or "").strip()
+            if not _hc:
+                continue
+            if not _hn or _hn == _hc or _hn.split(".")[0] == _hc.split(".")[0]:
+                _fx = names.get(_hc)
+                if _fx:
+                    _hp["name"] = _fx
+                    _n_fix += 1
+    if _n_fix:
+        print(f"名称回填 {_n_fix} 处(名称表空缓存期间的记录)")
     # 第一百零二轮一次性口径修复: 风控日"幻影成交"。
     # 旧代码在 max_block_days=0 时把每个风控日算成"全额参与日", 于是账本给风控期的计划
     # 记了成交(2026-10-22/10-28/10-29 三笔), 而当日决策卡写的是"空仓观望" —— 实际未执行。
