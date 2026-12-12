@@ -489,6 +489,12 @@ function activityCard(a) {
   // 底注按数据选最大的一类, 不写死"在等缺口" —— 归类口径一变, 文案跟着变。
   const _top = a.rows.filter(r => r.key !== "exec").slice().sort((x, y) => y.days - x.days)[0];
   const topTxt = _top ? `最常见的原因是「${_top.label}」，占 ${_top.pct}%` : "多数日子它不出手";
+  // 第287轮: 机会供给 —— "没票"是不是因为市场越来越差? 按年看, 恰好相反。
+  const sp = a.supply || null;
+  const supplyTxt = (sp && sp.early && sp.late)
+    ? `池深达标的交易日：${sp.early.label} 年 ${sp.early.ok_pct}% → ${sp.late.label} 年 `
+      + `${sp.late.ok_pct}%（${sp.peak.y} 年 ${sp.peak.pct}%，历史最高）—— 机会没有变少，是变多了。`
+    : "";
   return `
   <div class="card">
     <div class="block-title" style="margin-top:0">系统日常 · 全史 ${a.window.days} 个交易日（${esc(fmtD(a.window.start))} ~ ${esc(fmtD(a.window.end))}）</div>
@@ -500,6 +506,7 @@ function activityCard(a) {
     <div style="color:var(--muted);font-size:12px;margin-top:8px">
       "今天不做"不是异常，是这套策略的常态：${topTxt}。真正的风险不是错过，而是在条件没到时提前进场。
     </div>
+    ${supplyTxt ? `<div style="color:var(--muted);font-size:12px;margin-top:4px">${esc(supplyTxt)}</div>` : ""}
   </div>`;
 }
 

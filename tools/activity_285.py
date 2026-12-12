@@ -76,6 +76,13 @@ def main() -> None:
     if not trades:
         raise SystemExit("trades_all 为空 —— 检查 BT_FULL_TRADES 是否被 run_backtest 读取")
     print(f"[activity] 逐笔记录 {len(trades)} 条")
+    # 落一份本地全量(不入库), 供"机会供给"这类纵向分析复用, 免得每次都重跑 8 分钟
+    try:
+        import pandas as pd
+        pd.DataFrame(trades).to_parquet("out/trades_all_286.parquet")
+        print("[activity] 逐笔明细 -> out/trades_all_286.parquet")
+    except Exception as e:  # noqa: BLE001
+        print(f"[activity] 明细落盘失败(不影响结果): {e}")
 
     ex = cfg.get("execution") or {}
     gate = float(ex.get("min_top1_score") or 1.0)
@@ -116,6 +123,15 @@ def main() -> None:
         rows.append({"key": "none", "label": "全市场无候选", "days": idle,
                      "pct": round(idle / total_days * 100, 1)})
 
+    # 机会供给(第287轮): 各年"池深达标"的交易日占比 —— 回答"是不是市场越来越没机会"
+    try:
+        from tools.supply_287 import compute as _supply
+        _cal = [str(r["d"]).replace("-", "") for r in (res.get("equity") or [])]
+        _sup = _supply(trades, _cal, ex)
+    except Exception as e:  # noqa: BLE001
+        print(f"[activity] 机会供给失败(不影响主表): {e}")
+        _sup = None
+
     out = {
         "window": {"start": res["meta"]["start"], "end": res["meta"]["end"], "days": total_days},
         "plans": len(trades),
@@ -124,6 +140,8 @@ def main() -> None:
         "note": (f"全史 {total_days} 个交易日里，只有 {n_exec_days} 天真的下手"
                  f"（{n_exec_days / total_days * 100:.1f}%），共 {n_trades} 笔。"),
     }
+    if _sup:
+        out["supply"] = _sup
     p = Path("output/activity_stats.json")
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[activity] SAVED {p}")
