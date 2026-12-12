@@ -1,6 +1,6 @@
 {
  "meta": {
-  "run_time": "2026-12-11 21:38:02",
+  "run_time": "2026-12-12 12:34:50",
   "start": "20201009",
   "end": "20261211",
   "days": 1500,
@@ -12040,7 +12040,9 @@
    "sell_px": null,
    "margin": 0.635,
    "ret_pct": null,
-   "note": "缺口1.0%未达承接线-2.5%"
+   "note": "缺口1.0%未达承接线-2.5%",
+   "pool_n": 37,
+   "score": 2.538
   },
   {
    "signal_date": "20260916",
@@ -12054,7 +12056,9 @@
    "sell_px": null,
    "margin": 0.369,
    "ret_pct": null,
-   "note": "缺口-0.8%未达承接线-2.5%"
+   "note": "缺口-0.8%未达承接线-2.5%",
+   "pool_n": 5,
+   "score": 0.695
   },
   {
    "signal_date": "20260917",
@@ -12068,7 +12072,9 @@
    "sell_px": null,
    "margin": 0.858,
    "ret_pct": null,
-   "note": "缺口4.0%未达承接线-2.5%"
+   "note": "缺口4.0%未达承接线-2.5%",
+   "pool_n": 29,
+   "score": 1.801
   },
   {
    "signal_date": "20260918",
@@ -12082,7 +12088,9 @@
    "sell_px": null,
    "margin": 0.415,
    "ret_pct": null,
-   "note": "缺口-0.1%未达承接线-2.5%"
+   "note": "缺口-0.1%未达承接线-2.5%",
+   "pool_n": 3,
+   "score": 0.467
   },
   {
    "signal_date": "20260923",
@@ -12121,7 +12129,9 @@
    "sell_px": null,
    "margin": 0.283,
    "ret_pct": null,
-   "note": "缺口0.1%未达承接线-2.5%"
+   "note": "缺口0.1%未达承接线-2.5%",
+   "pool_n": 40,
+   "score": 1.425
   },
   {
    "signal_date": "20260928",
@@ -12135,7 +12145,9 @@
    "sell_px": null,
    "margin": 0.062,
    "ret_pct": null,
-   "note": "缺口-0.5%未达承接线-2.5%"
+   "note": "缺口-0.5%未达承接线-2.5%",
+   "pool_n": 43,
+   "score": 1.527
   },
   {
    "signal_date": "20260929",
@@ -12149,7 +12161,9 @@
    "sell_px": null,
    "margin": 0.257,
    "ret_pct": null,
-   "note": "缺口1.1%未达承接线-2.5%"
+   "note": "缺口1.1%未达承接线-2.5%",
+   "pool_n": 8,
+   "score": 0.756
   },
   {
    "signal_date": "20260930",
@@ -12163,7 +12177,9 @@
    "sell_px": null,
    "margin": 0.174,
    "ret_pct": null,
-   "note": "缺口0.7%未达承接线-2.5%"
+   "note": "缺口0.7%未达承接线-2.5%",
+   "pool_n": 29,
+   "score": 1.412
   },
   {
    "signal_date": "20261008",
@@ -12177,7 +12193,9 @@
    "sell_px": null,
    "margin": 0.149,
    "ret_pct": null,
-   "note": "缺口0.0%未达承接线-2.5%"
+   "note": "缺口0.0%未达承接线-2.5%",
+   "pool_n": 29,
+   "score": 1.315
   },
   {
    "signal_date": "20261009",
@@ -12191,7 +12209,9 @@
    "sell_px": null,
    "margin": 0.736,
    "ret_pct": null,
-   "note": "缺口0.8%未达承接线-2.5%"
+   "note": "缺口0.8%未达承接线-2.5%",
+   "pool_n": 2,
+   "score": 0.368
   },
   {
    "signal_date": "20261012",
@@ -12230,7 +12250,9 @@
    "sell_px": null,
    "margin": null,
    "ret_pct": null,
-   "note": "缺口0.6%未达承接线-2.5%"
+   "note": "缺口0.6%未达承接线-2.5%",
+   "pool_n": 1,
+   "score": 0.0
   },
   {
    "signal_date": "20261014",
@@ -12269,7 +12291,9 @@
    "sell_px": null,
    "margin": 0.643,
    "ret_pct": null,
-   "note": "缺口0.1%未达承接线-2.5%"
+   "note": "缺口0.1%未达承接线-2.5%",
+   "pool_n": 18,
+   "score": 1.642
   },
   {
    "signal_date": "20261016",
@@ -12283,7 +12307,9 @@
    "sell_px": null,
    "margin": 1.605,
    "ret_pct": null,
-   "note": "缺口-0.5%未达承接线-2.5%"
+   "note": "缺口-0.5%未达承接线-2.5%",
+   "pool_n": 14,
+   "score": 2.182
   },
   {
    "signal_date": "20261019",
@@ -12297,7 +12323,9 @@
    "sell_px": null,
    "margin": 1.037,
    "ret_pct": null,
-   "note": "缺口-1.5%未达承接线-2.5%"
+   "note": "缺口-1.5%未达承接线-2.5%",
+   "pool_n": 4,
+   "score": 0.944
   },
   {
    "signal_date": "20261020",
@@ -12311,7 +12339,9 @@
    "sell_px": null,
    "margin": 0.871,
    "ret_pct": null,
-   "note": "缺口0.2%未达承接线-2.5%"
+   "note": "缺口0.2%未达承接线-2.5%",
+   "pool_n": 7,
+   "score": 1.454
   },
   {
    "signal_date": "20261021",
@@ -12325,7 +12355,9 @@
    "sell_px": null,
    "margin": 0.093,
    "ret_pct": null,
-   "note": "缺口0.0%未达承接线-2.5%"
+   "note": "缺口0.0%未达承接线-2.5%",
+   "pool_n": 10,
+   "score": 1.04
   },
   {
    "signal_date": "20261022",
@@ -12339,7 +12371,9 @@
    "sell_px": null,
    "margin": 0.879,
    "ret_pct": null,
-   "note": "缺口-2.0%未达承接线-2.5%"
+   "note": "缺口-2.0%未达承接线-2.5%",
+   "pool_n": 27,
+   "score": 2.0
   },
   {
    "signal_date": "20261023",
@@ -12353,7 +12387,9 @@
    "sell_px": null,
    "margin": null,
    "ret_pct": null,
-   "note": "缺口-0.8%未达承接线-2.5%"
+   "note": "缺口-0.8%未达承接线-2.5%",
+   "pool_n": 1,
+   "score": 0.0
   },
   {
    "signal_date": "20261026",
@@ -12367,7 +12403,9 @@
    "sell_px": null,
    "margin": 0.055,
    "ret_pct": null,
-   "note": "缺口1.0%未达承接线-2.5%"
+   "note": "缺口1.0%未达承接线-2.5%",
+   "pool_n": 9,
+   "score": 0.701
   },
   {
    "signal_date": "20261027",
@@ -12381,7 +12419,9 @@
    "sell_px": null,
    "margin": 0.133,
    "ret_pct": null,
-   "note": "缺口-0.5%未达承接线-2.5%"
+   "note": "缺口-0.5%未达承接线-2.5%",
+   "pool_n": 11,
+   "score": 1.483
   },
   {
    "signal_date": "20261028",
@@ -12395,7 +12435,9 @@
    "sell_px": null,
    "margin": null,
    "ret_pct": null,
-   "note": "top1评分0.00低于门槛1.00"
+   "note": "top1评分0.00低于门槛1.00",
+   "pool_n": 1,
+   "score": 0.0
   },
   {
    "signal_date": "20261029",
@@ -12434,7 +12476,9 @@
    "sell_px": null,
    "margin": 0.49,
    "ret_pct": null,
-   "note": "缺口-0.7%未达承接线-2.5%"
+   "note": "缺口-0.7%未达承接线-2.5%",
+   "pool_n": 6,
+   "score": 1.033
   },
   {
    "signal_date": "20261102",
@@ -12448,7 +12492,9 @@
    "sell_px": null,
    "margin": 0.957,
    "ret_pct": null,
-   "note": "缺口-0.2%未达承接线-2.5%"
+   "note": "缺口-0.2%未达承接线-2.5%",
+   "pool_n": 0,
+   "score": 1.951
   },
   {
    "signal_date": "20261102",
@@ -12462,7 +12508,9 @@
    "sell_px": null,
    "margin": 0.19,
    "ret_pct": null,
-   "note": "缺口0.0%未达承接线-2.5%"
+   "note": "缺口0.0%未达承接线-2.5%",
+   "pool_n": 0,
+   "score": 1.0
   },
   {
    "signal_date": "20261102",
@@ -12476,7 +12524,9 @@
    "sell_px": null,
    "margin": 0.653,
    "ret_pct": null,
-   "note": "缺口-0.7%未达承接线-2.5%"
+   "note": "缺口-0.7%未达承接线-2.5%",
+   "pool_n": 0,
+   "score": 0.549
   },
   {
    "signal_date": "20261103",
@@ -12490,7 +12540,9 @@
    "sell_px": null,
    "margin": 0.209,
    "ret_pct": null,
-   "note": "缺口-0.7%未达承接线-2.5%"
+   "note": "缺口-0.7%未达承接线-2.5%",
+   "pool_n": 12,
+   "score": 1.287
   },
   {
    "signal_date": "20261104",
@@ -12504,7 +12556,9 @@
    "sell_px": null,
    "margin": 1.681,
    "ret_pct": null,
-   "note": "缺口-1.2%未达承接线-2.5%"
+   "note": "缺口-1.2%未达承接线-2.5%",
+   "pool_n": 5,
+   "score": 1.549
   },
   {
    "signal_date": "20261105",
@@ -12518,7 +12572,9 @@
    "sell_px": null,
    "margin": null,
    "ret_pct": null,
-   "note": "缺口-2.3%未达承接线-2.5%"
+   "note": "缺口-2.3%未达承接线-2.5%",
+   "pool_n": 1,
+   "score": 0.0
   },
   {
    "signal_date": "20261106",
@@ -12532,7 +12588,9 @@
    "sell_px": null,
    "margin": 0.025,
    "ret_pct": null,
-   "note": "缺口2.0%未达承接线-2.5%"
+   "note": "缺口2.0%未达承接线-2.5%",
+   "pool_n": 9,
+   "score": 0.952
   },
   {
    "signal_date": "20261109",
@@ -12546,7 +12604,9 @@
    "sell_px": null,
    "margin": 1.24,
    "ret_pct": null,
-   "note": "缺口0.5%未达承接线-2.5%"
+   "note": "缺口0.5%未达承接线-2.5%",
+   "pool_n": 4,
+   "score": 1.08
   },
   {
    "signal_date": "20261110",
@@ -12560,7 +12620,9 @@
    "sell_px": null,
    "margin": 0.594,
    "ret_pct": null,
-   "note": "top1评分0.30低于门槛1.00"
+   "note": "top1评分0.30低于门槛1.00",
+   "pool_n": 2,
+   "score": 0.297
   },
   {
    "signal_date": "20261111",
@@ -12574,7 +12636,9 @@
    "sell_px": null,
    "margin": 0.118,
    "ret_pct": null,
-   "note": "top1评分0.71低于门槛1.00"
+   "note": "top1评分0.71低于门槛1.00",
+   "pool_n": 5,
+   "score": 0.709
   },
   {
    "signal_date": "20261112",
@@ -12613,7 +12677,9 @@
    "sell_px": null,
    "margin": 0.126,
    "ret_pct": null,
-   "note": "缺口-0.9%未达承接线-2.5%"
+   "note": "缺口-0.9%未达承接线-2.5%",
+   "pool_n": 33,
+   "score": 1.505
   },
   {
    "signal_date": "20261116",
@@ -12627,7 +12693,9 @@
    "sell_px": null,
    "margin": 0.314,
    "ret_pct": null,
-   "note": "缺口-0.1%未达承接线-2.5%"
+   "note": "缺口-0.1%未达承接线-2.5%",
+   "pool_n": 18,
+   "score": 1.138
   },
   {
    "signal_date": "20261117",
@@ -12641,7 +12709,9 @@
    "sell_px": null,
    "margin": 0.564,
    "ret_pct": null,
-   "note": "缺口0.0%未达承接线-2.5%"
+   "note": "缺口0.0%未达承接线-2.5%",
+   "pool_n": 11,
+   "score": 1.174
   },
   {
    "signal_date": "20261118",
@@ -12655,7 +12725,9 @@
    "sell_px": null,
    "margin": 0.123,
    "ret_pct": null,
-   "note": "缺口0.5%未达承接线-2.5%"
+   "note": "缺口0.5%未达承接线-2.5%",
+   "pool_n": 10,
+   "score": 0.844
   },
   {
    "signal_date": "20261119",
@@ -12669,7 +12741,9 @@
    "sell_px": null,
    "margin": 0.227,
    "ret_pct": null,
-   "note": "缺口-2.5%未达承接线-2.5%"
+   "note": "缺口-2.5%未达承接线-2.5%",
+   "pool_n": 12,
+   "score": 1.115
   },
   {
    "signal_date": "20261120",
@@ -12683,7 +12757,9 @@
    "sell_px": null,
    "margin": 1.244,
    "ret_pct": null,
-   "note": "缺口-1.9%未达承接线-2.5%"
+   "note": "缺口-1.9%未达承接线-2.5%",
+   "pool_n": 2,
+   "score": 0.622
   },
   {
    "signal_date": "20261123",
@@ -12697,7 +12773,9 @@
    "sell_px": null,
    "margin": 1.386,
    "ret_pct": null,
-   "note": "缺口-1.0%未达承接线-2.5%"
+   "note": "缺口-1.0%未达承接线-2.5%",
+   "pool_n": 2,
+   "score": 0.693
   },
   {
    "signal_date": "20261124",
@@ -12711,7 +12789,9 @@
    "sell_px": null,
    "margin": 0.594,
    "ret_pct": null,
-   "note": "缺口-0.6%未达承接线-2.5%"
+   "note": "缺口-0.6%未达承接线-2.5%",
+   "pool_n": 2,
+   "score": 0.297
   },
   {
    "signal_date": "20261125",
@@ -12725,7 +12805,9 @@
    "sell_px": null,
    "margin": 0.329,
    "ret_pct": null,
-   "note": "缺口0.2%未达承接线-2.5%"
+   "note": "缺口0.2%未达承接线-2.5%",
+   "pool_n": 8,
+   "score": 1.034
   },
   {
    "signal_date": "20261126",
@@ -12739,7 +12821,9 @@
    "sell_px": null,
    "margin": null,
    "ret_pct": null,
-   "note": "缺口0.3%未达承接线-2.5%"
+   "note": "缺口0.3%未达承接线-2.5%",
+   "pool_n": 1,
+   "score": 0.0
   },
   {
    "signal_date": "20261127",
@@ -12753,7 +12837,9 @@
    "sell_px": null,
    "margin": 0.116,
    "ret_pct": null,
-   "note": "缺口-0.8%未达承接线-2.5%"
+   "note": "缺口-0.8%未达承接线-2.5%",
+   "pool_n": 0,
+   "score": 0.496
   },
   {
    "signal_date": "20261127",
@@ -12767,7 +12853,9 @@
    "sell_px": null,
    "margin": 0.182,
    "ret_pct": null,
-   "note": "缺口1.1%未达承接线-2.5%"
+   "note": "缺口1.1%未达承接线-2.5%",
+   "pool_n": 0,
+   "score": 0.951
   },
   {
    "signal_date": "20261127",
@@ -12781,7 +12869,9 @@
    "sell_px": null,
    "margin": null,
    "ret_pct": null,
-   "note": "缺口2.6%未达承接线-2.5%"
+   "note": "缺口2.6%未达承接线-2.5%",
+   "pool_n": 0,
+   "score": 0.0
   },
   {
    "signal_date": "20261130",
@@ -12795,7 +12885,9 @@
    "sell_px": null,
    "margin": 0.044,
    "ret_pct": null,
-   "note": "缺口-2.2%未达承接线-2.5%"
+   "note": "缺口-2.2%未达承接线-2.5%",
+   "pool_n": 0,
+   "score": 0.198
   },
   {
    "signal_date": "20261130",
@@ -12809,7 +12901,9 @@
    "sell_px": null,
    "margin": 0.328,
    "ret_pct": null,
-   "note": "缺口-1.6%未达承接线-2.5%"
+   "note": "缺口-1.6%未达承接线-2.5%",
+   "pool_n": 0,
+   "score": 0.797
   },
   {
    "signal_date": "20261130",
@@ -12823,7 +12917,9 @@
    "sell_px": null,
    "margin": 0.209,
    "ret_pct": null,
-   "note": "缺口-1.5%未达承接线-2.5%"
+   "note": "缺口-1.5%未达承接线-2.5%",
+   "pool_n": 0,
+   "score": 0.174
   },
   {
    "signal_date": "20261201",
@@ -12837,7 +12933,9 @@
    "sell_px": null,
    "margin": 0.436,
    "ret_pct": null,
-   "note": "缺口0.4%未达承接线-2.5%"
+   "note": "缺口0.4%未达承接线-2.5%",
+   "pool_n": 28,
+   "score": 1.672
   },
   {
    "signal_date": "20261202",
@@ -12851,7 +12949,9 @@
    "sell_px": null,
    "margin": null,
    "ret_pct": null,
-   "note": "缺口-0.9%未达承接线-2.5%"
+   "note": "缺口-0.9%未达承接线-2.5%",
+   "pool_n": 1,
+   "score": 0.0
   },
   {
    "signal_date": "20261204",
@@ -12890,7 +12990,9 @@
    "sell_px": null,
    "margin": 0.202,
    "ret_pct": null,
-   "note": "缺口-0.5%未达承接线-2.5%"
+   "note": "缺口-0.5%未达承接线-2.5%",
+   "pool_n": 14,
+   "score": 0.888
   },
   {
    "signal_date": "20261208",
@@ -12904,7 +13006,9 @@
    "sell_px": null,
    "margin": 1.302,
    "ret_pct": null,
-   "note": "缺口-0.8%未达承接线-2.5%"
+   "note": "缺口-0.8%未达承接线-2.5%",
+   "pool_n": 2,
+   "score": 0.651
   },
   {
    "signal_date": "20261209",
@@ -12918,7 +13022,9 @@
    "sell_px": null,
    "margin": 0.826,
    "ret_pct": null,
-   "note": "缺口0.4%未达承接线-2.5%"
+   "note": "缺口0.4%未达承接线-2.5%",
+   "pool_n": 8,
+   "score": 1.333
   },
   {
    "signal_date": "20261210",
@@ -12932,7 +13038,9 @@
    "sell_px": null,
    "margin": 0.426,
    "ret_pct": null,
-   "note": "top1评分0.48低于门槛1.00"
+   "note": "top1评分0.48低于门槛1.00",
+   "pool_n": 3,
+   "score": 0.477
   }
  ],
  "trades_executed_recent": [
