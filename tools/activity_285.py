@@ -4,7 +4,12 @@
 ------------
 用户反复问"怎么不交易"。等待期读数只回答了"多久没成交", 没回答"这正常吗"。
 把 3200 个交易日按当日最终状态归类, 就能给出一个硬数字:
-**81% 的交易日系统不下手**, 其中最常见的是"风控日等一个 -2.5% 的开盘缺口"。
+**81% 的交易日系统不下手**。
+
+★ 第二百八十六轮修正: 原先按代码判定顺序(note 字段)归类, 缺口判定在最前面, 于是
+"池深 3 只、缺口也没到"的日子被记成"缺口没到", 把 41% 算成"在等缺口"。实际上那些天
+即使缺口到了也不会买。给未成交记录补上 pool_n / score 之后, 改按**最根本的那道闸**
+归类, 结果变成: 池深不足 36.4% / 无候选 17.0% / 缺口 18.5% / 评分 7.4%。
 
 口径
 ----
@@ -39,16 +44,28 @@ from src.config import load_config  # noqa: E402
 KEYS = ["总收益率%", "年化收益率%", "最大回撤%", "卡玛比率", "交易次数", "胜率%", "平均单笔收益%"]
 
 
-def _cat(note: str) -> str:
-    n = str(note or "")
-    if not n:
+def _cat_day(recs: list[dict], gate: float, pool_dead: int) -> str:
+    """按"最根本的那道闸"归类, 不按代码判定顺序。
+
+    代码里缺口判定在最前面, 所以"池深 3 只、缺口也没到"的日子会被记成"缺口没到",
+    可实际上即使缺口到了也不会买(仓位被池深乘成 0)。第二百八十六轮给未成交记录补了
+    pool_n / score 之后, 才能按真正卡住它的那一条归类:
+      池深 < 11  ->  pool   (第一道闸: 连一手都不给)
+      评分 < 门槛 ->  score
+      缺口没到   ->  gap
+    """
+    if any(str(r.get("note") or "") == "" and r.get("ret_pct") is not None for r in recs):
         return "exec"
-    if n.startswith("top1评分"):
-        return "score"
-    if "未达承接线" in n:
-        return "gap"
-    if "池" in n:
+    main = [r for r in recs if r.get("pool") == "main"] or recs
+    pns = [int(r["pool_n"]) for r in main if r.get("pool_n") not in (None, "")]
+    if pns and 0 < max(pns) < pool_dead:
         return "pool"
+    scs = [float(r["score"]) for r in main if r.get("score") not in (None, "")]
+    if scs and max(scs) < gate:
+        return "score"
+    for r in main:
+        if "未达承接线" in str(r.get("note") or ""):
+            return "gap"
     return "other"
 
 
@@ -60,19 +77,22 @@ def main() -> None:
         raise SystemExit("trades_all 为空 —— 检查 BT_FULL_TRADES 是否被 run_backtest 读取")
     print(f"[activity] 逐笔记录 {len(trades)} 条")
 
-    per_day: dict[str, list[str]] = {}
+    ex = cfg.get("execution") or {}
+    gate = float(ex.get("min_top1_score") or 1.0)
+    _alive = [int(t["min"]) for t in (ex.get("pool_n_tiers") or [])
+              if float(t.get("mult", 1)) > 0]
+    pool_dead = min(_alive) if _alive else 11
+
+    per_day: dict[str, list[dict]] = {}
     for t in trades:
         d = str(t.get("signal_date") or "")
         if d:
-            per_day.setdefault(d, []).append(_cat(t.get("note")))
+            per_day.setdefault(d, []).append(t)
 
     days = len(per_day)
     cnt: Counter[str] = Counter()
-    for d, cats in per_day.items():
-        if "exec" in cats:
-            cnt["exec"] += 1
-        else:
-            cnt[Counter(cats).most_common(1)[0][0]] += 1
+    for d, recs in per_day.items():
+        cnt[_cat_day(recs, gate, pool_dead)] += 1
 
     # 分母: 回测主窗口的交易日数(equity 长度), 它包含"一个候选都没有"的日子
     total_days = len(res.get("equity") or []) or days
@@ -83,11 +103,11 @@ def main() -> None:
         "exec": "成交",
         "gap": "风控日 · 开盘缺口没到 −2.5%",
         "score": "评分不足（首选 < 门槛 1.0）",
-        "pool": "池深不足",
+        "pool": "池深不足（达标 < 11 只）",
         "other": "其他（停牌 / 一字板 / 跌停顺延）",
     }
     rows = []
-    for k in ("exec", "gap", "score", "pool", "other"):
+    for k in ("exec", "pool", "score", "gap", "other"):
         if cnt.get(k):
             rows.append({"key": k, "label": labels[k], "days": cnt[k],
                          "pct": round(cnt[k] / total_days * 100, 1)})

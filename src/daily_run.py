@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 37,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
+        "plan_ver": 38,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
                                 # 281: 新增 wait(等待期读数) + t1_decision.verdict(一句话结论/压制项)
                                 # 32: 结算端改用信号日风控(与回测 buy_use_prev_day 对齐)
                                 # 33: 新增 window(任意1/3年持有分布 + 1年内回撤分布)

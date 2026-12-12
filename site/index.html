@@ -486,6 +486,9 @@ function activityCard(a) {
       <td style="text-align:right">${r.days}</td>
       <td style="text-align:right;color:var(--muted)">${r.pct.toFixed(1)}%</td>
     </tr>`).join("");
+  // 底注按数据选最大的一类, 不写死"在等缺口" —— 归类口径一变, 文案跟着变。
+  const _top = a.rows.filter(r => r.key !== "exec").slice().sort((x, y) => y.days - x.days)[0];
+  const topTxt = _top ? `最常见的原因是「${_top.label}」，占 ${_top.pct}%` : "多数日子它不出手";
   return `
   <div class="card">
     <div class="block-title" style="margin-top:0">系统日常 · 全史 ${a.window.days} 个交易日（${esc(fmtD(a.window.start))} ~ ${esc(fmtD(a.window.end))}）</div>
@@ -495,8 +498,7 @@ function activityCard(a) {
       <tbody>${rows}</tbody>
     </table>
     <div style="color:var(--muted);font-size:12px;margin-top:8px">
-      "今天不做"不是异常，是这套策略的常态：多数日子它在等一个足够深的开盘缺口，
-      而不是每天都要出手。真正的风险不是错过，而是在缺口没到时提前进场。
+      "今天不做"不是异常，是这套策略的常态：${topTxt}。真正的风险不是错过，而是在条件没到时提前进场。
     </div>
   </div>`;
 }

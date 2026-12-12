@@ -1607,7 +1607,11 @@ def _trade(p: dict, kind: str, d: str, note: str = "") -> dict:
             "buy_date": d, "buy_px": None, "sell_date": None, "sell_px": None,
             "margin": (round(float(p["score"]) - float(_t2), 3)
                        if _t2 is not None and p.get("score") is not None else None),
-            "ret_pct": None, "note": note}
+            "ret_pct": None, "note": note,
+            # 第二百八十六轮: 未成交的记录也带上池深与评分 —— 否则"为什么没买"只能
+            # 按代码里的判定顺序归因(缺口最先判), 会把"池子太小、缺口到了也不买"的日子
+            # 统统算成"在等缺口"。有了这两个字段才能按"最根本的那道闸"归类。
+            "pool_n": p.get("_pool_n"), "score": p.get("score")}
 
 
 def _fmt_date(d: str) -> str:
