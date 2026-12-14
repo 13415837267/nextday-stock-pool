@@ -218,8 +218,11 @@ jobs:
             # 第288轮: 只有时间戳在变的提交没有信息量。backtest/health/paper/replay 四个产物
             # 每次运行都会重写 run_time/updated/generated, 2026-12-13 周末实测产生了 4 条
             # "4 文件各 1 行"的提交。这里把时间戳行剔掉后再看还剩多少实质改动。
+            # 末尾的 || true: Actions 的 bash 带 -e -o pipefail, 当所有改动行都是时间戳时
+            # 第二个 grep 匹配不到任何行会返回 1, 整条管道失败 -> 步骤直接失败(而不是跳过)。
             real=$(git diff --cached -U0 | grep -E '^[+-][^+-]' \
-                   | grep -vE '"(run_time|updated|generated|update_time)"' | wc -l)
+                   | grep -vE '"(run_time|updated|generated|update_time)"' | wc -l || true)
+            real=${real:-0}
             if [ "$real" -eq 0 ]; then
               echo "只有时间戳变化(${real} 行实质改动), 跳过提交"
               git reset -q
