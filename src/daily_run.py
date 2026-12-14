@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 39,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
+        "plan_ver": 43,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
                                 # 281: 新增 wait(等待期读数) + t1_decision.verdict(一句话结论/压制项)
                                 # 32: 结算端改用信号日风控(与回测 buy_use_prev_day 对齐)
                                 # 33: 新增 window(任意1/3年持有分布 + 1年内回撤分布)
@@ -1970,37 +1970,76 @@ def main():
     except Exception as _e:      # noqa: BLE001  容量提示失败不能拖垮主流程
         _cap = {"error": f"{type(_e).__name__}: {_e}"}
 
-    track_keep = int(cfg["pages"].get("track_keep_days", 20))
-    track = []
+    # ---- 第二百八十九轮: 每日计划台账(perf) ----
+    # 用户裁定: 页面只保留三张卡片, 其中"候选追踪"与"每月涨跌统计"共用这一份台账,
+    # 口径**只有一个**: T+1 开盘买入 -> T+2 开盘卖出(不是收盘)。为什么用开盘:
+    # 开盘价是"任何人在同一时刻都能拿到的价", 不依赖当天怎么走; 收盘价会让统计跟着
+    # 日内波动漂移, 月初回看时和月末看到的数对不上。
+    perf_path = out_dir / "perf.json"
+    perf_recs: list[dict] = []
+    if perf_path.exists():
+        try:
+            perf_recs = (json.loads(perf_path.read_text(encoding="utf-8")) or {}).get("records") or []
+        except Exception:  # noqa: BLE001 台账损坏按空处理, 下面会重建
+            perf_recs = []
+    perf_by_key = {f"{r.get('signal_date')}|{r.get('code')}": r for r in perf_recs}
 
-    def _track_row(pub: str, buy: str, sell: str, code: str, name: str) -> dict | None:
-        """策略口径: T+1 开盘买 → T+2 收盘卖。
+    _bar_cache: dict[str, object] = {}
 
-        第二百八十一轮修正: 原实现算的是"信号日收盘 → 最新收盘" —— 那既不是策略的买入价,
-        也不是卖出价。信号日后涨 10% 但 T+1 高开 8% 的票, 策略只赚 2%, 旧口径会显示 +10%。
-        这是最容易被读成"策略收益"的一张表, 必须按实际买卖价算。
+    def _bar(d: str, code: str):
+        """取 (日期, 代码) 的当日行情行。
+
+        每日运行时面板只加载最近 ~30 个交易日(warm=30), 更早的买卖价必须直接读归档
+        data/panel/{date}.csv.gz —— 否则"候选追踪"里 20 天前的记录全是"待定"。
+        按日期缓存整张日表, 一次运行最多读几十个文件。
         """
+        r = row_of(d, code)
+        if r is not None:
+            return r
+        key = str(d).replace("-", "")
+        if key not in _bar_cache:
+            _fp_ = ROOT / "data" / "panel" / f"{key}.csv.gz"
+            try:
+                _bar_cache[key] = pd.read_csv(_fp_) if _fp_.exists() else None
+            except Exception:  # noqa: BLE001 归档缺一天不影响其他记录
+                _bar_cache[key] = None
+        _df = _bar_cache[key]
+        if _df is None:
+            return None
+        _sub = _df[_df["ts_code"] == code]
+        return _sub.iloc[0] if len(_sub) else None
+
+    def _perf_row(pub: str, buy: str, sell: str, code: str, name: str) -> dict | None:
         bd = str(buy or "").replace("-", "")
         sd = str(sell or "").replace("-", "")
-        rb = row_of(bd, code) if bd else None
+        # 卖出日缺失(早期记录只写了买入日): 按交易日历推 T+2
+        if bd and not sd:
+            try:
+                _pos = cal.index(bd)
+                if _pos + 1 < len(cal):
+                    sd = cal[_pos + 1]
+            except ValueError:
+                pass
+        rb = _bar(bd, code) if bd else None
         if rb is None:
-            return {"signal_date": pub, "code": code, "name": name, "buy_px": None,
-                    "sell_px": None, "ret_pct": None, "state": "待买入"}
+            # 买入日还没到(当日计划)或该日无行情: 仍要留一行, 否则"候选追踪"里看不到今天的票
+            return {"signal_date": pub, "buy_date": str(buy or ""), "sell_date": str(sell or ""),
+                    "code": code, "name": name, "buy_px": None, "sell_px": None,
+                    "ret_pct": None, "state": ("待买入" if bd else "无数据")}
         try:
             bpx = float(rb["open"])
         except Exception:  # noqa: BLE001
             return None
         if bpx <= 0:
             return None
-        rs = row_of(sd, code) if sd else None
-        if rs is not None:
-            spx, state = float(rs["close"]), "已结算"
-        else:
-            _c = close_of.get(code)
-            spx, state = (float(_c) if _c else bpx), "持有中"
-        return {"signal_date": pub, "code": code, "name": name,
-                "buy_px": round(bpx, 2), "sell_px": round(spx, 2),
-                "ret_pct": round((spx / bpx - 1) * 100, 2), "state": state}
+        rs = _bar(sd, code) if sd else None
+        spx = float(rs["open"]) if rs is not None and float(rs["open"]) > 0 else None
+        return {"signal_date": pub, "buy_date": str(buy or ""), "sell_date": str(sell or ""),
+                "code": code, "name": name,
+                "buy_px": round(bpx, 2),
+                "sell_px": (round(spx, 2) if spx else None),
+                "ret_pct": (round((spx / bpx - 1) * 100, 2) if spx else None),
+                "state": ("已结算" if spx else "待结算")}
 
     def _sys_of(pub: str, fallback_pos=None) -> dict:
         """这一期系统到底买没买、计划多少仓 —— 台账优先, 没有则退回 history 字段。"""
@@ -2013,33 +2052,59 @@ def main():
                 "sys_pos": (None if _ps is None else round(float(_ps), 1)),
                 "traded": (None if _st is None else _st == "closed")}
 
+    def _upsert(rec: dict | None, pub: str, fallback_pos=None) -> None:
+        if not rec:
+            return
+        rec.update(_sys_of(pub, fallback_pos))
+        perf_by_key[f"{rec['signal_date']}|{rec['code']}"] = rec
+
     if verified:
         _p0 = verified[0]
         if _p0.get("code"):
-            _row = _track_row(_fmt(signal_date), _fmt(buy_d) if buy_d else "",
-                              _fmt(sell_d) if sell_d else "", _p0["code"], _p0.get("name", ""))
-            if _row:
-                _row.update(_sys_of(_fmt(signal_date),
-                                    (t1_decision or {}).get("position_pct")))
-                if _row.get("sys_state") is None:
-                    _row["sys_state"] = "planned"
-                track.append(_row)
+            _upsert(_perf_row(_fmt(signal_date), _fmt(buy_d) if buy_d else "",
+                              _fmt(sell_d) if sell_d else "", _p0["code"], _p0.get("name", "")),
+                    _fmt(signal_date), (t1_decision or {}).get("position_pct"))
     for _r in history:
-        if _r.get("publish_date") == _fmt(signal_date):
-            continue
         _picks = _r.get("picks") or []
-        if not _picks:
+        if not _picks or not _picks[0].get("code"):
             continue
         _p1 = _picks[0]
-        if not _p1.get("code"):
-            continue
-        _row = _track_row(_r.get("publish_date", ""), _r.get("buy_date", ""),
-                          _r.get("sell_date", ""), _p1["code"], _p1.get("name", ""))
-        if _row:
-            _row.update(_sys_of(_r.get("publish_date", ""), _r.get("position_pct")))
-            track.append(_row)
-        if len(track) >= track_keep:
-            break
+        _upsert(_perf_row(_r.get("publish_date", ""), _r.get("buy_date", ""),
+                          _r.get("sell_date", ""), _p1["code"], _p1.get("name", "")),
+                _r.get("publish_date", ""), _r.get("position_pct"))
+
+    perf_recs = sorted(perf_by_key.values(), key=lambda x: str(x.get("signal_date", "")))[-500:]
+    try:
+        perf_path.write_text(json.dumps({"records": perf_recs}, ensure_ascii=False, indent=1),
+                             encoding="utf-8")
+    except Exception as _e:  # noqa: BLE001 台账写失败不影响当日计划
+        print(f"台账写入失败(不影响计划): {_e}")
+
+    # 按月汇总(已结算的才计入; 当月自然只统计到最新一天)
+    _bym: dict[str, list[dict]] = {}
+    for _x in perf_recs:
+        _bym.setdefault(str(_x["signal_date"])[:7], []).append(_x)
+    perf_months = []
+    for _m in sorted(_bym, reverse=True):
+        _v = _bym[_m]
+        _rs = [float(x["ret_pct"]) for x in _v if x.get("ret_pct") is not None]
+        perf_months.append({
+            "month": _m,
+            "n": len(_rs),                    # 已结算笔数(统计只用这些)
+            "n_all": len(_v),                 # 当月计划笔数(含待结算, 保证"每个股票都记录")
+            "avg": (round(sum(_rs) / len(_rs), 2) if _rs else None),
+            "win": (round(sum(1 for r in _rs if r > 0) / len(_rs) * 100, 1) if _rs else None),
+            "sum": (round(sum(_rs), 2) if _rs else None),
+            "items": [{"signal_date": x["signal_date"], "code": x["code"], "name": x.get("name", ""),
+                       "buy_px": x.get("buy_px"), "sell_px": x.get("sell_px"),
+                       "ret_pct": x.get("ret_pct"), "state": x.get("state", "")} for x in _v],
+        })
+    perf = {
+        "rule": "T+1 开盘买入 → T+2 开盘卖出",
+        "n": len([x for x in perf_recs if x.get("ret_pct") is not None]),
+        "recent": list(reversed(perf_recs))[:int(cfg["pages"].get("track_keep_days", 20))],
+        "months": perf_months,
+    }
 
     # ---- 第二百七十八轮: 上一期(买入日=今日)持仓复核 ----
     # 价格行为的强信号全部在 T+1 收盘才成立(接受/破位), 用不到 T+1 开盘的买入决策上;
@@ -2228,7 +2293,7 @@ def main():
         "monitor": monitor_info,
         "observe": observe_info,
         "wait": wait_info,        # 第281轮: 距上次成交天数 + 历史间隔分布(空仓期用)
-        "track": track,
+        "perf": perf,
         "window": win_info,       # 第281轮: 任意1年/3年持有的收益分布 + 1年内最大回撤分布
         "activity": activity,     # 第285轮: 全史每天在做什么(成交/风控缺口/评分/无候选)
         # 第一百二十五轮: 移除 "audit"(9:26 竞价确认 vs 晚间 panel 对账)。

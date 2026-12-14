@@ -8,7 +8,7 @@
   :root {
     --bg: #0b0e14; --panel: #12161f; --panel2: #171c26; --border: #232a36;
     --text: #e6edf3; --muted: #8b949e; --gold: #d4a017; --red: #f85149;
-    --green: #3fb950; --blue: #58a6ff; --purple: #a371f7;
+    --green: #3fb950; --blue: #58a6ff;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text);
@@ -19,22 +19,18 @@
   .meta { color: var(--muted); font-size: 13px; margin-top: 8px; }
   .meta b { color: var(--text); font-weight: 600; }
 
-  /* 主计划卡片 */
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
           padding: 20px 20px 18px; margin-bottom: 16px; }
-  .card.fill { border-color: #2d3a4d; }
+  .card h2 { font-size: 13px; color: var(--gold); font-weight: 600; letter-spacing: 1px; margin-bottom: 10px; }
   .stock { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .stock .name { font-size: 26px; font-weight: 700; }
   .stock .code { color: var(--muted); font-size: 14px; }
   .stock .pct { font-size: 16px; font-weight: 600; }
   .up { color: var(--red); } .down { color: var(--green); }
-  .sys-ok { color: var(--text); font-weight: 600; }
-  .sys-skip { color: var(--muted); }
   .tagline { margin-top: 10px; font-size: 14px; color: var(--muted); }
   .tagline b { color: var(--text); }
 
-  /* 时间线 */
-  .timeline { display: flex; gap: 0; margin: 18px 0; }
+  .timeline { display: flex; margin: 18px 0; }
   .tnode { flex: 1; text-align: center; position: relative; }
   .tnode:not(:last-child)::after { content: ""; position: absolute; top: 13px; right: -50%;
       width: 100%; height: 2px; background: var(--border); z-index: 0; }
@@ -44,51 +40,47 @@
   .tlabel { font-size: 13px; color: var(--text); margin-top: 6px; font-weight: 600; }
   .tdate { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-  /* 操作指令 */
   .order { border: 1px solid var(--gold); border-radius: 10px; padding: 14px 16px;
            background: linear-gradient(180deg, rgba(212,160,23,.08), transparent); }
   .order .k { color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: 2px; margin-bottom: 6px; }
   .order .rule { font-size: 15px; }
-  .order .sub { color: var(--muted); font-size: 13px; margin-top: 6px; }
-  .order.blue { border-color: var(--blue);
-                background: linear-gradient(180deg, rgba(88,166,255,.09), transparent); }
-  .order.blue .k { color: var(--blue); }
 
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .verdict { margin: 12px 0 0; padding: 10px 12px; border-radius: 6px; background: rgba(127,140,141,.08); }
+  .verdict b { font-size: 15px; }
+  .verdict span { color: var(--muted); font-size: 12px; margin-left: 8px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
   @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
   .kv { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
   .kv .k { color: var(--muted); font-size: 12px; }
-  .kv .v { font-size: 16px; font-weight: 600; margin-top: 2px; }
+  .kv .v { font-size: 14px; margin-top: 2px; }
 
-  ul.rules { padding-left: 20px; font-size: 13px; color: var(--muted); }
-  ul.rules li { margin: 5px 0; }
-  ul.rules li b { color: var(--text); }
-  .abort li { color: var(--red); }
-  .abort li b { color: var(--red); }
+  .rules { list-style: none; margin-top: 8px; }
+  .rules li { font-size: 13px; color: var(--muted); padding-left: 14px; position: relative; margin-top: 4px; }
+  .rules li::before { content: "·"; position: absolute; left: 2px; color: var(--gold); }
 
-  .block-title { font-size: 13px; color: var(--gold); font-weight: 600; margin: 16px 0 8px; letter-spacing: 1px; }
-
-  /* 补位卡 */
-  .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px;
-           padding: 2px 8px; border-radius: 4px; background: rgba(88,166,255,.15);
-           color: var(--blue); border: 1px solid rgba(88,166,255,.35); }
-  .badge.deep { background: rgba(163,113,247,.15); color: var(--purple);
-                border-color: rgba(163,113,247,.35); }
-  .fill-head { display: flex; align-items: center; gap: 10px; }
-  .fill-head .path { font-size: 19px; font-weight: 700; }
-  .ctable { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 4px; }
+  .ctable { width: 100%; border-collapse: collapse; font-size: 13px; }
   .ctable th { color: var(--muted); font-weight: 500; font-size: 12px; text-align: right;
-               padding: 6px 8px; border-bottom: 1px solid var(--border); }
-  .ctable td { padding: 6px 8px; border-bottom: 1px solid rgba(35,42,54,.6); text-align: right;
+               padding: 6px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .ctable td { padding: 6px 6px; border-bottom: 1px solid rgba(35,42,54,.6); text-align: right;
                font-variant-numeric: tabular-nums; }
   .ctable th:first-child, .ctable td:first-child { text-align: left; }
   .ctable th:nth-child(2), .ctable td:nth-child(2) { text-align: left; }
-  .ctable tr.top td { color: var(--gold); }
-  .warn { margin-top: 14px; padding: 10px 12px; border-radius: 8px; font-size: 13px;
-          background: rgba(212,160,23,.1); border: 1px solid rgba(212,160,23,.35); color: var(--gold); }
-  .err { margin-top: 14px; padding: 10px 12px; border-radius: 8px; font-size: 13px;
-         background: rgba(248,81,73,.1); border: 1px solid rgba(248,81,73,.4); color: var(--red); }
+  .muted { color: var(--muted); }
+  .tiny { font-size: 11px; }
 
+  details { border-top: 1px solid var(--border); padding: 8px 0 4px; }
+  details:first-of-type { border-top: none; }
+  summary { cursor: pointer; font-size: 14px; list-style: none; display: flex;
+            justify-content: space-between; gap: 10px; padding: 4px 0; }
+  summary::-webkit-details-marker { display: none; }
+  summary .sum-l { font-weight: 600; }
+  summary .sum-r { color: var(--muted); font-size: 13px; }
+
+  .warn { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; font-size: 13px;
+          background: rgba(212,160,23,.1); border: 1px solid rgba(212,160,23,.35); color: var(--gold); }
+  .err { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; font-size: 13px;
+         background: rgba(248,81,73,.1); border: 1px solid rgba(248,81,73,.4); color: var(--red); }
   footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);
            color: var(--muted); font-size: 12px; }
   .loading, .empty { color: var(--muted); padding: 24px 0; text-align: center; }
@@ -97,95 +89,54 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>明日操作计划</h1>
-    <div class="meta" id="meta"></div>
+    <h1>A股次日操作计划</h1>
+    <div class="meta" id="meta"><span class="muted">加载中…</span></div>
+    <div id="alerts"></div>
   </header>
-
-  <main id="main"><div class="loading">加载中…</div></main>
-
+  <div id="main"><div class="loading">加载中…</div></div>
   <footer id="footer"></footer>
 </div>
-
 <script>
-const esc = s => { const d = document.createElement("div"); d.textContent = (s == null ? "" : String(s)); return d.innerHTML; };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g,
+  c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const numStr = v => (v == null || isNaN(v)) ? "-" : Number(v).toFixed(2);
 const pctStr = v => (v == null || isNaN(v)) ? "-" : (Number(v) > 0 ? "+" : "") + Number(v).toFixed(2) + "%";
 const pctCls = v => Number(v) > 0 ? "up" : (Number(v) < 0 ? "down" : "");
-const numStr = v => (v == null || isNaN(v)) ? "-" : Number(v).toFixed(2);
-
 function fmtDate(s) {
   if (!s) return "-";
   const p = String(s).split("-");
-  return p.length === 3 ? `${p[1]}-${p[2]}` : s;
+  return p.length === 3 ? `${p[1]}-${p[2]}` : String(s);
 }
 
-/* 主策略卡（原有结构，字段不变） */
-function mainCard(m, d) {
+/* ── 卡 1：明日计划 ── */
+function planCard(m, d) {
   const tt = d.t1_decision || {};
   const step = (tt.steps && tt.steps[0]) || {};
-  // 第253/255轮: 池深分档收敛成两档("11 只以上满仓、11 只以下不做")之后, 用户看到
-  // "参考仓位 40%"会不知道 40% 从哪来。
-  // 把当日达标票数直接摆在仓位旁边 —— 它是仓位档位的唯一输入(盘后即知, 无未来函数)。
-  // pool_n=0 是备用池票(没有"池深"概念), 显示 "-" 而不是 "0 只"。
-  const pn = (tt.pool_n == null ? null : Number(tt.pool_n));
-  // 第258轮: 风控日(连续下跌第 N 日)会把仓位再压一档, 页面若只写"当日达标 12 只"而
-  //   仓位是 40%, 读者会以为 12 只对应 40%。把池深档与风控压降分别说出来。
-  const _tier = (tt.pool_tier_mult == null ? null : Math.round(Number(tt.pool_tier_mult) * 100));
-  const _risk = /风控中/.test(String(tt.buy_note || ""));
-  const pnTxt = (pn == null || pn <= 0) ? ""
-    : (_risk && _tier != null && m.position_pct != null && _tier > Number(m.position_pct))
-      ? `（当日达标 ${pn} 只→池深档 ${_tier}%，风控日压到 ${Number(m.position_pct)}%）`
-      : `（当日达标 ${pn} 只）`;
   const dt = m.dates || {};
-  // 第283轮: 今日漏斗 —— "为什么今天没票"最常被问, 而答案全在 stats 里(5583 只怎么
-  //   一步步缩到 3 只)。把它按顺序摆出来, 读者一眼能看到卡在哪一层。
-  const stt = d.stats || {};
-  const funTxt = (stt.mode === "dip" && stt.universe != null)
-    ? `今日漏斗：全市场 ${stt.universe} → 主板非ST ${stt.non_st_board} → 流动性 ${stt.liquidity}`
-      + ` → 跌3~6%缩量 ${stt.price_action} → 过趋势 ${stt.trend_ok} → 达标 ${stt.scored}`
-    : "";
-  const obs = Array.isArray(m.observe) ? m.observe : [];
-  const abt = Array.isArray(m.abort) ? m.abort : [];
-  // 第260轮: 开盘容量。730 笔买入日分钟线实测: 开盘一笔(含集合竞价)只能吃掉全天成交额的
-  //   ~0.14%(2.78% 首分钟占比 x 5% 参与率)。钱多了就必须拉长窗口, 页面把这条摆出来,
-  //   否则"参考仓位 100%"会被读成"可以随便放大"。
-  const cap = d.capacity && !d.capacity.error ? d.capacity : null;
-  const capTxt = !cap ? "" : (
-    `今日成交 ${cap.amt_yi} 亿 · 买：开盘一笔约可装 ${cap.cap_open_wan} 万` +
-    ((cap.ladder || []).filter(x => x.wait).map(x => `买 ${x.wan} 万需前 ${x.wait} 分钟`).join("；")
-      .replace(/^/, "；") || "") +
-    (cap.sell_open_wan == null ? "" :
-      `；卖：收盘前 5 分钟约装 ${cap.sell_open_wan} 万` +
-      ((cap.sell_ladder || []).filter(x => x.wait).map(x => `${x.wan} 万需前 ${x.wait} 分钟`).join("；")
-        .replace(/^/, "，") || ""))
-  );
-  // 第280轮: 市场压力读数 —— 跌停家数占全市场比重(T 日收盘即可知)。
-  // 3200 日 727 笔实测: <0.5% 档单笔 +1.26%/59%, 0.5~1% 档 +2.54%/66%, >=1% 档 +2.60%/70%,
-  // 分半窗同向。它不改仓位(同一批日子加仓会让最大回撤从 -22.9% 涨到 -42.3%),
-  // 只用来校准"今天该用多大的信心执行这一笔"。
-  const stx = (d.regime && d.regime.stress) ? d.regime.stress : null;
-  const stTxt = (!stx || stx.dn == null) ? "" :
-    `跌停 ${stx.dn} 家 · 涨停 ${stx.up} 家 · 占全市场 ${Number(stx.dn_ratio).toFixed(2)}%` +
-    (stx.band ? ` —— ${stx.band.note}` : "");
-  // 第281轮: 一句话结论。12-09 的卡片把"参考仓位 0%"和股票名并排, 读者看不出
-  // 到底是"不买"还是"轻仓买"; 这里把 t1_decision 的判定压成一句放在最上面。
   const vd = tt.verdict || null;
-  const vColor = !vd ? "" : (vd.action === "buy" ? "#27ae60" : vd.action === "watch" ? "#e67e22" : "#7f8c8d");
-  const vExtra = (vd && Array.isArray(vd.factors) && vd.factors.length > 1)
-    ? `　<span style="color:var(--muted);font-size:11px">同时：${esc(vd.factors.join(" · "))}</span>`
-    : "";
-  const vTxt = !vd ? "" : `<div style="margin:12px 0 0;padding:9px 12px;border-radius:6px;border-left:4px solid ${vColor};background:rgba(127,140,141,.08)">
-      <b style="color:${vColor};font-size:15px">${esc(vd.label)}</b>
-      <span style="color:var(--muted);font-size:12px;margin-left:8px">${esc(vd.why)}</span>${vExtra}
+  const vColor = !vd ? "#7f8c8d"
+    : (vd.action === "buy" ? "#27ae60" : vd.action === "watch" ? "#e67e22" : "#7f8c8d");
+
+  const vTxt = !vd ? "" : `
+    <div class="verdict" style="border-left:4px solid ${vColor}">
+      <b style="color:${vColor}">${esc(vd.label)}</b>
+      <span>${esc(vd.why)}</span>
     </div>`;
+  const factors = (vd && Array.isArray(vd.factors) && vd.factors.length > 1)
+    ? `<div class="tiny muted" style="margin-top:6px">同时：${esc(vd.factors.join(" · "))}</div>` : "";
+
+  const obs = (Array.isArray(m.observe) ? m.observe : []).slice(0, 3);
+
   return `
   <div class="card">
+    <h2>明日计划</h2>
     <div class="stock">
       <span class="name">${esc(m.name || "-")}</span>
       <span class="code">${esc(m.code || "")}</span>
       <span class="pct ${pctCls(m.pct)}">${pctStr(m.pct)}</span>
     </div>
-    ${vTxt}
     <div class="tagline">${m.signal ? esc(m.signal) : ""}</div>
+    ${vTxt}${factors}
 
     <div class="timeline">
       <div class="tnode"><span class="tnum">T</span><div class="tlabel">信号日</div><div class="tdate">${fmtDate(dt.signal)}</div></div>
@@ -198,410 +149,121 @@ function mainCard(m, d) {
       <div class="rule">${esc(step.rule || m.exit || "-")}</div>
     </div>
 
-    <div class="grid" style="margin-top:14px">
-      <div class="kv"><div class="k">买入方式</div><div class="v">${esc((d.plan && d.plan.buy_point) || dt.buy || "-")}</div></div>
+    <div class="grid">
+      <div class="kv"><div class="k">买入方式</div><div class="v">${esc((d.plan && d.plan.buy_point) || "-")}</div></div>
       <div class="kv"><div class="k">卖出方式</div><div class="v">${esc((d.plan && d.plan.sell_point) || m.exit || "-")}</div></div>
-      <div class="kv"><div class="k">参考仓位</div><div class="v">${m.position_pct == null ? "-" : esc(m.position_pct) + "%"}${pnTxt ? `<span style="color:var(--muted);font-size:12px;font-weight:400;margin-left:6px">${pnTxt}</span>` : ""}</div></div>
-      <div class="kv"><div class="k">评分</div><div class="v">${m.score == null ? "-" : esc(Number(m.score).toFixed(2))}${m.score_band && m.score_band.n15 ? `<span style="color:var(--muted);font-size:11px;font-weight:400;margin-left:6px">同档 ${esc(m.score_band.band)}｜1500日 ${m.score_band.n15}笔 ${m.score_band.m15 > 0 ? "+" : ""}${m.score_band.m15}%/${m.score_band.w15}%｜全史 ${m.score_band.nall}笔 ${m.score_band.mall > 0 ? "+" : ""}${m.score_band.mall}%/${m.score_band.wall}%</span>` : ""}</div></div>
+      <div class="kv"><div class="k">参考仓位</div><div class="v">${m.position_pct == null ? "-" : esc(m.position_pct) + "%"}${tt.pool_n != null ? `<span class="tiny muted" style="margin-left:6px">达标 ${esc(tt.pool_n)} 只</span>` : ""}</div></div>
+      <div class="kv"><div class="k">评分</div><div class="v">${m.score == null ? "-" : esc(Number(m.score).toFixed(2))}</div></div>
     </div>
 
-    ${funTxt ? `<div style="color:var(--muted);font-size:12px;margin-top:12px">${esc(funTxt)}</div>` : ""}
-    ${capTxt ? `<div class="order" style="margin-top:12px"><div class="k">开盘容量</div><div class="rule">${esc(capTxt)}</div></div>` : ""}
-    ${stTxt ? `<div class="order" style="margin-top:12px"><div class="k">市场压力</div><div class="rule">${esc(stTxt)}</div></div>` : ""}
-    ${obs.length ? `<div class="block-title">观察</div><ul class="rules">${obs.map(x => "<li>" + esc(x) + "</li>").join("")}</ul>` : ""}
-    ${abt.length ? `<div class="block-title" style="color:var(--red)">放弃条件</div><ul class="rules abort">${abt.map(x => "<li>" + esc(x) + "</li>").join("")}</ul>` : ""}
+    ${obs.length ? `<ul class="rules">${obs.map(x => "<li>" + esc(x) + "</li>").join("")}</ul>` : ""}
   </div>`;
 }
 
-/* 当前系统策略摘要 —— 全部从 latest.json 的 fillin.params 生成 */
-function ruleSummary(P) {
-  const parts = [];
-  if (P.cooldown_days != null && Number(P.cooldown_days) > 0)
-    parts.push(`冷却 ${P.cooldown_days} 日`);
-  if (P.list_n != null) parts.push(`名单 ${P.list_n} 只`);
-  if (P.idx_dist_max != null) parts.push(`指数 ≤ ${P.idx_dist_max}%`);
-  if (P.dist_high60_max != null) parts.push(`距高 ≤ ${P.dist_high60_max}%`);
-  if (P.break_pct_max != null) parts.push(`破位需当日跌 ${P.break_pct_max}%`);
-  if (P.deep_lo != null && P.deep_hi != null) parts.push(`深低开 ${P.deep_lo}~${P.deep_hi}%`);
-  if (P.pos_break_pct != null && P.pos_deep_pct != null)
-    parts.push(`仓位 ${P.pos_break_pct}/${P.pos_deep_pct}%`);
-  if (P.max_times != null) parts.push(`单票 ${P.max_times} 次`);
-  return parts.length ? esc(parts.join(" · ")) : "-";
-}
-
-/* 补位卡（第250轮新增 / 第251轮参数化：文案全部来自 latest.json，不写死阈值） */
-function fillCard(f, d) {
-  const broke = f.broke || f.path === "破位";
-  const pos = f.pos == null ? null : Math.round(Number(f.pos) * 100);
-  const cands = Array.isArray(f.cands) ? f.cands : [];
-  const pctTxt = (f.idx_dist == null) ? "-" : pctStr(f.idx_dist);
-
-  // 参数一律以服务端下发的 params 为准；没有就退回旧默认（兼容历史 JSON）
-  const P = f.params || {};
-  const gl = P.n1_gap_max == null ? 0.05 : Number(P.n1_gap_max);
-  const lo = P.deep_lo == null ? -9.5 : Number(P.deep_lo);
-  const hi = P.deep_hi == null ? -5.0 : Number(P.deep_hi);
-  const nmax = P.deep_rank_max == null ? (cands.length || 3) : Number(P.deep_rank_max);
-  const nskip = P.deep_skip == null ? 0 : Number(P.deep_skip);
-  const nlist = P.list_n == null ? (cands.length || 3) : Number(P.list_n);
-  const cd = P.cooldown_days == null ? 0 : Number(P.cooldown_days);
-  const trig = (1 + gl / 100).toFixed(4);
-
-  // 256: 漏斗式逐层递补 —— 每层 1 只, 第 1 层不合格才看第 2 层(最多 3 层)
-  // 257: 破位腿多一道"这只票自己也在崩"的门槛（当日跌幅 <= break_pct_max）
-  const bpct = P.break_pct_max == null ? null : Number(P.break_pct_max);
-  const rule = broke
-    ? `从第 1 层往下试：${bpct == null ? "" : `当日跌幅 ≤ ${bpct}% 且 `}开盘 ≤ 昨收 × ${trig}，合格就买，不合格才看下一层`
-    : `从第 ${nskip + 1} 层往下试：谁的开盘缺口落在 ${lo}% ~ ${hi}% 就买谁`;
-  // 注意: 下界是"跌得太深不做"(实测跌太深接不住), 不等于跌停, 别写成"跌停开"
-  const sub = broke
-    ? (nlist > 1 ? `三层都不合格就空仓（通常第 1 层就成交）` : "高开就不做")
-      + (bpct == null ? "" : `；指数破了但这只票没跌到 ${bpct}% 的不做（指数崩、个股没崩是噪声）`)
-      + (cd > 0 ? `；同路径成交后 ${cd} 个交易日内不再做` : "")
-    : `缺口低于 ${lo}% 的不做（跌得更深，次日反弹不确定）；高于 ${hi}% 也不做（跌不够）`
-      + (nskip > 0 ? `；跳过最崩的 ${nskip} 只（长期崩塌趋势，深低开后继续跌）` : "")
-      + (cd > 0 ? `；同路径成交后 ${cd} 个交易日内不再做` : "");
-
-  const rows = cands.map((c, i) => `
-    <tr class="${i === 0 ? "top" : ""}">
-      <td>第 ${c.rank != null ? c.rank : i + 1} 层</td>
-      <td>${c.name && c.name !== c.code ? esc(c.name) + " " : ""}<span style="color:var(--muted)">${esc(c.code || "")}</span></td>
-      <td>${numStr(c.close)}</td>
-      <td>${c.dh60 == null ? "-" : numStr(c.dh60) + "%"}</td>
-    </tr>`).join("");
-
-  let warn = "";
-  if (f.let_way) warn = "今天主策略也有票：9:25 补位成交则主策略停手，二选一。";
-  else if (f.blocked && f.gate_blocked) warn = "今天主策略有票但评分/池深未过（空仓）→ 补位仍不做，保持单腿纪律。";
-  else if (f.blocked) warn = "今天主策略有票 → 补位不做，钱留给主策略。";
-  else if (f.note) warn = "";
-
-  // 第二百八十一轮: 名单与上期的进出对比。
-  // 补位按"9 窗口超跌排名"选, 长期阴跌股会连续多日在榜(最近 10 个信号日相邻两日重叠 1.3/3),
-  // 只看这一屏会以为模块卡住了 —— 把"换入/换出"直接写出来。
-  const df = f.diff || null;
-  let diffTxt = "";
-  if (df && df.prev_sig) {
-    const dshort = String(df.prev_sig).slice(5);
-    if (df.same) {
-      diffTxt = `较上期（${dshort}）名单相同`;
-    } else {
-      const ins = (df.in || []).map(x => x.name || x.code).filter(Boolean);
-      const outs = (df.out || []).map(x => x.name || x.code).filter(Boolean);
-      const parts = [];
-      if (ins.length) parts.push("换入 " + ins.join("、"));
-      if (outs.length) parts.push("换出 " + outs.join("、"));
-      diffTxt = `较上期（${dshort}）：` + (parts.join("；") || "仅顺序变化");
-    }
-  }
-
-  return `
-  <div class="card fill">
-    <div class="fill-head">
-      <span class="badge ${broke ? "" : "deep"}">补位</span>
-      <span class="path">${esc(f.path || "-")}</span>
-      <span class="pct ${pctCls(f.idx_dist)}" style="font-size:14px">指数 ${pctTxt}</span>
-    </div>
-    <div class="tagline">${esc(f.note || "")}</div>
-    ${diffTxt ? `<div class="sub" style="margin-top:6px;color:var(--muted)">${esc(diffTxt)}</div>` : ""}
-
-    <div class="grid" style="margin-top:14px">
-      <div class="kv"><div class="k">路径仓位</div><div class="v">${pos == null ? "-" : pos + "%"}</div></div>
-      <div class="kv"><div class="k">漏斗 / 实际</div><div class="v">${cands.length} 层 · 9:25 只买 1 只</div></div>
-    </div>
-
-    <div class="order blue" style="margin-top:14px">
-      <div class="k">明早 9:25</div>
-      <div class="rule">${esc(rule)}</div>
-      <div class="sub">${esc(sub)}</div>
-    </div>
-
-    ${cands.length ? `<div class="block-title">漏斗（按 9 窗口超跌排名${nskip > 0 && !broke ? `，从第 ${nskip + 1} 名起` : ""}；前一层不合格才看下一层）</div>
-    <table class="ctable">
-      <thead><tr><th>层级</th><th>股票</th><th>收盘</th><th>距60日高</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>` : ""}
-
-    ${warn ? `<div class="warn">${esc(warn)}</div>` : ""}
-  </div>`;
-}
-
-function reviewCard(r) {
-  if (!r || !Array.isArray(r.items) || !r.items.length) return "";
-  const rows = r.items.map(x => {
-    const st = x.state === "accept" ? ["接受", "up", "站上前日最高"]
-             : x.state === "break" ? ["破位", "down", "跌破前日最低"]
-             : ["中性", "", "前日区间内"];
-    return `<tr>
-      <td>${esc(x.name || "")} <span style="color:var(--muted)">${esc(x.code || "")}</span></td>
-      <td class="${pctCls(x.pct)}">${pctStr(x.pct)}</td>
-      <td class="${st[1]}" style="font-weight:600">${st[0]}</td>
-      <td style="color:var(--muted);font-size:12px">${st[2]} ${numStr(x.low_ref)}–${numStr(x.high_ref)}</td>
-    </tr>`;
-  }).join("");
-  const nb = r.n_break || 0;
-  // 第二百八十一轮: 区分"昨天真的买了"与"昨天系统判定不做"。
-  // r.bought === false 表示昨日仓位是 0(池深不足/风控), 没有持仓可卖 ——
-  // 此时再说"别在明天开盘割"会误导。旧数据没有 bought 字段(undefined)时保持原文案。
-  const bought = r.bought !== false;
-  const holdNote = nb > 0
-    ? `破位 ${nb} 只：承接已失败，但<b>别在明天开盘割</b> —— 这类票 T+2 日内平均 +0.85%（57% 上涨），开盘卖比收盘卖低 0.81pp，按计划收盘走。`
-    : `无破位。接受组是右尾所在（实测 +8.14%/胜率 95%），按计划持有到收盘。`;
-  const posTxt = (r.planned_pos_pct == null) ? "0%" : (r.planned_pos_pct + "%");
-  // 第282轮: void(计划了仓位但缺口没到) 与"判定空仓"是两件事, 分开说。
-  const tail = (nb > 0 ? `收盘跌破前日最低（承接失败）。` : `收盘收在前日区间内或上方。`)
-             + ` 它不影响今天的任何决定。`;
-  let skipNote;
-  if (r.sys_state === "void" && r.gap_pct != null && Number(r.planned_pos_pct) > 0) {
-    const fl = (r.floor_pct == null) ? "−2.5" : Number(r.floor_pct).toFixed(2);
-    const gp = Number(r.gap_pct);
-    skipNote = `昨日系统计划 <b>${posTxt}</b> 仓，但开盘缺口 ${gp >= 0 ? "+" : ""}${gp.toFixed(2)}% `
-      + `没有达到 ${fl}% 的承接门槛，<b>没有成交</b>。这里只是把这只票的 T+1 结构补完：` + tail;
-  } else {
-    skipNote = `昨日系统判定仓位 ${posTxt}，<b>没有买入</b>，这里只是把这只票的 T+1 结构补完：` + tail;
-  }
-  return `
-  <div class="card">
-    <div class="block-title" style="margin-top:0">${bought ? "持仓复核 · 买入日 " + esc(fmtDate(r.buy_date)) : "昨日候选复核 · 未买入（" + esc(fmtDate(r.buy_date)) + "）"}</div>
-    <table class="ctable">
-      <thead><tr><th>股票</th><th>当日</th><th>结构</th><th>前日区间</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
-    <div style="color:var(--muted);font-size:12px;margin-top:8px">${bought ? holdNote : skipNote}</div>
-  </div>`;
-}
-
-function trackCard(track) {
-  if (!Array.isArray(track) || !track.length) return "";
-  // 第281轮: 改成策略口径 T+1 开盘买 → T+2 收盘卖。
-  // 原表头是"信号收盘 → 最新收盘", 既不是买入价也不是卖出价 —— 信号日后涨 10% 但
-  // T+1 高开 8% 的票, 策略只赚 2%, 旧口径会读成 +10%。
-  // 第282轮: 新增"系统"列 —— 这张表原先只给"若按计划买入"的收益, 但绝大多数日子的
-  // 计划仓位是 0(void/未触发), 读者会把未发生的收益当成策略战绩。现在逐行标出系统口径,
-  // 并在表头汇总"真正成交的几笔合计多少"。
-  let nTrade = 0, eq = 1.0, nGap = 0, nSkip = 0;
-  const rows = track.map(t => {
-    // 兼容旧结构(close/latest_close/chg_pct): 新口径字段未生成时退回旧列, 避免整张表空白。
-    const bp = (t.buy_px != null) ? t.buy_px : t.close;
-    const sp = (t.sell_px != null) ? t.sell_px : t.latest_close;
-    const rp = (t.ret_pct != null) ? t.ret_pct : t.chg_pct;
-    const legacy = (t.buy_px == null && t.chg_pct != null);
+/* ── 卡 2：候选追踪 ── */
+function trackCard(p) {
+  const rows = (p.recent || []);
+  if (!rows.length) return "";
+  const body = rows.map(t => {
     const pos = (t.sys_pos == null) ? null : Number(t.sys_pos);
-    const st = t.sys_state;
-    let sysTxt, sysCls = "sys-skip";
-    if (st === "closed") {
-      sysTxt = "成交 " + (pos == null ? "" : pos + "%");
-      sysCls = "sys-ok";
-      if (rp != null && pos != null) { nTrade += 1; eq *= (1 + pos / 100 * rp / 100); }
-    } else if (st === "void") {
-      // void 有两种: 计划了仓位但缺口没到(未触发), 与计划仓位本来就是 0(空仓)。
-      // 混成一句会把"池深不足不做"说成"缺口没到", 两个原因对应完全不同的应对。
-      if (pos != null && pos > 0) { sysTxt = "未触发"; nGap += 1; }
-      else { sysTxt = "空仓"; nSkip += 1; }
-    } else if (st === "planned") {
-      sysTxt = (pos != null && pos > 0) ? ("待成交 " + pos + "%") : "空仓";
-    } else if (st === "cancelled") {
-      sysTxt = "取消";
-    } else {
-      sysTxt = (pos == null ? "—" : (pos > 0 ? "计划 " + pos + "%" : "空仓"));
-    }
-    return `
-    <tr>
+    let sysTxt = "—", sysCls = "muted";
+    if (t.sys_state === "closed") { sysTxt = "成交 " + (pos == null ? "" : pos + "%"); sysCls = ""; }
+    else if (t.sys_state === "void") { sysTxt = (pos != null && pos > 0) ? "未触发" : "空仓"; }
+    else if (t.sys_state === "planned") { sysTxt = "待成交"; }
+    return `<tr>
       <td>${fmtDate(t.signal_date)}</td>
-      <td>${esc(t.name || "")} <span style="color:var(--muted)">${esc(t.code || "")}</span></td>
-      <td>${numStr(bp)}</td>
-      <td>${numStr(sp)}${t.state === "持有中" ? `<span style="color:var(--muted);font-size:11px;margin-left:4px">持有中</span>` : (t.state === "待买入" ? `<span style="color:var(--muted);font-size:11px;margin-left:4px">待买入</span>` : "")}</td>
-      <td class="${pctCls(rp)}">${rp == null ? "-" : pctStr(rp)}${st !== "closed" && rp != null ? `<span style="color:var(--muted);font-size:10px;margin-left:3px">若买入</span>` : ""}${legacy ? `<span style="color:var(--muted);font-size:10px;margin-left:3px">旧口径</span>` : ""}</td>
-      <td class="${sysCls}" style="font-size:12px">${esc(sysTxt)}</td>
+      <td>${esc(t.name || "")} <span class="muted tiny">${esc(t.code || "")}</span></td>
+      <td>${numStr(t.buy_px)}</td>
+      <td>${t.sell_px == null ? '<span class="muted">待定</span>' : numStr(t.sell_px)}</td>
+      <td class="${pctCls(t.ret_pct)}">${pctStr(t.ret_pct)}</td>
+      <td class="${sysCls} tiny">${esc(sysTxt)}</td>
     </tr>`;
   }).join("");
-  const eqPct = (eq - 1) * 100;
-  const rest = Math.max(0, track.length - nTrade);
-  const sumTxt = nTrade
-    ? `近 ${track.length} 期：系统成交 <b>${nTrade}</b> 笔，按计划仓位合计 <b class="${eqPct >= 0 ? "up" : "down"}">${eqPct >= 0 ? "+" : ""}${eqPct.toFixed(2)}%</b>；其余 ${rest} 期空仓`
-      + (nGap ? `（其中 ${nGap} 期计划了仓位、开盘缺口没到）` : "") + "。"
-    : `近 ${track.length} 期：系统<b>一笔未成交</b>`
-      + (nGap ? `（其中 ${nGap} 期计划了仓位、开盘缺口没到）` : "") + "。右列是「若买入」，不是战绩。";
   return `
   <div class="card">
-    <div class="block-title" style="margin-top:0">候选跟踪 · 每日首选</div>
-    <div style="font-size:13px;margin:2px 0 8px">${sumTxt}</div>
+    <h2>候选追踪</h2>
     <table class="ctable">
-      <thead><tr><th>信号日</th><th>股票</th><th>买入价(T+1开)</th><th>卖出价(T+2收)</th><th>若买入</th><th>系统</th></tr></thead>
-      <tbody>${rows}</tbody>
+      <thead><tr><th>信号日</th><th>股票</th><th>买入(T+1开)</th><th>卖出(T+2开)</th><th>涨跌</th><th>系统</th></tr></thead>
+      <tbody>${body}</tbody>
     </table>
-    <div style="color:var(--muted);font-size:12px;margin-top:8px">价格按策略口径：T+1 开盘 → T+2 收盘（未计佣金/滑点）。"系统"列才是实际发生的：只按计划仓位买、缺口没到就不买。</div>
+    <div class="tiny muted" style="margin-top:8px">近 ${rows.length} 期；"系统"列才是实际发生的（成交/空仓/缺口未触发）。</div>
   </div>`;
 }
 
-function windowCard(w) {
-  if (!w || !w.y1 || !w.y3) return "";
-  const p = x => (x >= 0 ? "+" : "") + x.toFixed(1) + "%";
-  const c = x => (x >= 0 ? "up" : "down");
+/* ── 卡 3：每日计划股票涨跌计算（按月） ── */
+function perfCard(p) {
+  const months = p.months || [];
+  if (!months.length) return "";
+  const blocks = months.map((mo, i) => {
+    const rows = (mo.items || []).map(x => `<tr>
+        <td>${fmtDate(x.signal_date)}</td>
+        <td>${esc(x.name || "")} <span class="muted tiny">${esc(x.code || "")}</span></td>
+        <td>${numStr(x.buy_px)}</td>
+        <td>${x.sell_px == null ? '<span class="muted">待定</span>' : numStr(x.sell_px)}</td>
+        <td class="${pctCls(x.ret_pct)}">${x.ret_pct == null ? '<span class="muted">待定</span>' : pctStr(x.ret_pct)}</td>
+      </tr>`).join("");
+    const nAll = (mo.n_all == null) ? mo.n : mo.n_all;
+    const head = `${nAll} 笔` + (nAll !== mo.n ? `（已结算 ${mo.n}）` : "");
+    return `
+    <details ${i === 0 ? "open" : ""}>
+      <summary>
+        <span class="sum-l">${esc(mo.month)}</span>
+        <span class="sum-r">${head} · 平均 <b class="${pctCls(mo.avg)}">${mo.avg == null ? "—" : pctStr(mo.avg)}</b> · 胜率 ${mo.win == null ? "—" : mo.win + "%"}</span>
+      </summary>
+      <table class="ctable" style="margin:6px 0 10px">
+        <thead><tr><th>信号日</th><th>股票</th><th>买入(T+1开)</th><th>卖出(T+2开)</th><th>涨跌</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </details>`;
+  }).join("");
   return `
   <div class="card">
-    <div class="block-title" style="margin-top:0">你可能经历什么 · 全史 ${w.n_years} 年（${esc(w.span[0])} ~ ${esc(w.span[1])}）</div>
-    <table class="ctable">
-      <thead><tr><th>持有窗口</th><th>最差</th><th>P10</th><th>中位</th><th>说明</th></tr></thead>
-      <tbody>
-        <tr>
-          <td>任意 1 年</td>
-          <td class="${c(w.y1.worst)}">${p(w.y1.worst)}</td>
-          <td class="${c(w.y1.p10)}">${p(w.y1.p10)}</td>
-          <td class="${c(w.y1.median)}">${p(w.y1.median)}</td>
-          <td>${w.y1.neg}% 的 1 年窗口为负</td>
-        </tr>
-        <tr>
-          <td>任意 3 年</td>
-          <td class="${c(w.y3.worst)}">${p(w.y3.worst)}</td>
-          <td>-</td>
-          <td class="${c(w.y3.median)}">${p(w.y3.median)}</td>
-          <td>${w.y3.worst >= 0 ? "从未为负" : "出现过亏损窗口"}</td>
-        </tr>
-        <tr>
-          <td>任意 1 年内的最大回撤</td>
-          <td class="down">${w.dd1.worst.toFixed(1)}%</td>
-          <td>-</td>
-          <td class="down">${w.dd1.median.toFixed(1)}%</td>
-          <td>按窗口内峰值计</td>
-        </tr>
-      </tbody>
-    </table>
-    <div style="color:var(--muted);font-size:12px;margin-top:8px">
-      ${w.flat && w.flat.n
-        ? `单点年化会骗人：全史 ${w.flat.total} 个自然年里有 ${w.flat.n} 年低于 10%（${esc(w.flat.years.join(" / "))}）。`
-        : ""}
-      上表是同一段净值的滚动分布，含双边成本与滑点、1.0× 杠杆、不含补位。
+    <h2>每日计划股票涨跌计算</h2>
+    <div class="tiny muted" style="margin-bottom:8px">
+      口径：T+1 开盘买入 → T+2 开盘卖出；每月统计，当月计算至最新一天（未到卖出日的标"待定"，不计入均值）。共 ${p.n} 笔已结算。
     </div>
-  </div>`;
-}
-
-function activityCard(a) {
-  if (!a || !Array.isArray(a.rows) || !a.rows.length) return "";
-  const fmtD = s => String(s || "").length === 8
-    ? `${String(s).slice(0, 4)}-${String(s).slice(4, 6)}-${String(s).slice(6)}` : String(s || "");
-  const rows = a.rows.map(r => `
-    <tr>
-      <td>${esc(r.label)}</td>
-      <td style="text-align:right">${r.days}</td>
-      <td style="text-align:right;color:var(--muted)">${r.pct.toFixed(1)}%</td>
-    </tr>`).join("");
-  // 底注按数据选最大的一类, 不写死"在等缺口" —— 归类口径一变, 文案跟着变。
-  const _top = a.rows.filter(r => r.key !== "exec").slice().sort((x, y) => y.days - x.days)[0];
-  const topTxt = _top ? `最常见的原因是「${_top.label}」，占 ${_top.pct}%` : "多数日子它不出手";
-  // 第287轮: 机会供给 —— "没票"是不是因为市场越来越差? 按年看, 恰好相反。
-  const sp = a.supply || null;
-  const supplyTxt = (sp && sp.early && sp.late)
-    ? `池深达标的交易日：${sp.early.label} 年 ${sp.early.ok_pct}% → ${sp.late.label} 年 `
-      + `${sp.late.ok_pct}%（${sp.peak.y} 年 ${sp.peak.pct}%，历史最高）—— 机会没有变少，是变多了。`
-    : "";
-  return `
-  <div class="card">
-    <div class="block-title" style="margin-top:0">系统日常 · 全史 ${a.window.days} 个交易日（${esc(fmtD(a.window.start))} ~ ${esc(fmtD(a.window.end))}）</div>
-    <div style="font-size:13px;margin:2px 0 8px">${esc(a.note)}</div>
-    <table class="ctable">
-      <thead><tr><th>当日状态</th><th style="text-align:right">交易日</th><th style="text-align:right">占比</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
-    <div style="color:var(--muted);font-size:12px;margin-top:8px">
-      "今天不做"不是异常，是这套策略的常态：${topTxt}。真正的风险不是错过，而是在条件没到时提前进场。
-    </div>
-    ${supplyTxt ? `<div style="color:var(--muted);font-size:12px;margin-top:4px">${esc(supplyTxt)}</div>` : ""}
+    ${blocks}
   </div>`;
 }
 
 async function load() {
   const el = document.getElementById("main");
   const meta = document.getElementById("meta");
+  const alerts = document.getElementById("alerts");
   const foot = document.getElementById("footer");
   try {
     const r = await fetch("./data/latest.json?t=" + Date.now());
     if (!r.ok) throw new Error("HTTP " + r.status);
     const d = await r.json();
 
-    // ── 数据获取时间 ──
     const t = d.update_time || "-";
     const sd = d.signal_date || "-";
-    // 数据超过 78 小时未更新 -> 顶上一根黄条（周五收盘到周一开盘最多约 66 小时）
-    let stale = "";
+    meta.innerHTML = `数据获取时间 <b>${esc(t)}</b> · 信号日 <b>${esc(sd)}</b>`;
+
+    let warn = "";
     if (d.update_time) {
       const age = (Date.now() - new Date(String(d.update_time).replace(/-/g, "/")).getTime()) / 36e5;
       if (isFinite(age) && age > 78) {
-        stale = `<div class="warn" style="margin:10px 0 0">数据已 ${Math.floor(age / 24)} 天未更新`
-              + `（最近一次 ${esc(d.update_time)}），可能定时任务中断，勿据此下单。</div>`;
+        warn += `<div class="warn">数据已 ${Math.floor(age / 24)} 天未更新（最近一次 ${esc(d.update_time)}），可能定时任务中断，勿据此下单。</div>`;
       }
     }
-    const dqErrs = (d.data_quality && Array.isArray(d.data_quality.errors)) ? d.data_quality.errors : [];
-    let dqWarn = "";
-    if (dqErrs.length) {
-      dqWarn = `<div class="err" style="margin:10px 0 0">数据质量异常 ${dqErrs.length} 项：`
-             + `${esc(dqErrs.join("；"))}，可能污染信号，勿据此下单。</div>`;
+    const errs = (d.data_quality && Array.isArray(d.data_quality.errors)) ? d.data_quality.errors : [];
+    if (errs.length) {
+      warn += `<div class="err">数据质量异常 ${errs.length} 项：${esc(errs.join("；"))}，可能污染信号，勿据此下单。</div>`;
     }
-    const mon = d.monitor || null;
-    let monWarn = "";
-    if (mon && mon.level && (mon.level.indexOf("黄") === 0 || mon.level.indexOf("红") === 0 || mon.level.indexOf("深红") === 0)) {
-      const cls = mon.level.indexOf("红") !== -1 ? "err" : "warn";
-      const drift = (typeof mon.drift_pct === "number")
-        ? `，vs 回测基准 ${mon.benchmark_mean_pct}% 漂移 ${mon.drift_pct >= 0 ? "+" : ""}${mon.drift_pct}pp` : "";
-      monWarn = `<div class="${cls}" style="margin:10px 0 0">失效监测[${esc(mon.level)}] 近${mon.window}笔均值 ${mon.mean_pct}%${drift}。${esc(mon.note)}</div>`;
-    }
-    // 第281轮: 等待期读数 —— 很久不成交是这个策略的常态(风控日成交间隔中位 67 天),
-    // 把它摆出来, 免得把"正常等待"读成"系统停了"。
-    const wt = d.wait;
-    let waitTxt = "";
-    if (wt && wt.days != null) {
-      waitTxt = ` · 距上次成交 <b>${wt.days}</b> 天`;
-      if (wt.n30 != null) {
-        const cls = wt.n30 === 0 ? " style=\"color:var(--warn,#c0392b)\"" : "";
-        waitTxt += ` · 近 30 个交易日成交 <b${cls}>${wt.n30}</b> 笔（历史均值 ${wt.hist30}）`;
-      }
-      waitTxt += `　<span style="color:var(--muted)">历史间隔 中位 ${wt.hist.p50} / P90 ${wt.hist.p90} / 最长 ${wt.hist.max} 天</span>`;
-    }
-    // 第281轮: 今日数据未落库的显式提示。
-    // 只按"工作日 + 15:00 后 + 信号日不是今天"判断; 节假日会误报一次(次日自动消失),
-    // 宁可多提示一次, 也不要让"停更"看起来像"一切正常"。
-    let lagTxt = "";
-    try {
-      const now = new Date();
-      const wd = now.getDay();
-      const p2 = x => String(x).padStart(2, "0");
-      const todayStr = `${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())}`;
-      if (sd && sd !== "-" && sd !== todayStr && wd >= 1 && wd <= 5 && now.getHours() >= 15) {
-        lagTxt = `<div class="warn" style="margin:8px 0 0">今日（${todayStr}）数据尚未落库，下面显示的是 <b>${esc(sd)}</b> 的名单。正常 16:00–19:00 更新；若一直没更新，会在次日早上自动补齐。</div>`;
-      }
-    } catch (e) { /* 提示失败不影响主渲染 */ }
-    meta.innerHTML = `数据获取时间 <b>${esc(t)}</b> · 信号日 <b>${esc(sd)}</b>`
-      + waitTxt
-      + lagTxt
-      + (d.fillin && d.fillin.params ? `<div style="margin-top:6px">当前口径：` + ruleSummary(d.fillin.params) + `</div>` : "")
-      + stale
-      + dqWarn
-      + monWarn;
+    alerts.innerHTML = warn;
 
     const m = d.plans && d.plans.main;
-    const f = (d.fillin && d.fillin.enabled && !d.fillin.error
-               && Array.isArray(d.fillin.cands) && d.fillin.cands.length) ? d.fillin : null;
-    const fErr = d.fillin && d.fillin.error;
-
     let html = "";
-    if (m) html += mainCard(m, d);
-    if (d.review) html += reviewCard(d.review);
-    if (f) html += fillCard(f, d);
-    if (!m && !f) {
-      const why = fErr ? ("补位计算失败：" + fErr) : ((d.fillin && d.fillin.note) || "");
-      html = '<div class="empty">今日无操作计划'
-           + (why ? `<br><span style="font-size:12px">${esc(why)}</span>` : "")
-           + "</div>" + html;
-    } else if (!m && f) {
-      html = '<div class="empty" style="padding:0 0 14px">主策略空仓 · 只做补位</div>' + html;
-    } else if (m && !f && fErr && d.fillin && d.fillin.enabled) {
-      html += `<div class="warn" style="margin-top:0">补位名单计算失败：${esc(fErr)}（主计划不受影响）</div>`;
+    if (m) html += planCard(m, d);
+    if (d.perf) {
+      html += trackCard(d.perf);
+      html += perfCard(d.perf);
     }
-    if (Array.isArray(d.track) && d.track.length) html += trackCard(d.track);
-    if (d.window) html += windowCard(d.window);
-    if (d.activity) html += activityCard(d.activity);
+    if (!m && !(d.perf && (d.perf.recent || []).length)) {
+      html = '<div class="empty">今日无操作计划</div>' + html;
+    }
     el.innerHTML = html;
-
     foot.innerHTML = esc(d.disclaimer || "本候选池为量化模型自动生成，仅供研究参考，不构成任何投资建议。股市有风险，入市需谨慎。");
   } catch (e) {
     meta.innerHTML = "";
