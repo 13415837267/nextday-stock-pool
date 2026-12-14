@@ -1367,9 +1367,9 @@
    "code": "000409.SZ",
    "name": "云鼎科技",
    "buy_px": 8.91,
-   "sell_px": null,
-   "ret_pct": null,
-   "state": "待结算",
+   "sell_px": 11.12,
+   "ret_pct": 24.8,
+   "state": "已结算",
    "sys_state": "void",
    "sys_pos": 0.0,
    "traded": false
@@ -1380,13 +1380,27 @@
    "sell_date": "2026-12-15",
    "code": "000628.SZ",
    "name": "高新发展",
+   "buy_px": 49.1,
+   "sell_px": null,
+   "ret_pct": null,
+   "state": "待结算",
+   "sys_state": "planned",
+   "sys_pos": 0.0,
+   "traded": false
+  },
+  {
+   "signal_date": "2026-12-14",
+   "buy_date": "2026-12-15",
+   "sell_date": "2026-12-16",
+   "code": "603097.SH",
+   "name": "江苏华辰",
    "buy_px": null,
    "sell_px": null,
    "ret_pct": null,
    "state": "待买入",
-   "sys_state": "planned",
+   "sys_state": null,
    "sys_pos": 0.0,
-   "traded": false
+   "traded": null
   }
  ]
 }

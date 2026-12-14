@@ -1,26 +1,26 @@
 {
- "update_time": "2026-12-14 15:03:29",
- "signal_date": "2026-12-11",
- "config_fp": "69402443a21b",
+ "update_time": "2026-12-14 15:35:00",
+ "signal_date": "2026-12-14",
+ "config_fp": "153ae2661370",
  "plan": {
-  "buy_date": "2026-12-14",
+  "buy_date": "2026-12-15",
   "buy_point": "开盘集合竞价(09:15-09:25挂单, 09:25成交)",
-  "sell_date": "2026-12-15",
+  "sell_date": "2026-12-16",
   "sell_point": "T+2 开盘集合竞价卖出；若开盘跌停，改为当日收盘卖出",
   "position": "若开仓: 买入评分第1名 1 只, 最高 100% 总资产仓位; 平日不设缺口门槛, T+1 开盘价直接成交(仅停牌/一字涨停买不到); 池深分档: 当日达标票 ≥31只→100%/≥1只→不做(达标≠买入只数, 恒买评分第1名; 标了不做的, 深低开仍可由下面的 gap_floor 回满仓); 出场: T+2 开盘集合竞价卖出；若开盘跌停，改为当日收盘卖出(遵守A股T+1制度, 无当日卖出)"
  },
  "strategy": "次日开盘买入 · T+2开盘卖出（趋势内缩量回调+次日开盘价成交）",
  "regime": {
   "ok": false,
-  "breadth": 0.698,
+  "breadth": 0.812,
   "mkt_above_ma": false,
   "block_days": 10,
   "max_block_days": 0,
   "reenter_frac": null,
   "stress": {
-   "dn": 12,
-   "up": 61,
-   "dn_ratio": 0.215,
+   "dn": 16,
+   "up": 52,
+   "dn_ratio": 0.287,
    "band": {
     "n": 546,
     "mean": 1.26,
@@ -31,74 +31,74 @@
   "note": "大盘风控触发(连续第10日): 次日建议空仓观望"
  },
  "stats": {
-  "universe": 5583,
+  "universe": 5582,
   "mode": "dip",
   "non_st_board": 3053,
-  "liquidity": 1007,
-  "price_action": 58,
-  "trend_ok": 3,
-  "scored": 3
+  "liquidity": 962,
+  "price_action": 32,
+  "trend_ok": 5,
+  "scored": 5
  },
  "picks": [
   {
-   "code": "000628.SZ",
-   "name": "高新发展",
-   "close": 47.7,
-   "pct": -4.58,
-   "amount_yi": 7.85,
-   "turnover_rate": 8.53,
-   "vol_ratio": 0.7,
-   "mom20": 12.7,
-   "score": 0.971,
-   "_top2": -0.113,
-   "reasons": "回调-4.6%、量比0.70(缩量)、20日动量13%、乖离-2.3%、换手8.5%、次日竞价深低开承接",
+   "code": "603097.SH",
+   "name": "江苏华辰",
+   "close": 21.09,
+   "pct": -5.81,
+   "amount_yi": 1.75,
+   "turnover_rate": 3.61,
+   "vol_ratio": 1.72,
+   "mom20": 5.4,
+   "score": 0.654,
+   "_top2": 0.544,
+   "reasons": "回调-5.8%、量比1.72(缩量)、20日动量5%、乖离1.3%、换手3.6%、次日竞价深低开承接",
    "strategy": "dip",
    "strategy_cn": "主力·趋势缩量回调",
    "pa": {
-    "structure": "前波段低点 40.50（现价高 17.8%）",
-    "effort": "涨日量/跌日量 1.04（弱平衡）",
-    "auction": "近10日冲高回落 0 次 / 收上前高 2 次（突破被接受）",
-    "retain": "收盘在 20 日区间 45% 处",
-    "relative": "20日相对强弱 18.2pp（强于市场中位）",
-    "falsify": "T+1 收盘跌破 46.99（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 40.50",
-    "falsify_price": 46.99,
-    "structure_price": 40.5,
-    "ud_vol20": 1.04,
-    "reject10": 0,
-    "accept10": 2,
-    "rng_pos20": 0.446,
-    "rs20": 18.17
+    "structure": "前波段低点 17.37（现价高 21.4%）",
+    "effort": "涨日量/跌日量 0.80（跌日更放量，供给占优）",
+    "auction": "近10日冲高回落 3 次 / 收上前高 1 次（上方拒绝为主）",
+    "retain": "收盘在 20 日区间 59% 处",
+    "relative": "20日相对强弱 8.0pp（强于市场中位）",
+    "falsify": "T+1 收盘跌破 20.57（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 17.37",
+    "falsify_price": 20.57,
+    "structure_price": 17.37,
+    "ud_vol20": 0.8,
+    "reject10": 3,
+    "accept10": 1,
+    "rng_pos20": 0.594,
+    "rs20": 7.98
    },
    "pool": "main",
-   "pool_n": 3
+   "pool_n": 5
   }
  ],
  "review": {
-  "publish_date": "2026-12-10",
-  "buy_date": "2026-12-11",
+  "publish_date": "2026-12-11",
+  "buy_date": "2026-12-14",
   "bought": false,
-  "sys_state": "void",
-  "gap_pct": -3.152,
+  "sys_state": "planned",
+  "gap_pct": null,
   "floor_pct": null,
   "planned_pos_pct": 0.0,
   "items": [
    {
-    "code": "000409.SZ",
-    "name": "云鼎科技",
-    "close": 10.12,
-    "pct": 10.0,
-    "high_ref": 9.98,
-    "low_ref": 9.03,
-    "state": "accept"
+    "code": "000628.SZ",
+    "name": "高新发展",
+    "close": 47.64,
+    "pct": -0.13,
+    "high_ref": 50.09,
+    "low_ref": 46.99,
+    "state": "neutral"
    }
   ],
-  "n_accept": 1,
+  "n_accept": 0,
   "n_break": 0
  },
  "capacity": {
-  "code": "000628.SZ",
-  "amt_yi": 7.85,
-  "cap_open_wan": 109.1,
+  "code": "603097.SH",
+  "amt_yi": 1.75,
+  "cap_open_wan": 24.3,
   "ladder": [
    {
     "wan": 10,
@@ -106,18 +106,18 @@
    },
    {
     "wan": 30,
-    "wait": 1
+    "wait": 3
    },
    {
     "wan": 100,
-    "wait": 1
+    "wait": 10
    },
    {
     "wan": 300,
-    "wait": 5
+    "wait": 60
    }
   ],
-  "sell_open_wan": 114.6,
+  "sell_open_wan": 25.5,
   "sell_ladder": [
    {
     "wan": 10,
@@ -125,133 +125,22 @@
    },
    {
     "wan": 30,
-    "wait": 1
+    "wait": 15
    },
    {
     "wan": 100,
-    "wait": 5
+    "wait": 30
    },
    {
     "wan": 300,
-    "wait": 15
+    "wait": 120
    }
   ]
  },
  "fillin": null,
  "plans": {
-  "as_of": "2026-12-11",
-  "main": {
-   "strategy": "dip",
-   "strategy_cn": "主方案 · 抄底(缩量阴线回调)",
-   "code": "000628.SZ",
-   "name": "高新发展",
-   "close": 47.7,
-   "pct": -4.58,
-   "score": 0.971,
-   "score_kind": "横截面 z 分(当日同池比较, 非 0~100)",
-   "score_band": {
-    "band": "< 1.0（低于质量门槛）",
-    "n15": 0,
-    "m15": null,
-    "w15": null,
-    "nall": 0,
-    "mall": null,
-    "wall": null,
-    "below_gate": true
-   },
-   "signal": "回调-4.6%、量比0.70(缩量)、20日动量13%、乖离-2.3%、换手8.5%、次日竞价深低开承接",
-   "observe": [
-    "系统口径: 空仓 —— 达标3只→当日不做(池窄=孤立回调); 另: 大盘风控中(连续第10日): 空仓观望",
-    "池深: 达标3只→当日不做(池窄=孤立回调)",
-    "开盘涨幅 < 10% 且非一字/非停牌才买得到 [回测口径]",
-    "价格行为·前波段低点 40.50（现价高 17.8%）",
-    "价格行为·涨日量/跌日量 1.04（弱平衡）",
-    "价格行为·近10日冲高回落 0 次 / 收上前高 2 次（突破被接受）",
-    "价格行为·收盘在 20 日区间 45% 处",
-    "价格行为·20日相对强弱 18.2pp（强于市场中位）"
-   ],
-   "abort": [
-    "开盘涨幅 >= 10%(一字/接近涨停) [回测口径]",
-    "停牌或全天无成交 [回测口径]",
-    "开盘跌幅 <= -5%: 深破位, 修复概率显著下降 [未回测, 经验规则]",
-    "价格行为反证: T+1 收盘跌破 46.99（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 40.50"
-   ],
-   "pa": {
-    "structure": "前波段低点 40.50（现价高 17.8%）",
-    "effort": "涨日量/跌日量 1.04（弱平衡）",
-    "auction": "近10日冲高回落 0 次 / 收上前高 2 次（突破被接受）",
-    "retain": "收盘在 20 日区间 45% 处",
-    "relative": "20日相对强弱 18.2pp（强于市场中位）",
-    "falsify": "T+1 收盘跌破 46.99（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 40.50",
-    "falsify_price": 46.99,
-    "structure_price": 40.5,
-    "ud_vol20": 1.04,
-    "reject10": 0,
-    "accept10": 2,
-    "rng_pos20": 0.446,
-    "rs20": 18.17
-   },
-   "exit": "T+2 当日 15:00 收盘集合竞价卖出(持满整个 T+2 交易日)",
-   "dates": {
-    "signal": "2026-12-11",
-    "buy": "2026-12-14",
-    "exit": "2026-12-15",
-    "hold_trading_days": 1,
-    "exact": true,
-    "note": "T 日收盘出信号 → T+1 开盘买入 → T+2 收盘卖出, 占用 2 个交易日"
-   },
-   "system_ok": false,
-   "position_pct": 0.0,
-   "limit_order": {
-    "place_by": "09:24",
-    "price": 47.7,
-    "deep_gap_price": 46.51,
-    "deep_gap_frac": 0.4,
-    "fill_rule": "集合竞价撮合价 <= 挂单价才成交; 成交价即开盘价, 无滑点",
-    "sell_rule": "T+2 日 14:57 后挂跌停价卖出; 收盘集合竞价统一结算价为当日收盘价, 无滑点",
-    "sell_place_at": "14:57",
-    "value_pp": 20.9,
-    "note": "两端滑点均已计入 0: 1500日 +20.87pp / 2500日 +14.60pp。前提是买入 9:24 前挂前收价、卖出 14:57 后挂跌停价; 任一端改为盘中市价, 该端增益消失"
-   },
-   "gap_ladder": [
-    {
-     "band": "≤ -2.5%",
-     "n": 33,
-     "mean": 2.034,
-     "win": 72.7,
-     "nall": 73,
-     "mall": 1.944,
-     "wall": 67.1
-    },
-    {
-     "band": "-2.5% ~ -1%",
-     "n": 78,
-     "mean": 1.684,
-     "win": 59.0,
-     "nall": 162,
-     "mall": 1.39,
-     "wall": 56.2
-    },
-    {
-     "band": "-1% ~ 0",
-     "n": 113,
-     "mean": 1.262,
-     "win": 57.5,
-     "nall": 246,
-     "mall": 0.993,
-     "wall": 55.7
-    },
-    {
-     "band": "> 0（高开）",
-     "n": 94,
-     "mean": 0.982,
-     "win": 51.1,
-     "nall": 185,
-     "mall": 0.566,
-     "wall": 51.4
-    }
-   ]
-  },
+  "as_of": "2026-12-14",
+  "main": null,
   "alt": null,
   "manual": {
    "steps": [
@@ -262,12 +151,11 @@
    ],
    "caveat": "分时确认与盘口承接两条无日线数据可回测, 属执行建议, 不计入任何统计结论。"
   },
-  "alt_note": "副策略已删除（第 213 轮：右侧追高持有多日仍负期望）",
-  "alt_error": "satellite_removed_213"
+  "empty_reason": "达标5只→当日不做(池窄=孤立回调); 另: 大盘风控中(连续第10日): 空仓观望"
  },
  "t1_decision": {
   "allow_buy": false,
-  "buy_note": "达标3只→当日不做(池窄=孤立回调); 另: 大盘风控中(连续第10日): 空仓观望",
+  "buy_note": "达标5只→当日不做(池窄=孤立回调); 另: 大盘风控中(连续第10日): 空仓观望",
   "panic_day": false,
   "floor_pct": null,
   "position_pct": 0.0,
@@ -275,14 +163,14 @@
   "month_cap_active": false,
   "cap_note": "",
   "score_gate": 0.0,
-  "top_score": 0.971,
+  "top_score": 0.654,
   "gate_blocked": false,
   "score_tier_mult": null,
   "score_tier_note": null,
-  "pool_n": 3,
+  "pool_n": 5,
   "pool_tier_mult": 0.0,
-  "pool_tier_note": "达标3只→当日不做(池窄=孤立回调)",
-  "mkt_ret_pct": 0.17,
+  "pool_tier_note": "达标5只→当日不做(池窄=孤立回调)",
+  "mkt_ret_pct": 0.66,
   "knife_mult": null,
   "knife_note": null,
   "mkt_floor_note": null,
@@ -290,16 +178,16 @@
   "steps": [
    {
     "rank": 1,
-    "code": "000628.SZ",
-    "name": "高新发展",
-    "score": 0.971,
-    "close": 47.7,
-    "pct": -4.58,
+    "code": "603097.SH",
+    "name": "江苏华辰",
+    "score": 0.654,
+    "close": 21.09,
+    "pct": -5.81,
     "pool": "main",
     "strategy": "dip",
     "strategy_cn": "主力·趋势缩量回调",
-    "pool_n": 3,
-    "rule": "当日不参与 —— 达标3只→当日不做(池窄=孤立回调); 另: 大盘风控中(连续第10日): 空仓观望",
+    "pool_n": 5,
+    "rule": "当日不参与 —— 达标5只→当日不做(池窄=孤立回调); 另: 大盘风控中(连续第10日): 空仓观望",
     "fallback": ""
    }
   ],
@@ -308,22 +196,22 @@
   "verdict": {
    "action": "skip",
    "label": "今日不做",
-   "why": "达标3只→当日不做(池窄=孤立回调); 另: 大盘风控中(连续第10日): 空仓观望",
+   "why": "达标5只→当日不做(池窄=孤立回调); 另: 大盘风控中(连续第10日): 空仓观望",
    "factors": [
-    "池深 3 < 31",
+    "池深 5 < 31",
     "大盘风控"
    ]
   }
  },
  "monitor": {
   "level": "样本不足",
-  "n": 3,
+  "n": 4,
   "window": 20,
-  "mean_pct": -2.33,
-  "win_pct": 33.3,
-  "note": "已结算3/20笔, 随实盘积累自动生效(期间维持现有风控纪律)",
+  "mean_pct": 4.36,
+  "win_pct": 50.0,
+  "note": "已结算4/20笔, 随实盘积累自动生效(期间维持现有风控纪律)",
   "benchmark_mean_pct": 1.075,
-  "drift_pct": -3.41,
+  "drift_pct": 3.29,
   "thresholds": {
    "watch_mean_pct": 1.0,
    "warn_mean_pct": 0.0,
@@ -339,8 +227,8 @@
  },
  "wait": {
   "last_fill": "2026-12-07",
-  "days": 4,
-  "pct_rank": 30.0,
+  "days": 7,
+  "pct_rank": 50.0,
   "n30": 1,
   "hist30": 6.3,
   "hist": {
@@ -354,19 +242,33 @@
  },
  "perf": {
   "rule": "T+1 开盘满仓买入 → T+2 开盘卖出",
-  "compound_pct": 49.98,
-  "n": 97,
+  "compound_pct": 87.17,
+  "n": 98,
   "recent": [
+   {
+    "signal_date": "2026-12-14",
+    "buy_date": "2026-12-15",
+    "sell_date": "2026-12-16",
+    "code": "603097.SH",
+    "name": "江苏华辰",
+    "buy_px": null,
+    "sell_px": null,
+    "ret_pct": null,
+    "state": "待买入",
+    "sys_state": null,
+    "sys_pos": 0.0,
+    "traded": null
+   },
    {
     "signal_date": "2026-12-11",
     "buy_date": "2026-12-14",
     "sell_date": "2026-12-15",
     "code": "000628.SZ",
     "name": "高新发展",
-    "buy_px": null,
+    "buy_px": 49.1,
     "sell_px": null,
     "ret_pct": null,
-    "state": "待买入",
+    "state": "待结算",
     "sys_state": "planned",
     "sys_pos": 0.0,
     "traded": false
@@ -378,9 +280,9 @@
     "code": "000409.SZ",
     "name": "云鼎科技",
     "buy_px": 8.91,
-    "sell_px": null,
-    "ret_pct": null,
-    "state": "待结算",
+    "sell_px": 11.12,
+    "ret_pct": 24.8,
+    "state": "已结算",
     "sys_state": "void",
     "sys_pos": 0.0,
     "traded": false
@@ -622,49 +524,44 @@
     "sys_state": "void",
     "sys_pos": 20.0,
     "traded": false
-   },
-   {
-    "signal_date": "2026-11-16",
-    "buy_date": "2026-11-17",
-    "sell_date": "2026-11-18",
-    "code": "603683.SH",
-    "name": "晶华新材",
-    "buy_px": 16.33,
-    "sell_px": 15.38,
-    "ret_pct": -5.82,
-    "state": "已结算",
-    "sys_state": "void",
-    "sys_pos": 40.0,
-    "traded": false
    }
   ],
   "months": [
    {
     "month": "2026-12",
-    "n": 7,
-    "n_all": 9,
-    "avg": 0.05,
-    "win": 42.9,
-    "sum": 0.36,
-    "comp": -0.18,
+    "n": 8,
+    "n_all": 10,
+    "avg": 3.15,
+    "win": 50.0,
+    "sum": 25.16,
+    "comp": 24.57,
     "items": [
      {
-      "signal_date": "2026-12-11",
-      "code": "000628.SZ",
-      "name": "高新发展",
+      "signal_date": "2026-12-14",
+      "code": "603097.SH",
+      "name": "江苏华辰",
       "buy_px": null,
       "sell_px": null,
       "ret_pct": null,
       "state": "待买入"
      },
      {
+      "signal_date": "2026-12-11",
+      "code": "000628.SZ",
+      "name": "高新发展",
+      "buy_px": 49.1,
+      "sell_px": null,
+      "ret_pct": null,
+      "state": "待结算"
+     },
+     {
       "signal_date": "2026-12-10",
       "code": "000409.SZ",
       "name": "云鼎科技",
       "buy_px": 8.91,
-      "sell_px": null,
-      "ret_pct": null,
-      "state": "待结算"
+      "sell_px": 11.12,
+      "ret_pct": 24.8,
+      "state": "已结算"
      },
      {
       "signal_date": "2026-12-09",
@@ -2570,11 +2467,10 @@
  },
  "data_quality": {
   "anomalies": [
-   "新股上市首日1只(920113.BJ等, pct脏值已在指标层置NaN, 正常)",
-   "疑似除权: pct与收盘昨收不一致共4条(600901.SH, 601328.SH, 601658.SH, 601988.SH等, 除权日属正常)"
+   "疑似除权: pct与收盘昨收不一致共3条(000972.SZ, 601939.SH, 603882.SH等, 除权日属正常)"
   ],
   "errors": [],
-  "rows": 5583
+  "rows": 5582
  },
  "disclaimer": "本候选池为量化模型自动生成, 仅供研究参考, 不构成任何投资建议。股市有风险, 入市需谨慎。"
 }

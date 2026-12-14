@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 47,         # 292: 页面口径升级为策略口径 —— 卡 3 只连乘"真的买到"的成交单
+        "plan_ver": 48,         # 292: 页面口径升级为策略口径 —— 卡 3 只连乘"真的买到"的成交单
                                 #      (perf.book), 未买入的票不再污染总复利; 池深闸门改无条件传值
                                 #      (备用池为空时不再误判为满仓)。结构变了必须重算一次。
         "unused_ver_note": 44,  # 278: latest.json 新增 review(昨日买入票接受/破位复核)
@@ -607,6 +607,16 @@ def _build_plans(cfg: dict, day, signal_date: str, verified: list, ranked: list,
              }}
 
     # ---------- 主方案: 抄底(缩量阴线回调) ----------
+    # 第二百九十三轮(用户裁定"计划什么就买什么"): 系统当日不参与(仓位 0)时,
+    # **不出票**。原先把 ranked[0] 也摆上卡片, 于是出现"计划显示某只票、参考仓位 0%"
+    # —— 读起来是"计划了却不买", 与用户的执行纪律直接冲突。
+    # 现在的规则: 有计划 = 有票且会买; 空仓日 = 卡片明说空仓, 不给票。
+    _pos_now = float(t1.get("position_pct") or 0)
+    if _pos_now <= 0:
+        plans["main"] = None
+        plans["alt"] = None
+        plans["empty_reason"] = (t1.get("buy_note") or "今日未达买入条件")
+        return plans
     mp = verified[0] if verified else (ranked[0] if ranked else None)
     if mp:
         _gat = t1.get("gap_tier_note")

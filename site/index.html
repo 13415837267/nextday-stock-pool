@@ -269,8 +269,12 @@ async function load() {
       html += trackCard(d.perf);
       html += perfCard(d.perf);
     }
-    if (!m && !(d.perf && (d.perf.recent || []).length)) {
-      html = '<div class="empty">今日无操作计划</div>' + html;
+    if (!m) {
+      const why = (d.plans && d.plans.empty_reason) || "";
+      html = `<div class="card"><h2>明日计划</h2>
+        <div class="empty">今日空仓${why ? " —— " + esc(why) : ""}</div>
+        <div class="tiny muted" style="margin-top:8px">系统当日不给票就是空仓：有计划=有票且会买，不出现"计划了却不买"。</div>
+      </div>` + html;
     }
     el.innerHTML = html;
     foot.innerHTML = esc(d.disclaimer || "本候选池为量化模型自动生成，仅供研究参考，不构成任何投资建议。股市有风险，入市需谨慎。");
