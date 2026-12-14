@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 43,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
+        "plan_ver": 44,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
                                 # 281: 新增 wait(等待期读数) + t1_decision.verdict(一句话结论/压制项)
                                 # 32: 结算端改用信号日风控(与回测 buy_use_prev_day 对齐)
                                 # 33: 新增 window(任意1/3年持有分布 + 1年内回撤分布)
@@ -2088,6 +2088,9 @@ def main():
     for _m in sorted(_bym, reverse=True):
         _v = _bym[_m]
         _rs = [float(x["ret_pct"]) for x in _v if x.get("ret_pct") is not None]
+        _c = 1.0
+        for _r in _rs:
+            _c *= (1 + _r / 100)
         perf_months.append({
             "month": _m,
             "n": len(_rs),                    # 已结算笔数(统计只用这些)
@@ -2095,12 +2098,22 @@ def main():
             "avg": (round(sum(_rs) / len(_rs), 2) if _rs else None),
             "win": (round(sum(1 for r in _rs if r > 0) / len(_rs) * 100, 1) if _rs else None),
             "sum": (round(sum(_rs), 2) if _rs else None),
+            # 当月复利(满仓口径: 每笔都按全部资金买入)
+            "comp": (round((_c - 1) * 100, 2) if _rs else None),
+            # 明细倒序: 由新到旧
             "items": [{"signal_date": x["signal_date"], "code": x["code"], "name": x.get("name", ""),
                        "buy_px": x.get("buy_px"), "sell_px": x.get("sell_px"),
-                       "ret_pct": x.get("ret_pct"), "state": x.get("state", "")} for x in _v],
+                       "ret_pct": x.get("ret_pct"), "state": x.get("state", "")}
+                      for x in reversed(_v)],
         })
+    # 至今总复利: 把每一笔已结算的涨跌按时间顺序连乘(满仓口径)
+    _cs = 1.0
+    for _x in sorted(perf_recs, key=lambda z: str(z.get("signal_date", ""))):
+        if _x.get("ret_pct") is not None:
+            _cs *= (1 + float(_x["ret_pct"]) / 100)
     perf = {
         "rule": "T+1 开盘买入 → T+2 开盘卖出",
+        "compound_pct": round((_cs - 1) * 100, 2),
         "n": len([x for x in perf_recs if x.get("ret_pct") is not None]),
         "recent": list(reversed(perf_recs))[:int(cfg["pages"].get("track_keep_days", 20))],
         "months": perf_months,

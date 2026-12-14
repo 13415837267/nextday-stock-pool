@@ -208,7 +208,7 @@ function perfCard(p) {
     <details ${i === 0 ? "open" : ""}>
       <summary>
         <span class="sum-l">${esc(mo.month)}</span>
-        <span class="sum-r">${head} · 平均 <b class="${pctCls(mo.avg)}">${mo.avg == null ? "—" : pctStr(mo.avg)}</b> · 胜率 ${mo.win == null ? "—" : mo.win + "%"}</span>
+        <span class="sum-r">${head} · 平均 <b class="${pctCls(mo.avg)}">${mo.avg == null ? "—" : pctStr(mo.avg)}</b> · 胜率 ${mo.win == null ? "—" : mo.win + "%"} · 复利 <b class="${pctCls(mo.comp)}">${mo.comp == null ? "—" : pctStr(mo.comp)}</b></span>
       </summary>
       <table class="ctable" style="margin:6px 0 10px">
         <thead><tr><th>信号日</th><th>股票</th><th>买入(T+1开)</th><th>卖出(T+2开)</th><th>涨跌</th></tr></thead>
@@ -219,9 +219,13 @@ function perfCard(p) {
   return `
   <div class="card">
     <h2>每日计划股票涨跌计算</h2>
-    <div class="tiny muted" style="margin-bottom:8px">
-      口径：T+1 开盘买入 → T+2 开盘卖出（这是**统计口径**，实盘卖出仍按 T+2 收盘）；
-      每月统计，当月计算至最新一天（未到卖出日的标"待定"，不计入均值）。共 ${p.n} 笔已结算。
+    <div class="tiny muted" style="margin-bottom:6px">
+      口径：T+1 开盘买入 → T+2 开盘卖出（这是<b>统计口径</b>，实盘卖出仍按 T+2 收盘）；
+      每月统计，当月计算至最新一天（未到卖出日的标"待定"，不计入均值）。
+    </div>
+    <div style="margin:6px 0 10px;font-size:14px">
+      至今总复利 <b class="${pctCls(p.compound_pct)}">${p.compound_pct == null ? "—" : pctStr(p.compound_pct)}</b>
+      <span class="tiny muted">（${p.n} 笔 · 满仓口径：假设每笔都投入全部资金，不含空仓与 40% 降仓）</span>
     </div>
     ${blocks}
   </div>`;
