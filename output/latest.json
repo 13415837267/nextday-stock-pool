@@ -1,15 +1,15 @@
 {
- "update_time": "2026-12-14 10:56:11",
+ "update_time": "2026-12-14 15:03:29",
  "signal_date": "2026-12-11",
- "config_fp": "61bfc856bc50",
+ "config_fp": "69402443a21b",
  "plan": {
   "buy_date": "2026-12-14",
   "buy_point": "开盘集合竞价(09:15-09:25挂单, 09:25成交)",
   "sell_date": "2026-12-15",
-  "sell_point": "T+2 当日收盘卖出（15:00 收盘集合竞价，持有整个 T+2 交易日）",
-  "position": "若开仓: 买入评分第1名 1 只, 最高 100% 总资产仓位(评分分档: ≥1.2→100%/≥1→100% 总资产); 平日不设缺口门槛, T+1 开盘价直接成交(仅停牌/一字涨停买不到); 高开减仓: 竞价缺口 ≥0.5%→60%(照常成交, 只降仓位); 池深分档: 当日达标票 ≥16只→100%/≥11只→50%/≥1只→不做(达标≠买入只数, 恒买评分第1名; 标了不做的, 深低开仍可由下面的 gap_floor 回满仓); 深低开回满仓: 竞价缺口 ≤-1% 且达标≥5只 → 撤销池深折价、回100%仓; 刀口保护: 信号日全市场涨跌中位数 >-0.5% 且个股超额下跌≤-4pp → 不参与(个股独跌≠系统性错杀); 恐慌日回满仓: 全市场涨跌中位数 ≤-1.5% → 撤销评分/池深折价回100%仓; 恐慌加仓: 信号日全市场涨跌中位数落在 [-2.5%, -1%] → 仓位×1.5(超过100%的部分按融资利率计息); 风控日: 只在竞价缺口 ≤-2.5% 时按40%仓接恐慌深跌, 否则空仓; 出场: T+2 当日收盘卖出（15:00 收盘集合竞价，持有整个 T+2 交易日）(遵守A股T+1制度, 无当日卖出)"
+  "sell_point": "T+2 开盘集合竞价卖出；若开盘跌停，改为当日收盘卖出",
+  "position": "若开仓: 买入评分第1名 1 只, 最高 100% 总资产仓位; 平日不设缺口门槛, T+1 开盘价直接成交(仅停牌/一字涨停买不到); 池深分档: 当日达标票 ≥31只→100%/≥1只→不做(达标≠买入只数, 恒买评分第1名; 标了不做的, 深低开仍可由下面的 gap_floor 回满仓); 出场: T+2 开盘集合竞价卖出；若开盘跌停，改为当日收盘卖出(遵守A股T+1制度, 无当日卖出)"
  },
- "strategy": "次日开盘买入 · T+2收盘卖出（15:00）（趋势内缩量回调+次日开盘价成交＋备选补位:隔夜动量/深跌阳线反转/趋势回踩5日线）",
+ "strategy": "次日开盘买入 · T+2开盘卖出（趋势内缩量回调+次日开盘价成交）",
  "regime": {
   "ok": false,
   "breadth": 0.698,
@@ -28,7 +28,7 @@
     "note": "常态档: 历史单笔 +1.26% / 胜率 59%"
    }
   },
-  "note": "大盘风控触发(连续第10日): 次日只在竞价缺口 ≤-2.5% 时按40%仓位接恐慌深跌, 否则空仓"
+  "note": "大盘风控触发(连续第10日): 次日建议空仓观望"
  },
  "stats": {
   "universe": 5583,
@@ -161,7 +161,7 @@
    },
    "signal": "回调-4.6%、量比0.70(缩量)、20日动量13%、乖离-2.3%、换手8.5%、次日竞价深低开承接",
    "observe": [
-    "系统口径: 空仓 —— 首选评分 0.97 < 门槛 1(横截面 z 分): 当日质量不足, 空仓不参与(与回测 min_top1_score 同口径)",
+    "系统口径: 空仓 —— 达标3只→当日不做(池窄=孤立回调); 另: 大盘风控中(连续第10日): 空仓观望",
     "池深: 达标3只→当日不做(池窄=孤立回调)",
     "开盘涨幅 < 10% 且非一字/非停牌才买得到 [回测口径]",
     "价格行为·前波段低点 40.50（现价高 17.8%）",
@@ -267,26 +267,26 @@
  },
  "t1_decision": {
   "allow_buy": false,
-  "buy_note": "首选评分 0.97 < 门槛 1(横截面 z 分): 当日质量不足, 空仓不参与(与回测 min_top1_score 同口径)",
+  "buy_note": "达标3只→当日不做(池窄=孤立回调); 另: 大盘风控中(连续第10日): 空仓观望",
   "panic_day": false,
   "floor_pct": null,
   "position_pct": 0.0,
   "month_gain_pct": 0.0,
   "month_cap_active": false,
   "cap_note": "",
-  "score_gate": 1.0,
+  "score_gate": 0.0,
   "top_score": 0.971,
-  "gate_blocked": true,
-  "score_tier_mult": 1.0,
+  "gate_blocked": false,
+  "score_tier_mult": null,
   "score_tier_note": null,
   "pool_n": 3,
   "pool_tier_mult": 0.0,
   "pool_tier_note": "达标3只→当日不做(池窄=孤立回调)",
   "mkt_ret_pct": 0.17,
-  "knife_mult": 0.0,
-  "knife_note": "大盘中位数+0.2%而个股超额-4.8pp→不参与(个股独跌)",
+  "knife_mult": null,
+  "knife_note": null,
   "mkt_floor_note": null,
-  "gap_tier_note": "≥0.5%→60%",
+  "gap_tier_note": null,
   "steps": [
    {
     "rank": 1,
@@ -299,20 +299,19 @@
     "strategy": "dip",
     "strategy_cn": "主力·趋势缩量回调",
     "pool_n": 3,
-    "rule": "评分 0.97 < 门槛 1 → 不参与(空仓)",
+    "rule": "当日不参与 —— 达标3只→当日不做(池窄=孤立回调); 另: 大盘风控中(连续第10日): 空仓观望",
     "fallback": ""
    }
   ],
-  "sell_plan": "T+2 当日收盘卖出（15:00 收盘集合竞价，持有整个 T+2 交易日）",
+  "sell_plan": "T+2 开盘集合竞价卖出；若开盘跌停，改为当日收盘卖出",
   "empty_funnel": null,
   "verdict": {
    "action": "skip",
    "label": "今日不做",
-   "why": "首选评分 0.97 < 门槛 1(横截面 z 分): 当日质量不足, 空仓不参与(与回测 min_top1_score 同口径)",
+   "why": "达标3只→当日不做(池窄=孤立回调); 另: 大盘风控中(连续第10日): 空仓观望",
    "factors": [
-    "池深 3 < 11",
-    "大盘风控",
-    "评分 0.97 < 1"
+    "池深 3 < 31",
+    "大盘风控"
    ]
   }
  },
@@ -354,9 +353,9 @@
   }
  },
  "perf": {
-  "rule": "T+1 开盘买入 → T+2 开盘卖出",
-  "compound_pct": -24.17,
-  "n": 36,
+  "rule": "T+1 开盘满仓买入 → T+2 开盘卖出",
+  "compound_pct": 49.98,
+  "n": 97,
   "recent": [
    {
     "signal_date": "2026-12-11",
@@ -934,12 +933,12 @@
    },
    {
     "month": "2026-10",
-    "n": 8,
-    "n_all": 8,
-    "avg": -1.46,
-    "win": 37.5,
-    "sum": -11.66,
-    "comp": -11.29,
+    "n": 9,
+    "n_all": 9,
+    "avg": 0.2,
+    "win": 44.4,
+    "sum": 1.79,
+    "comp": 0.64,
     "items": [
      {
       "signal_date": "2026-10-30",
@@ -1012,39 +1011,1405 @@
       "sell_px": 11.48,
       "ret_pct": -5.82,
       "state": "已结算"
+     },
+     {
+      "signal_date": "2026-10-12",
+      "code": "603328.SH",
+      "name": "依顿电子",
+      "buy_px": 11.8,
+      "sell_px": 13.4,
+      "ret_pct": 13.45,
+      "state": "已结算"
+     }
+    ]
+   },
+   {
+    "month": "2026-09",
+    "n": 9,
+    "n_all": 9,
+    "avg": -1.11,
+    "win": 55.6,
+    "sum": -10.02,
+    "comp": -10.27,
+    "items": [
+     {
+      "signal_date": "2026-09-28",
+      "code": "002201.SZ",
+      "name": "九鼎新材",
+      "buy_px": 9.28,
+      "sell_px": 9.47,
+      "ret_pct": 1.95,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-09-24",
+      "code": "600869.SH",
+      "name": "远东股份",
+      "buy_px": 19.84,
+      "sell_px": 17.95,
+      "ret_pct": -9.62,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-09-23",
+      "code": "002855.SZ",
+      "name": "捷荣技术",
+      "buy_px": 12.92,
+      "sell_px": 13.23,
+      "ret_pct": 2.3,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-09-15",
+      "code": "000017.SZ",
+      "name": "深中华A",
+      "buy_px": 7.25,
+      "sell_px": 7.46,
+      "ret_pct": 2.79,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-09-11",
+      "code": "603113.SH",
+      "name": "金能科技",
+      "buy_px": 5.09,
+      "sell_px": 5.03,
+      "ret_pct": -1.28,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-09-10",
+      "code": "002515.SZ",
+      "name": "金字火腿",
+      "buy_px": 7.58,
+      "sell_px": 7.1,
+      "ret_pct": -6.43,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-09-04",
+      "code": "003023.SZ",
+      "name": "彩虹集团",
+      "buy_px": 26.01,
+      "sell_px": 26.05,
+      "ret_pct": 0.05,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-09-02",
+      "code": "600683.SH",
+      "name": "京投发展",
+      "buy_px": 9.88,
+      "sell_px": 9.79,
+      "ret_pct": -1.01,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-09-01",
+      "code": "603124.SH",
+      "name": "江南新材",
+      "buy_px": 117.5,
+      "sell_px": 119.07,
+      "ret_pct": 1.23,
+      "state": "已结算"
+     }
+    ]
+   },
+   {
+    "month": "2026-08",
+    "n": 8,
+    "n_all": 8,
+    "avg": 3.01,
+    "win": 75.0,
+    "sum": 24.1,
+    "comp": 25.83,
+    "items": [
+     {
+      "signal_date": "2026-08-28",
+      "code": "002674.SZ",
+      "name": "兴业科技",
+      "buy_px": 23.74,
+      "sell_px": 24.82,
+      "ret_pct": 4.44,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-08-24",
+      "code": "002131.SZ",
+      "name": "利欧股份",
+      "buy_px": 4.37,
+      "sell_px": 4.51,
+      "ret_pct": 3.1,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-08-21",
+      "code": "002580.SZ",
+      "name": "圣阳股份",
+      "buy_px": 19.09,
+      "sell_px": 21.42,
+      "ret_pct": 12.09,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-08-19",
+      "code": "002498.SZ",
+      "name": "汉缆股份",
+      "buy_px": 6.38,
+      "sell_px": 6.22,
+      "ret_pct": -2.61,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-08-18",
+      "code": "000820.SZ",
+      "name": "ST节能",
+      "buy_px": 3.35,
+      "sell_px": 3.36,
+      "ret_pct": 0.2,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-08-14",
+      "code": "000526.SZ",
+      "name": "学大教育",
+      "buy_px": 33.03,
+      "sell_px": 35.54,
+      "ret_pct": 7.49,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-08-13",
+      "code": "002545.SZ",
+      "name": "东方铁塔",
+      "buy_px": 17.36,
+      "sell_px": 17.25,
+      "ret_pct": -0.73,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-08-11",
+      "code": "600486.SH",
+      "name": "扬农化工",
+      "buy_px": 53.92,
+      "sell_px": 54.04,
+      "ret_pct": 0.12,
+      "state": "已结算"
+     }
+    ]
+   },
+   {
+    "month": "2026-07",
+    "n": 8,
+    "n_all": 8,
+    "avg": 0.01,
+    "win": 37.5,
+    "sum": 0.1,
+    "comp": -0.67,
+    "items": [
+     {
+      "signal_date": "2026-07-24",
+      "code": "600488.SH",
+      "name": "津药药业",
+      "buy_px": 4.88,
+      "sell_px": 5.38,
+      "ret_pct": 10.14,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-07-17",
+      "code": "000783.SZ",
+      "name": "长江证券",
+      "buy_px": 8.41,
+      "sell_px": 8.45,
+      "ret_pct": 0.38,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-07-10",
+      "code": "600961.SH",
+      "name": "株冶集团",
+      "buy_px": 25.8,
+      "sell_px": 25.45,
+      "ret_pct": -1.46,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-07-08",
+      "code": "002842.SZ",
+      "name": "翔鹭钨业",
+      "buy_px": 36.4,
+      "sell_px": 36.06,
+      "ret_pct": -1.03,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-07-07",
+      "code": "600500.SH",
+      "name": "中化国际",
+      "buy_px": 6.77,
+      "sell_px": 6.44,
+      "ret_pct": -4.97,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-07-06",
+      "code": "600500.SH",
+      "name": "中化国际",
+      "buy_px": 6.91,
+      "sell_px": 6.77,
+      "ret_pct": -2.12,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-07-03",
+      "code": "600186.SH",
+      "name": "莲花控股",
+      "buy_px": 12.06,
+      "sell_px": 11.6,
+      "ret_pct": -3.91,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-07-02",
+      "code": "601208.SH",
+      "name": "东材科技",
+      "buy_px": 63.0,
+      "sell_px": 65.0,
+      "ret_pct": 3.07,
+      "state": "已结算"
+     }
+    ]
+   },
+   {
+    "month": "2026-06",
+    "n": 2,
+    "n_all": 2,
+    "avg": -1.76,
+    "win": 0.0,
+    "sum": -3.51,
+    "comp": -3.51,
+    "items": [
+     {
+      "signal_date": "2026-06-26",
+      "code": "600403.SH",
+      "name": "大有能源",
+      "buy_px": 5.5,
+      "sell_px": 5.5,
+      "ret_pct": -0.1,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-06-01",
+      "code": "600589.SH",
+      "name": "大位科技",
+      "buy_px": 10.55,
+      "sell_px": 10.2,
+      "ret_pct": -3.41,
+      "state": "已结算"
+     }
+    ]
+   },
+   {
+    "month": "2026-05",
+    "n": 8,
+    "n_all": 8,
+    "avg": 3.6,
+    "win": 75.0,
+    "sum": 28.77,
+    "comp": 31.65,
+    "items": [
+     {
+      "signal_date": "2026-05-29",
+      "code": "603278.SH",
+      "name": "大业股份",
+      "buy_px": 12.13,
+      "sell_px": 12.48,
+      "ret_pct": 2.78,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-05-27",
+      "code": "603399.SH",
+      "name": "永杉锂业",
+      "buy_px": 16.95,
+      "sell_px": 17.3,
+      "ret_pct": 1.96,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-05-26",
+      "code": "600130.SH",
+      "name": "波导股份",
+      "buy_px": 5.02,
+      "sell_px": 5.09,
+      "ret_pct": 1.29,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-05-21",
+      "code": "600736.SH",
+      "name": "苏州高新",
+      "buy_px": 7.49,
+      "sell_px": 7.49,
+      "ret_pct": -0.1,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-05-20",
+      "code": "603788.SH",
+      "name": "宁波高发",
+      "buy_px": 16.83,
+      "sell_px": 16.98,
+      "ret_pct": 0.79,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-05-15",
+      "code": "002201.SZ",
+      "name": "九鼎新材",
+      "buy_px": 12.68,
+      "sell_px": 12.68,
+      "ret_pct": -0.1,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-05-14",
+      "code": "600510.SH",
+      "name": "黑牡丹",
+      "buy_px": 9.05,
+      "sell_px": 9.82,
+      "ret_pct": 8.4,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-05-12",
+      "code": "002940.SZ",
+      "name": "昂利康",
+      "buy_px": 33.82,
+      "sell_px": 38.51,
+      "ret_pct": 13.75,
+      "state": "已结算"
+     }
+    ]
+   },
+   {
+    "month": "2026-04",
+    "n": 4,
+    "n_all": 4,
+    "avg": -0.01,
+    "win": 50.0,
+    "sum": -0.04,
+    "comp": -0.05,
+    "items": [
+     {
+      "signal_date": "2026-04-28",
+      "code": "605162.SH",
+      "name": "新中港",
+      "buy_px": 11.32,
+      "sell_px": 11.36,
+      "ret_pct": 0.25,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-04-24",
+      "code": "002038.SZ",
+      "name": "双鹭药业",
+      "buy_px": 6.9,
+      "sell_px": 6.85,
+      "ret_pct": -0.82,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-04-23",
+      "code": "002370.SZ",
+      "name": "亚太药业",
+      "buy_px": 6.8,
+      "sell_px": 6.85,
+      "ret_pct": 0.63,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-04-21",
+      "code": "002729.SZ",
+      "name": "好利科技",
+      "buy_px": 19.0,
+      "sell_px": 19.0,
+      "ret_pct": -0.1,
+      "state": "已结算"
+     }
+    ]
+   },
+   {
+    "month": "2026-03",
+    "n": 10,
+    "n_all": 10,
+    "avg": -0.16,
+    "win": 40.0,
+    "sum": -1.64,
+    "comp": -2.48,
+    "items": [
+     {
+      "signal_date": "2026-03-31",
+      "code": "002015.SZ",
+      "name": "协鑫能科",
+      "buy_px": 16.31,
+      "sell_px": 17.08,
+      "ret_pct": 4.62,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-03-20",
+      "code": "002843.SZ",
+      "name": "泰嘉股份",
+      "buy_px": 22.0,
+      "sell_px": 22.55,
+      "ret_pct": 2.4,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-03-19",
+      "code": "600498.SH",
+      "name": "烽火通信",
+      "buy_px": 46.98,
+      "sell_px": 44.0,
+      "ret_pct": -6.44,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-03-17",
+      "code": "002843.SZ",
+      "name": "泰嘉股份",
+      "buy_px": 23.09,
+      "sell_px": 23.01,
+      "ret_pct": -0.45,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-03-16",
+      "code": "603191.SH",
+      "name": "望变电气",
+      "buy_px": 23.99,
+      "sell_px": 22.91,
+      "ret_pct": -4.6,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-03-13",
+      "code": "605060.SH",
+      "name": "联德股份",
+      "buy_px": 56.0,
+      "sell_px": 59.8,
+      "ret_pct": 6.68,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-03-12",
+      "code": "603980.SH",
+      "name": "吉华集团",
+      "buy_px": 7.6,
+      "sell_px": 7.3,
+      "ret_pct": -4.04,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-03-10",
+      "code": "002162.SZ",
+      "name": "悦心健康",
+      "buy_px": 5.43,
+      "sell_px": 5.4,
+      "ret_pct": -0.65,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-03-03",
+      "code": "603103.SH",
+      "name": "横店影视",
+      "buy_px": 24.15,
+      "sell_px": 25.1,
+      "ret_pct": 3.83,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-03-02",
+      "code": "002830.SZ",
+      "name": "名雕股份",
+      "buy_px": 23.16,
+      "sell_px": 22.49,
+      "ret_pct": -2.99,
+      "state": "已结算"
+     }
+    ]
+   },
+   {
+    "month": "2026-02",
+    "n": 3,
+    "n_all": 3,
+    "avg": 3.99,
+    "win": 100.0,
+    "sum": 11.97,
+    "comp": 12.44,
+    "items": [
+     {
+      "signal_date": "2026-02-13",
+      "code": "000603.SZ",
+      "name": "盛达资源",
+      "buy_px": 47.87,
+      "sell_px": 50.0,
+      "ret_pct": 4.35,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-02-05",
+      "code": "603090.SH",
+      "name": "宏盛股份",
+      "buy_px": 69.1,
+      "sell_px": 70.95,
+      "ret_pct": 2.57,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-02-02",
+      "code": "002428.SZ",
+      "name": "云南锗业",
+      "buy_px": 34.12,
+      "sell_px": 35.88,
+      "ret_pct": 5.05,
+      "state": "已结算"
+     }
+    ]
+   },
+   {
+    "month": "2026-01",
+    "n": 8,
+    "n_all": 8,
+    "avg": 1.42,
+    "win": 62.5,
+    "sum": 11.39,
+    "comp": 11.65,
+    "items": [
+     {
+      "signal_date": "2026-01-30",
+      "code": "002519.SZ",
+      "name": "银河电子",
+      "buy_px": 7.82,
+      "sell_px": 7.93,
+      "ret_pct": 1.31,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-01-29",
+      "code": "000559.SZ",
+      "name": "万向钱潮",
+      "buy_px": 17.19,
+      "sell_px": 17.06,
+      "ret_pct": -0.86,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-01-28",
+      "code": "002465.SZ",
+      "name": "海格通信",
+      "buy_px": 17.16,
+      "sell_px": 17.36,
+      "ret_pct": 1.06,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-01-26",
+      "code": "600775.SH",
+      "name": "南京熊猫",
+      "buy_px": 14.4,
+      "sell_px": 14.72,
+      "ret_pct": 2.12,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-01-20",
+      "code": "002759.SZ",
+      "name": "ST天际",
+      "buy_px": 40.0,
+      "sell_px": 41.5,
+      "ret_pct": 3.65,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-01-16",
+      "code": "002163.SZ",
+      "name": "海南发展",
+      "buy_px": 17.21,
+      "sell_px": 18.41,
+      "ret_pct": 6.87,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-01-15",
+      "code": "002228.SZ",
+      "name": "合兴包装",
+      "buy_px": 4.56,
+      "sell_px": 4.44,
+      "ret_pct": -2.73,
+      "state": "已结算"
+     },
+     {
+      "signal_date": "2026-01-13",
+      "code": "002536.SZ",
+      "name": "飞龙股份",
+      "buy_px": 28.28,
+      "sell_px": 28.3,
+      "ret_pct": -0.03,
+      "state": "已结算"
      }
     ]
    }
-  ]
+  ],
+  "book": {
+   "n": 64,
+   "replay_n": 63,
+   "compound_pct": 85.89,
+   "months": [
+    {
+     "month": "2026-12",
+     "n": 1,
+     "n_all": 1,
+     "avg": -1.61,
+     "win": 0.0,
+     "sum": -1.61,
+     "comp": -1.61,
+     "items": [
+      {
+       "signal_date": "2026-12-04",
+       "code": "603286.SH",
+       "name": "日盈电子",
+       "buy_px": 50.92,
+       "sell_px": 50.1,
+       "ret_pct": -1.61,
+       "state": "已结算"
+      }
+     ]
+    },
+    {
+     "month": "2026-11",
+     "n": 2,
+     "n_all": 2,
+     "avg": -2.26,
+     "win": 0.0,
+     "sum": -4.52,
+     "comp": -4.47,
+     "items": [
+      {
+       "signal_date": "2026-11-13",
+       "code": "603341.SH",
+       "name": "龙旗科技",
+       "buy_px": 35.91,
+       "sell_px": 34.85,
+       "ret_pct": -2.95,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-11-12",
+       "code": "002368.SZ",
+       "name": "太极股份",
+       "buy_px": 12.73,
+       "sell_px": 12.53,
+       "ret_pct": -1.57,
+       "state": "已结算"
+      }
+     ]
+    },
+    {
+     "month": "2026-10",
+     "n": 1,
+     "n_all": 1,
+     "avg": 13.45,
+     "win": 100.0,
+     "sum": 13.45,
+     "comp": 13.45,
+     "items": [
+      {
+       "signal_date": "2026-10-12",
+       "code": "603328.SH",
+       "name": "依顿电子",
+       "buy_px": 11.8,
+       "sell_px": 13.4,
+       "ret_pct": 13.45,
+       "state": "已结算"
+      }
+     ]
+    },
+    {
+     "month": "2026-09",
+     "n": 9,
+     "n_all": 9,
+     "avg": -1.11,
+     "win": 55.6,
+     "sum": -10.02,
+     "comp": -10.27,
+     "items": [
+      {
+       "signal_date": "2026-09-28",
+       "code": "002201.SZ",
+       "name": "九鼎新材",
+       "buy_px": 9.28,
+       "sell_px": 9.47,
+       "ret_pct": 1.95,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-09-24",
+       "code": "600869.SH",
+       "name": "远东股份",
+       "buy_px": 19.84,
+       "sell_px": 17.95,
+       "ret_pct": -9.62,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-09-23",
+       "code": "002855.SZ",
+       "name": "捷荣技术",
+       "buy_px": 12.92,
+       "sell_px": 13.23,
+       "ret_pct": 2.3,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-09-15",
+       "code": "000017.SZ",
+       "name": "深中华A",
+       "buy_px": 7.25,
+       "sell_px": 7.46,
+       "ret_pct": 2.79,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-09-11",
+       "code": "603113.SH",
+       "name": "金能科技",
+       "buy_px": 5.09,
+       "sell_px": 5.03,
+       "ret_pct": -1.28,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-09-10",
+       "code": "002515.SZ",
+       "name": "金字火腿",
+       "buy_px": 7.58,
+       "sell_px": 7.1,
+       "ret_pct": -6.43,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-09-04",
+       "code": "003023.SZ",
+       "name": "彩虹集团",
+       "buy_px": 26.01,
+       "sell_px": 26.05,
+       "ret_pct": 0.05,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-09-02",
+       "code": "600683.SH",
+       "name": "京投发展",
+       "buy_px": 9.88,
+       "sell_px": 9.79,
+       "ret_pct": -1.01,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-09-01",
+       "code": "603124.SH",
+       "name": "江南新材",
+       "buy_px": 117.5,
+       "sell_px": 119.07,
+       "ret_pct": 1.23,
+       "state": "已结算"
+      }
+     ]
+    },
+    {
+     "month": "2026-08",
+     "n": 8,
+     "n_all": 8,
+     "avg": 3.01,
+     "win": 75.0,
+     "sum": 24.1,
+     "comp": 25.83,
+     "items": [
+      {
+       "signal_date": "2026-08-28",
+       "code": "002674.SZ",
+       "name": "兴业科技",
+       "buy_px": 23.74,
+       "sell_px": 24.82,
+       "ret_pct": 4.44,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-08-24",
+       "code": "002131.SZ",
+       "name": "利欧股份",
+       "buy_px": 4.37,
+       "sell_px": 4.51,
+       "ret_pct": 3.1,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-08-21",
+       "code": "002580.SZ",
+       "name": "圣阳股份",
+       "buy_px": 19.09,
+       "sell_px": 21.42,
+       "ret_pct": 12.09,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-08-19",
+       "code": "002498.SZ",
+       "name": "汉缆股份",
+       "buy_px": 6.38,
+       "sell_px": 6.22,
+       "ret_pct": -2.61,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-08-18",
+       "code": "000820.SZ",
+       "name": "ST节能",
+       "buy_px": 3.35,
+       "sell_px": 3.36,
+       "ret_pct": 0.2,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-08-14",
+       "code": "000526.SZ",
+       "name": "学大教育",
+       "buy_px": 33.03,
+       "sell_px": 35.54,
+       "ret_pct": 7.49,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-08-13",
+       "code": "002545.SZ",
+       "name": "东方铁塔",
+       "buy_px": 17.36,
+       "sell_px": 17.25,
+       "ret_pct": -0.73,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-08-11",
+       "code": "600486.SH",
+       "name": "扬农化工",
+       "buy_px": 53.92,
+       "sell_px": 54.04,
+       "ret_pct": 0.12,
+       "state": "已结算"
+      }
+     ]
+    },
+    {
+     "month": "2026-07",
+     "n": 8,
+     "n_all": 8,
+     "avg": 0.01,
+     "win": 37.5,
+     "sum": 0.1,
+     "comp": -0.67,
+     "items": [
+      {
+       "signal_date": "2026-07-24",
+       "code": "600488.SH",
+       "name": "津药药业",
+       "buy_px": 4.88,
+       "sell_px": 5.38,
+       "ret_pct": 10.14,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-07-17",
+       "code": "000783.SZ",
+       "name": "长江证券",
+       "buy_px": 8.41,
+       "sell_px": 8.45,
+       "ret_pct": 0.38,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-07-10",
+       "code": "600961.SH",
+       "name": "株冶集团",
+       "buy_px": 25.8,
+       "sell_px": 25.45,
+       "ret_pct": -1.46,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-07-08",
+       "code": "002842.SZ",
+       "name": "翔鹭钨业",
+       "buy_px": 36.4,
+       "sell_px": 36.06,
+       "ret_pct": -1.03,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-07-07",
+       "code": "600500.SH",
+       "name": "中化国际",
+       "buy_px": 6.77,
+       "sell_px": 6.44,
+       "ret_pct": -4.97,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-07-06",
+       "code": "600500.SH",
+       "name": "中化国际",
+       "buy_px": 6.91,
+       "sell_px": 6.77,
+       "ret_pct": -2.12,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-07-03",
+       "code": "600186.SH",
+       "name": "莲花控股",
+       "buy_px": 12.06,
+       "sell_px": 11.6,
+       "ret_pct": -3.91,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-07-02",
+       "code": "601208.SH",
+       "name": "东材科技",
+       "buy_px": 63.0,
+       "sell_px": 65.0,
+       "ret_pct": 3.07,
+       "state": "已结算"
+      }
+     ]
+    },
+    {
+     "month": "2026-06",
+     "n": 2,
+     "n_all": 2,
+     "avg": -1.76,
+     "win": 0.0,
+     "sum": -3.51,
+     "comp": -3.51,
+     "items": [
+      {
+       "signal_date": "2026-06-26",
+       "code": "600403.SH",
+       "name": "大有能源",
+       "buy_px": 5.5,
+       "sell_px": 5.5,
+       "ret_pct": -0.1,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-06-01",
+       "code": "600589.SH",
+       "name": "大位科技",
+       "buy_px": 10.55,
+       "sell_px": 10.2,
+       "ret_pct": -3.41,
+       "state": "已结算"
+      }
+     ]
+    },
+    {
+     "month": "2026-05",
+     "n": 8,
+     "n_all": 8,
+     "avg": 3.6,
+     "win": 75.0,
+     "sum": 28.77,
+     "comp": 31.65,
+     "items": [
+      {
+       "signal_date": "2026-05-29",
+       "code": "603278.SH",
+       "name": "大业股份",
+       "buy_px": 12.13,
+       "sell_px": 12.48,
+       "ret_pct": 2.78,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-05-27",
+       "code": "603399.SH",
+       "name": "永杉锂业",
+       "buy_px": 16.95,
+       "sell_px": 17.3,
+       "ret_pct": 1.96,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-05-26",
+       "code": "600130.SH",
+       "name": "波导股份",
+       "buy_px": 5.02,
+       "sell_px": 5.09,
+       "ret_pct": 1.29,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-05-21",
+       "code": "600736.SH",
+       "name": "苏州高新",
+       "buy_px": 7.49,
+       "sell_px": 7.49,
+       "ret_pct": -0.1,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-05-20",
+       "code": "603788.SH",
+       "name": "宁波高发",
+       "buy_px": 16.83,
+       "sell_px": 16.98,
+       "ret_pct": 0.79,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-05-15",
+       "code": "002201.SZ",
+       "name": "九鼎新材",
+       "buy_px": 12.68,
+       "sell_px": 12.68,
+       "ret_pct": -0.1,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-05-14",
+       "code": "600510.SH",
+       "name": "黑牡丹",
+       "buy_px": 9.05,
+       "sell_px": 9.82,
+       "ret_pct": 8.4,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-05-12",
+       "code": "002940.SZ",
+       "name": "昂利康",
+       "buy_px": 33.82,
+       "sell_px": 38.51,
+       "ret_pct": 13.75,
+       "state": "已结算"
+      }
+     ]
+    },
+    {
+     "month": "2026-04",
+     "n": 4,
+     "n_all": 4,
+     "avg": -0.01,
+     "win": 50.0,
+     "sum": -0.04,
+     "comp": -0.05,
+     "items": [
+      {
+       "signal_date": "2026-04-28",
+       "code": "605162.SH",
+       "name": "新中港",
+       "buy_px": 11.32,
+       "sell_px": 11.36,
+       "ret_pct": 0.25,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-04-24",
+       "code": "002038.SZ",
+       "name": "双鹭药业",
+       "buy_px": 6.9,
+       "sell_px": 6.85,
+       "ret_pct": -0.82,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-04-23",
+       "code": "002370.SZ",
+       "name": "亚太药业",
+       "buy_px": 6.8,
+       "sell_px": 6.85,
+       "ret_pct": 0.63,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-04-21",
+       "code": "002729.SZ",
+       "name": "好利科技",
+       "buy_px": 19.0,
+       "sell_px": 19.0,
+       "ret_pct": -0.1,
+       "state": "已结算"
+      }
+     ]
+    },
+    {
+     "month": "2026-03",
+     "n": 10,
+     "n_all": 10,
+     "avg": -0.16,
+     "win": 40.0,
+     "sum": -1.64,
+     "comp": -2.48,
+     "items": [
+      {
+       "signal_date": "2026-03-31",
+       "code": "002015.SZ",
+       "name": "协鑫能科",
+       "buy_px": 16.31,
+       "sell_px": 17.08,
+       "ret_pct": 4.62,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-03-20",
+       "code": "002843.SZ",
+       "name": "泰嘉股份",
+       "buy_px": 22.0,
+       "sell_px": 22.55,
+       "ret_pct": 2.4,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-03-19",
+       "code": "600498.SH",
+       "name": "烽火通信",
+       "buy_px": 46.98,
+       "sell_px": 44.0,
+       "ret_pct": -6.44,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-03-17",
+       "code": "002843.SZ",
+       "name": "泰嘉股份",
+       "buy_px": 23.09,
+       "sell_px": 23.01,
+       "ret_pct": -0.45,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-03-16",
+       "code": "603191.SH",
+       "name": "望变电气",
+       "buy_px": 23.99,
+       "sell_px": 22.91,
+       "ret_pct": -4.6,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-03-13",
+       "code": "605060.SH",
+       "name": "联德股份",
+       "buy_px": 56.0,
+       "sell_px": 59.8,
+       "ret_pct": 6.68,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-03-12",
+       "code": "603980.SH",
+       "name": "吉华集团",
+       "buy_px": 7.6,
+       "sell_px": 7.3,
+       "ret_pct": -4.04,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-03-10",
+       "code": "002162.SZ",
+       "name": "悦心健康",
+       "buy_px": 5.43,
+       "sell_px": 5.4,
+       "ret_pct": -0.65,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-03-03",
+       "code": "603103.SH",
+       "name": "横店影视",
+       "buy_px": 24.15,
+       "sell_px": 25.1,
+       "ret_pct": 3.83,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-03-02",
+       "code": "002830.SZ",
+       "name": "名雕股份",
+       "buy_px": 23.16,
+       "sell_px": 22.49,
+       "ret_pct": -2.99,
+       "state": "已结算"
+      }
+     ]
+    },
+    {
+     "month": "2026-02",
+     "n": 3,
+     "n_all": 3,
+     "avg": 3.99,
+     "win": 100.0,
+     "sum": 11.97,
+     "comp": 12.44,
+     "items": [
+      {
+       "signal_date": "2026-02-13",
+       "code": "000603.SZ",
+       "name": "盛达资源",
+       "buy_px": 47.87,
+       "sell_px": 50.0,
+       "ret_pct": 4.35,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-02-05",
+       "code": "603090.SH",
+       "name": "宏盛股份",
+       "buy_px": 69.1,
+       "sell_px": 70.95,
+       "ret_pct": 2.57,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-02-02",
+       "code": "002428.SZ",
+       "name": "云南锗业",
+       "buy_px": 34.12,
+       "sell_px": 35.88,
+       "ret_pct": 5.05,
+       "state": "已结算"
+      }
+     ]
+    },
+    {
+     "month": "2026-01",
+     "n": 8,
+     "n_all": 8,
+     "avg": 1.42,
+     "win": 62.5,
+     "sum": 11.39,
+     "comp": 11.65,
+     "items": [
+      {
+       "signal_date": "2026-01-30",
+       "code": "002519.SZ",
+       "name": "银河电子",
+       "buy_px": 7.82,
+       "sell_px": 7.93,
+       "ret_pct": 1.31,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-01-29",
+       "code": "000559.SZ",
+       "name": "万向钱潮",
+       "buy_px": 17.19,
+       "sell_px": 17.06,
+       "ret_pct": -0.86,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-01-28",
+       "code": "002465.SZ",
+       "name": "海格通信",
+       "buy_px": 17.16,
+       "sell_px": 17.36,
+       "ret_pct": 1.06,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-01-26",
+       "code": "600775.SH",
+       "name": "南京熊猫",
+       "buy_px": 14.4,
+       "sell_px": 14.72,
+       "ret_pct": 2.12,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-01-20",
+       "code": "002759.SZ",
+       "name": "ST天际",
+       "buy_px": 40.0,
+       "sell_px": 41.5,
+       "ret_pct": 3.65,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-01-16",
+       "code": "002163.SZ",
+       "name": "海南发展",
+       "buy_px": 17.21,
+       "sell_px": 18.41,
+       "ret_pct": 6.87,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-01-15",
+       "code": "002228.SZ",
+       "name": "合兴包装",
+       "buy_px": 4.56,
+       "sell_px": 4.44,
+       "ret_pct": -2.73,
+       "state": "已结算"
+      },
+      {
+       "signal_date": "2026-01-13",
+       "code": "002536.SZ",
+       "name": "飞龙股份",
+       "buy_px": 28.28,
+       "sell_px": 28.3,
+       "ret_pct": -0.03,
+       "state": "已结算"
+      }
+     ]
+    }
+   ],
+   "avg": 1.07,
+   "win": 54.7
+  }
  },
  "window": {
   "src": "backtest_3200.json",
   "span": [
-   "2013-10-18",
+   "2013-10-21",
    "2026-12-11"
   ],
   "n_years": 13.1,
   "y1": {
-   "worst": -13.9,
-   "p10": 4.6,
-   "median": 49.3,
-   "neg": 4.7
+   "worst": -13.6,
+   "p10": -1.0,
+   "median": 20.8,
+   "neg": 10.8
   },
   "y3": {
-   "worst": -3.4,
-   "median": 291.6
+   "worst": -7.0,
+   "median": 89.6
   },
   "dd1": {
-   "median": -16.9,
-   "worst": -32.2
+   "median": -10.6,
+   "worst": -17.1
   },
   "flat": {
-   "n": 3,
+   "n": 4,
    "total": 14,
    "years": [
-    "2017 +0.6%",
-    "2019 -8.5%",
-    "2023 +9.8%"
+    "2013 -5.4%",
+    "2016 -0.4%",
+    "2017 -3.2%",
+    "2018 +4.1%"
    ]
   }
  },

@@ -119,7 +119,10 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 44,         # 278: latest.json 新增 review(昨日买入票接受/破位复核)
+        "plan_ver": 47,         # 292: 页面口径升级为策略口径 —— 卡 3 只连乘"真的买到"的成交单
+                                #      (perf.book), 未买入的票不再污染总复利; 池深闸门改无条件传值
+                                #      (备用池为空时不再误判为满仓)。结构变了必须重算一次。
+        "unused_ver_note": 44,  # 278: latest.json 新增 review(昨日买入票接受/破位复核)
                                 # 281: 新增 wait(等待期读数) + t1_decision.verdict(一句话结论/压制项)
                                 # 32: 结算端改用信号日风控(与回测 buy_use_prev_day 对齐)
                                 # 33: 新增 window(任意1/3年持有分布 + 1年内回撤分布)
@@ -1678,12 +1681,16 @@ def main():
     if _gat and allow_buy:
         buy_note += _gat_rule
     # 第九十九轮: 池深分档 —— 与"评分档""高开档"同尺度叠乘, 只降仓不弃单。
+    # 第二百九十二轮修正: 原来只在 verified[0] 属于主池时才传池深, 备用池为空时传 None
+    #   → 函数直接返回 1.0, 于是"达标 3 只"的日子页面仍显示满仓, 与回测的 0 仓不一致。
+    #   池深是**当日主池**的横截面属性, 与买的是哪只票无关, 无条件传值。
     _pn_today = int(stats.get("scored") or 0)
-    _pool_mult, _pool_txt = _pool_tier_mult((_pn_today if verified and verified[0].get("pool", "main") == "main" else None), ex)
-    if _pool_mult <= 0 and allow_buy:
-        # 第253轮: 池深档 0 = 当日不做(池 <11 只)。但 gap_floor(缺口 ≤-1% 且池 ≥5)可能在
-        #   9:25 把它拉回满仓, 所以不用 allow_buy=False 一票否决, 只把话说清楚。
-        buy_note += f"; {_pool_txt}"
+    _pool_mult, _pool_txt = _pool_tier_mult(_pn_today, ex)
+    if _pool_mult <= 0:
+        # 第二百九十二轮: 池深不足是比"大盘风控"更根本的一道闸 —— 池窄=孤立回调,
+        # 那天本来就没有可做的票。风控只是叠加的仓位限制, 不能让它抢走原因。
+        buy_note = (f"{_pool_txt}" if not buy_note else f"{_pool_txt}; 另: {buy_note}")
+        allow_buy = False
     # 第一百零一轮: 深低开撤销池深折价 —— 缺口 T+1 开盘才知道, 盘前只给规则
     _gft = ex.get("gap_floor_tiers") or []
     if _gft and allow_buy and _pool_mult < 1.0:
@@ -2055,8 +2062,20 @@ def main():
     def _upsert(rec: dict | None, pub: str, fallback_pos=None) -> None:
         if not rec:
             return
-        rec.update(_sys_of(pub, fallback_pos))
-        perf_by_key[f"{rec['signal_date']}|{rec['code']}"] = rec
+        _k = f"{rec['signal_date']}|{rec['code']}"
+        _old = perf_by_key.get(_k) or {}
+        _s = _sys_of(pub, fallback_pos)
+        # 第二百九十二轮: 当天没有 paper 记录时(回测重放的老台账), 不能被 None 覆盖掉;
+        # replay 记录的成交状态按新规则重放得出, 也不能被旧规则留下的 void 覆盖。
+        if _s["sys_state"] is None and _old.get("sys_state"):
+            _s = {"sys_state": _old.get("sys_state"), "sys_pos": _old.get("sys_pos"),
+                  "traded": _old.get("traded")}
+        elif _old.get("src") == "replay" and _s["sys_state"] != "closed":
+            _s = {"sys_state": "closed", "sys_pos": _old.get("sys_pos"), "traded": True}
+        rec.update(_s)
+        if _old.get("src") and not rec.get("src"):
+            rec["src"] = _old["src"]
+        perf_by_key[_k] = rec
 
     if verified:
         _p0 = verified[0]
@@ -2112,11 +2131,52 @@ def main():
         if _x.get("ret_pct") is not None:
             _cs *= (1 + float(_x["ret_pct"]) / 100)
     perf = {
-        "rule": "T+1 开盘买入 → T+2 开盘卖出",
+        "rule": "T+1 开盘满仓买入 → T+2 开盘卖出",
         "compound_pct": round((_cs - 1) * 100, 2),
         "n": len([x for x in perf_recs if x.get("ret_pct") is not None]),
         "recent": list(reversed(perf_recs))[:int(cfg["pages"].get("track_keep_days", 20))],
         "months": perf_months,
+    }
+
+    # ---- 第二百九十二轮: 成交台账 book ----
+    # 用户裁定把"网页这个模式"升级成策略口径 —— 那么统计就只能记**真的买到**的那一笔:
+    # 没买的票不产生持仓, 也就没有"这笔涨跌"。旧口径把每期计划全部连乘, 于是 2026-10 起
+    # 35 笔"系统明确不买"的票把总复利拖到 -24%, 而同期真实成交只有 1 笔。
+    # 现在卡 2(候选追踪)照旧列全部计划, 卡 3(涨跌计算)只连乘成交单。
+    _book = [x for x in perf_recs
+             if x.get("sys_state") == "closed" and x.get("ret_pct") is not None]
+    _bym2: dict[str, list[dict]] = {}
+    for _x in _book:
+        _bym2.setdefault(str(_x["signal_date"])[:7], []).append(_x)
+    _book_months = []
+    for _m in sorted(_bym2, reverse=True):
+        _v = _bym2[_m]
+        _rs = [float(x["ret_pct"]) for x in _v]
+        _c = 1.0
+        for _r in _rs:
+            _c *= (1 + _r / 100)
+        _book_months.append({
+            "month": _m, "n": len(_rs), "n_all": len(_v),
+            "avg": (round(sum(_rs) / len(_rs), 2) if _rs else None),
+            "win": (round(sum(1 for r in _rs if r > 0) / len(_rs) * 100, 1) if _rs else None),
+            "sum": (round(sum(_rs), 2) if _rs else None),
+            "comp": (round((_c - 1) * 100, 2) if _rs else None),
+            "items": [{"signal_date": x["signal_date"], "code": x["code"],
+                       "name": x.get("name", ""), "buy_px": x.get("buy_px"),
+                       "sell_px": x.get("sell_px"), "ret_pct": x.get("ret_pct"),
+                       "state": x.get("state", "")} for x in reversed(_v)],
+        })
+    _bc = 1.0
+    for _x in sorted(_book, key=lambda z: str(z.get("signal_date", ""))):
+        _bc *= (1 + float(_x["ret_pct"]) / 100)
+    perf["book"] = {
+        "n": len(_book),
+        "replay_n": sum(1 for x in _book if x.get("src") == "replay"),
+        "compound_pct": round((_bc - 1) * 100, 2),
+        "months": _book_months,
+        "avg": (round(sum(float(x["ret_pct"]) for x in _book) / len(_book), 2) if _book else None),
+        "win": (round(sum(1 for x in _book if float(x["ret_pct"]) > 0) / len(_book) * 100, 1)
+                if _book else None),
     }
 
     # ---- 第二百七十八轮: 上一期(买入日=今日)持仓复核 ----
