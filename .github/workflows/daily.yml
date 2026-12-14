@@ -223,7 +223,8 @@ jobs:
             if [ "$real" -eq 0 ]; then
               echo "只有时间戳变化(${real} 行实质改动), 跳过提交"
               git reset -q
-              git checkout -- output data CHANGELOG.md 2>/dev/null || true
+              # 逐个路径还原; 任一路径不存在时 git checkout 会整条失败, 故兜底还原全部
+              git checkout -- output data CHANGELOG.md 2>/dev/null || git checkout -- . 2>/dev/null || true
             else
             git commit -m "数据更新: $sig 收盘选股与次日候选池 [skip ci]"
             # 推送竞争(第125轮起) + JSON 产物冲突(第141轮修):
