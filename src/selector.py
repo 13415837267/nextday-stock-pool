@@ -892,6 +892,39 @@ def select_stocks(
     if stats.get("weekday_skip"):        # 非出池日: 备用池同样不出票
         return picks, stats
     sel_cfg = cfg["selection"]
+
+    # ---- 第二百九十四轮: 按池深切换策略池(选股规则, 不改变"每日一只"的流程) ----
+    # 用户硬性要求: 每天必须给一只计划票, T+1 开盘买 T+2 开盘卖。因此"空仓"不是选项,
+    # 只能决定"今天从哪个池里挑那只票"。全史(1500 日)四池 top1 按 dip 池深分组:
+    #   池深 >=41 : dip +1.162% | momentum +0.180% | oversold -0.390%
+    #    31-41    : dip +0.271% | momentum +0.612%
+    #    21-31    : dip +0.002% | momentum +0.180%
+    #     <21     : dip -0.148% | oversold +0.044%
+    # 于是: >=41 用主池(dip), 21~41 用 momentum, <21 用 oversold。
+    # 切换只换"选哪只", 不取消任何一天 —— 当天若该池无票, 回退到主池/其它池, 保证有票。
+    sw_tiers = sel_cfg.get("pool_switch_tiers") or []
+    if sw_tiers and sel_cfg.get("mode") == "dip":
+        _pn = int(stats.get("scored") or 0)
+        _target = None
+        for _t in sw_tiers:
+            if _pn >= int(_t["min"]):
+                _target = str(_t.get("mode") or "dip")
+                break
+        if _target and _target != "dip":
+            for _m in (_target, "dip", "momentum", "oversold", "pullback"):
+                if _m == "dip":
+                    _sub = cfg
+                else:
+                    _sub = {**cfg, "selection": {**sel_cfg, "mode": _m, "fallbacks": [],
+                                                 "pool_switch_tiers": []}}
+                _p2, _s2 = _select_one(date, day_df, _sub, names, 1, name_filter)
+                if _p2:
+                    for p in _p2:
+                        p["pool"] = "main"
+                    picks = _p2
+                    stats["switch_mode"] = _m
+                    stats["switch_from"] = "dip"
+                    break
     fbs = sel_cfg.get("fallbacks") or []
     if not fbs or sel_cfg.get("mode") != "dip":
         return picks, stats

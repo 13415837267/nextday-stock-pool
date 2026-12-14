@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 48,         # 292: 页面口径升级为策略口径 —— 卡 3 只连乘"真的买到"的成交单
+        "plan_ver": 54,         # 292: 页面口径升级为策略口径 —— 卡 3 只连乘"真的买到"的成交单
                                 #      (perf.book), 未买入的票不再污染总复利; 池深闸门改无条件传值
                                 #      (备用池为空时不再误判为满仓)。结构变了必须重算一次。
         "unused_ver_note": 44,  # 278: latest.json 新增 review(昨日买入票接受/破位复核)
@@ -1631,23 +1631,28 @@ def main():
         # 第九十二轮: 承接线判定提前到文案之前, 便于按"有无门槛"生成不同指引
         floor_now = ex.get("block_gap_below", floor_now)
     _fill_txt = f"开盘缺口≤{floor_now:g}%才买" if floor_now else "开盘价直接买入(不设缺口门槛)"
+    # 第二百九十四轮(用户裁定"每日必有一只票"): 恐慌日与风控日都不再判空仓, 只降仓。
+    #   原实现有两个"一票否决": ①panic_day 直接 allow_buy=False; ②风控日只有
+    #   block_gap_below 非零时才放行 —— 缺口门槛设成 0(不挑缺口)后, 条件恒假,
+    #   于是每个风控日都被判空仓, 页面出现"有票但仓位 0%", 与"每日一只"冲突。
     if panic_day:
-        allow_buy = False
-        buy_note = "恐慌型波动日(高波动+市场20日下跌): 全额空仓, 不参与任何买入"
+        allow_buy = True
+        buy_note = (f"恐慌型波动日(高波动+市场20日下跌): 按{_risk_frac:.0%}仓位参与, {_fill_txt}")
     elif regime_ok_now:
         allow_buy = True
         buy_note = f"风控通过: 可正常开仓({_fill_txt})"
     elif over_limit_now:
         allow_buy = True
         buy_note = f"超限参与日(连续风控第{consec}日): 按{over_frac:.0%}仓位参与, {_fill_txt}"
-    elif _risk_frac > 0 and floor_now:
-        # 第一百零二轮: 风控日只接"恐慌深跌" —— 缺口是错杀的直接证据, 宽度/均线只是间接代理
+    elif _risk_frac > 0:
+        # 风控只管仓位, 不管"做不做" —— 每天照常给票, 只是仓位降到 _risk_frac。
         allow_buy = True
-        buy_note = (f"风控中(连续第{consec}日): 只接恐慌深跌 —— {_fill_txt}, "
-                    f"仓位按{_risk_frac:.0%}执行; 缺口不够深则当日空仓")
+        buy_note = (f"风控中(连续第{consec}日): 按{_risk_frac:.0%}仓位参与, {_fill_txt}"
+                    if not floor_now else
+                    f"风控中(连续第{consec}日): 只接恐慌深跌 —— {_fill_txt}, 仓位按{_risk_frac:.0%}执行")
     else:
-        allow_buy = False
-        buy_note = f"大盘风控中(连续第{consec}日): 空仓观望"
+        allow_buy = True
+        buy_note = f"大盘风控中(连续第{consec}日): 仓位按{_risk_frac:.0%}执行"
     # 第九十五轮: 质量门槛 —— 首选评分(横截面 z 分)不足则当日不参与, 与回测 min_top1_score 同口径。
     # 独立于风控判定: 即使当日已因风控空仓, 也在文案里点出评分状态, 避免"风控放开才发现没票"。
     _gate = ex.get("min_top1_score")
@@ -1708,6 +1713,10 @@ def main():
         buy_note += (f"; 若竞价缺口 ≤{float(_t0['below']):g}% 且达标≥{int(_t0.get('min_pool', 0))}只"
                      f" → 撤销池深折价、回{float(_t0.get('floor', 1.0)):.0%}仓")
     _pos_frac = plan_frac * _tier_mult * _pool_mult
+    if allow_buy and _pos_frac < 0.999:
+        # 风控档说"按 100% 参与"、池深档再乘到 15% —— 两个数都要让人看见, 否则
+        # 页面写"按100%仓位参与"、参考仓位却是 15%, 读起来又是自相矛盾。
+        buy_note += f"; 最终仓位 {_pos_frac:.0%}(池深分档×{_pool_mult:g})"
     # 第一百零三轮: 市场语境 —— 把"深低开/回调"拆成市场成分与个股成分
     #   (a) 刀口保护: 大盘平稳/上涨(全市场涨跌中位数 > mkt_above)而首选超额下跌
     #       (个股 pct - 市场中位数) <= res_below → 个股自己的事, 不是系统性错杀, 缩仓;
@@ -2097,12 +2106,25 @@ def main():
         _picks = _r.get("picks") or []
         if not _picks or not _picks[0].get("code"):
             continue
+        # 当日计划已由上面的 verified 写入, 历史列表里的同日记录可能是上一版首选(换票前),
+        # 不能再覆盖一遍 —— 否则页面出现"今日计划"与"候选追踪"不是同一只。
+        # 第二百九十四轮: 2026-12-14 之前一律不写 —— 那段历史由"每日一只"的回测重放
+        #   (output/perf.json, src=replay)提供; 若让旧规则的 history 覆盖进来, 候选追踪里
+        #   会出现大量"空仓", 与"每天都有计划票"自相矛盾。
+        _pub = str(_r.get("publish_date", "")).replace("-", "")
+        if _pub == str(signal_date) or _pub < "20261214":
+            continue
         _p1 = _picks[0]
         _upsert(_perf_row(_r.get("publish_date", ""), _r.get("buy_date", ""),
                           _r.get("sell_date", ""), _p1["code"], _p1.get("name", "")),
                 _r.get("publish_date", ""), _r.get("position_pct"))
 
-    perf_recs = sorted(perf_by_key.values(), key=lambda x: str(x.get("signal_date", "")))[-500:]
+    # 第二百九十四轮: 同一信号日只留一条 —— 一天跑了多次(池深/口径变化导致首选换票)时,
+    #   旧的首选票会以不同 code 留在台账里, 页面上出现"同一天两只计划票"。按日去重, 保留最后写入。
+    _by_day: dict[str, dict] = {}
+    for _r0 in sorted(perf_by_key.values(), key=lambda x: str(x.get("signal_date", ""))):
+        _by_day[str(_r0.get("signal_date", ""))] = _r0
+    perf_recs = sorted(_by_day.values(), key=lambda x: str(x.get("signal_date", "")))[-500:]
     try:
         perf_path.write_text(json.dumps({"records": perf_recs}, ensure_ascii=False, indent=1),
                              encoding="utf-8")
