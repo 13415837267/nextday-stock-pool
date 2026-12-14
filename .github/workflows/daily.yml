@@ -71,10 +71,24 @@ jobs:
           prev_sig=$(python3 -c "import json;print(json.load(open('output/latest.json',encoding='utf-8')).get('signal_date',''))" 2>/dev/null || echo "")
           echo "今日=$today 当前${hour}时 已处理数据日=$prev_sig"
           skip=false
+          dow=$((10#$(TZ=Asia/Shanghai date +%u)))     # 1=周一 … 7=周日
           if [ "${{ github.event_name }}" = "schedule" ]; then
             if [ -n "$prev_sig" ] && [ "$prev_sig" = "$today" ]; then
               echo "信号日 $prev_sig 已处理, 本槽跳过"
               skip=true
+            elif [ "$dow" -ge 6 ] && [ -n "$prev_sig" ]; then
+              # 第288轮: 周末只要数据日就是本周末对应的那个周五, 说明数据已齐 -> 直接跳过。
+              # 2026-12-13 实测: 周六周日每槽都跑完整管线(回测+台账+体检), 产出 4 条只改
+              # 时间戳的提交, 再由"自调度"每小时补一次 —— 一天 8 次空转。
+              if [ "$dow" -eq 6 ]; then
+                expect=$(TZ=Asia/Shanghai date -d "$today -1 day" +%F)
+              else
+                expect=$(TZ=Asia/Shanghai date -d "$today -2 day" +%F)
+              fi
+              if [ "$prev_sig" = "$expect" ]; then
+                echo "周末: 数据日 $prev_sig = 周五 $expect, 数据已齐, 本槽跳过"
+                skip=true
+              fi
             elif [ -n "$prev_sig" ] && [ "$hour" -lt 15 ]; then
               gap=$(( ( $(date -d "$today" +%s) - $(date -d "$prev_sig" +%s) ) / 86400 ))
               if [ "$gap" -le 4 ]; then
@@ -124,8 +138,11 @@ jobs:
           sig=$(python3 -c "import json;print(json.load(open('output/latest.json',encoding='utf-8')).get('signal_date',''))" 2>/dev/null || echo "")
           today=$(TZ=Asia/Shanghai date +%F)
           hour=$((10#$(TZ=Asia/Shanghai date +%H)))
-          echo "数据日=$sig 今日=$today 当前=${hour}时"
-          if [ -n "$sig" ] && [ "$sig" != "$today" ] && [ "$hour" -ge 15 ]; then
+          dow=$((10#$(TZ=Asia/Shanghai date +%u)))
+          echo "数据日=$sig 今日=$today 当前=${hour}时 周${dow}"
+          # 第288轮: 周末不补跑 —— 周末永远拿不到"今天"的数据, 补跑只会再造一次空转;
+          # 2026-12-13(周日) 就是靠这条每小时多跑了 4 次。
+          if [ -n "$sig" ] && [ "$sig" != "$today" ] && [ "$hour" -ge 15 ] && [ "$dow" -le 5 ]; then
             echo "当日数据未落库, 触发一次补跑"
             gh workflow run daily.yml --ref main || echo "自调度失败(权限/限流), 忽略"
           else
@@ -198,6 +215,16 @@ jobs:
           if git diff --cached --quiet; then
             echo "无数据变更, 跳过提交"
           else
+            # 第288轮: 只有时间戳在变的提交没有信息量。backtest/health/paper/replay 四个产物
+            # 每次运行都会重写 run_time/updated/generated, 2026-12-13 周末实测产生了 4 条
+            # "4 文件各 1 行"的提交。这里把时间戳行剔掉后再看还剩多少实质改动。
+            real=$(git diff --cached -U0 | grep -E '^[+-][^+-]' \
+                   | grep -vE '"(run_time|updated|generated|update_time)"' | wc -l)
+            if [ "$real" -eq 0 ]; then
+              echo "只有时间戳变化(${real} 行实质改动), 跳过提交"
+              git reset -q
+              git checkout -- output data CHANGELOG.md 2>/dev/null || true
+            else
             git commit -m "数据更新: $sig 收盘选股与次日候选池 [skip ci]"
             # 推送竞争(第125轮起) + JSON 产物冲突(第141轮修):
             # 并发 run 各自重写 output/*.json(含 run_time 时间戳), rebase 必然内容冲突,
@@ -215,6 +242,7 @@ jobs:
                 git commit --no-edit || true
               fi
               git push
+            fi
             fi
           fi
 
