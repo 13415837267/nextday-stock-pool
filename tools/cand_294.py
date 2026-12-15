@@ -22,7 +22,7 @@ from src.backtest import prepare_context  # noqa: E402
 from src.config import load_config  # noqa: E402
 from src.selector import _select_one  # noqa: E402
 
-MODES = ["dip", "momentum", "oversold", "pullback"]
+MODES = ["dip", "momentum", "oversold", "pullback", "trend", "reversal", "squeeze", "vcp", "limitup", "spike"]
 
 
 def main() -> None:

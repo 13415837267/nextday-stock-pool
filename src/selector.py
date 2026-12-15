@@ -527,6 +527,10 @@ def _select_one(
             score = score + w["neg_vol_ratio"] * _zs(-df["vol_ratio"])   # 缩量越极致越好
         if w.get("low_tail"):
             score = score + w["low_tail"] * _zs(df["low_tail"])          # 下影线越长(盘中承接越强)越好
+        # 第二百九十六轮: 可选 T 日涨幅项。全史 dip 按 pct 分档: -6% 附近 -0.31% /
+        #   -3% 附近 +0.25% —— 跌得越浅(越接近 -3)反而越好, 原评分没有这一项。
+        if w.get("pct"):
+            score = score + w["pct"] * _zs(df["pct"])
         if w.get("amp20"):
             score = score + w["amp20"] * _zs(df["amp20"])                # 20日均振幅越高(弹性越大)越好
         if w.get("neg_turnover_cool"):
