@@ -1,27 +1,27 @@
 {
  "meta": {
   "start": "2025-12-15",
-  "end": "2026-12-14",
+  "end": "2026-12-15",
   "strategy": "T日收盘选股 → T+1开盘竞价买入 → T+2开盘卖出",
   "initial_capital": 1000000.0,
   "base_date": "2025-12-12",
   "rules": "T+1开盘买入/T+2开盘卖出/复利/佣金万2.5+印花税万5+滑点千1",
-  "generated": "2026-12-15 08:45:25",
+  "generated": "2026-12-15 15:21:58",
   "note": "复用回测引擎, 指标仅用截至当日数据; 买入取 T+1 真实开盘价, 卖出按 T+2 开盘/收盘两条腿加权(比例见每笔 sell_frac_open), 收益含佣金万2.5+印花税万5+滑点千1; 跨区间边界的持仓(区间前买入/区间后卖出)不计入成交明细, 但其盈亏已体现在起点与终点净值中"
  },
  "summary": {
-  "n_trades": 241,
+  "n_trades": 242,
   "n_win": 119,
-  "win_rate": 49.4,
-  "avg_ret_pct": 0.29,
-  "sum_ret_pct": 68.98,
+  "win_rate": 49.2,
+  "avg_ret_pct": 0.27,
+  "sum_ret_pct": 64.92,
   "best": 14.21,
   "worst": -14.28,
-  "range_ret_pct": 109.18,
+  "range_ret_pct": 110.25,
   "range_mdd_pct": -15.96,
   "base_date": "2025-12-12",
   "base_nav": 1006880.0,
-  "end_nav": 2106191.0
+  "end_nav": 2116971.0
  },
  "trades": [
   {
@@ -6048,6 +6048,31 @@
    "margin": 0.057,
    "pos_frac": 0.15,
    "_fillin": false
+  },
+  {
+   "signal_date": "20261211",
+   "code": "603258.SH",
+   "name": "电魂网络",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261214",
+   "buy_px": 13.63,
+   "fill": "open",
+   "sell_date": "20261215",
+   "sell_px": 13.09,
+   "sell_px_open": 13.09,
+   "sell_px_close": 13.03,
+   "sell_frac_open": 1.0,
+   "ret_pct": -4.06,
+   "note": "",
+   "score": 1.407,
+   "gap_pct": 4.77,
+   "pool_n": 3,
+   "univ": 5583,
+   "margin": 0.723,
+   "pos_frac": 0.15,
+   "_fillin": false
   }
  ],
  "curve": [
@@ -7018,6 +7043,10 @@
   {
    "d": "2026-12-14",
    "nav": 2106191.0
+  },
+  {
+   "d": "2026-12-15",
+   "nav": 2116971.0
   }
  ],
  "base_nav": 1006880.0,
@@ -10170,6 +10199,19 @@
   {
    "date": "20261214",
    "trade_ok": false,
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603258.SH",
+     "name": "电魂网络",
+     "ret_pct": -4.06
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "date": "20261215",
+   "trade_ok": true,
    "alloc": null,
    "fills": [],
    "skipped": []
@@ -10226,10 +10268,10 @@
   },
   {
    "month": "202612",
-   "ret_pct": -0.7
+   "ret_pct": -0.19
   }
  ],
  "perf": {
-  "同期市场等权基准%": -12.0
+  "同期市场等权基准%": -12.41
  }
 }

@@ -2,7 +2,7 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-15 08:44:42",
+  "updated": "2026-12-15 15:20:54",
   "n": 31
  },
  "records": [
@@ -849,26 +849,26 @@
    "floor_pct": null,
    "condition": "达标5只→当日不做(池窄=孤立回调); 另: 大盘风控中(连续第10日): 空仓观望",
    "fallbacks": [],
-   "state": "planned",
+   "state": "void",
    "recorded_at": "2026-12-14 15:40:22",
    "buy_px": null,
    "sell_px": null,
-   "gap_pct": null,
+   "gap_pct": -0.664,
    "ret_gross_pct": null,
    "ret_net_pct": null,
    "weighted_pct": null,
    "exec": null,
-   "note": ""
+   "note": "风控未触发(缺口 -0.66% 未达 None%), 按规则空仓"
   }
  ],
  "stats": {
   "n_signal": 31,
   "n_closed": 1,
   "n_holding": 0,
-  "n_planned": 1,
-  "n_void": 29,
+  "n_planned": 0,
+  "n_void": 30,
   "void_reasons": {
-   "风控未触发": 28,
+   "风控未触发": 29,
    "信号日决策为不买": 1
   },
   "win_pct": 100.0,
