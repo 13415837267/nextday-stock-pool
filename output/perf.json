@@ -3184,12 +3184,26 @@
    "sell_date": "2026-12-16",
    "code": "603706.SH",
    "name": "东方环宇",
+   "buy_px": 18.82,
+   "sell_px": null,
+   "ret_pct": null,
+   "state": "待结算",
+   "sys_state": "void",
+   "sys_pos": 0.0,
+   "traded": false
+  },
+  {
+   "signal_date": "2026-12-15",
+   "buy_date": "2026-12-16",
+   "sell_date": "2026-12-17",
+   "code": "601799.SH",
+   "name": "星宇股份",
    "buy_px": null,
    "sell_px": null,
    "ret_pct": null,
    "state": "待买入",
    "sys_state": null,
-   "sys_pos": 15.0,
+   "sys_pos": 60.0,
    "traded": null
   }
  ]

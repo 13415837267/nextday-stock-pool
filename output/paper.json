@@ -2,8 +2,8 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-15 15:20:54",
-  "n": 31
+  "updated": "2026-12-15 16:25:25",
+  "n": 32
  },
  "records": [
   {
@@ -859,13 +859,50 @@
    "weighted_pct": null,
    "exec": null,
    "note": "风控未触发(缺口 -0.66% 未达 None%), 按规则空仓"
+  },
+  {
+   "signal_date": "20261215",
+   "buy_date": "20261216",
+   "sell_date": "20261217",
+   "code": "601799.SH",
+   "name": "星宇股份",
+   "rank": 1,
+   "score": 1.342,
+   "strategy": "momentum",
+   "regime_ok": false,
+   "allow_buy": true,
+   "plan_pos_pct": 60.0,
+   "floor_pct": null,
+   "condition": "风控中(连续第10日): 按100%仓位参与, 开盘价直接买入(不设缺口门槛); 最终仓位 60%(池深分档×0.6)",
+   "fallbacks": [
+    {
+     "code": "605255.SH",
+     "name": "天普股份",
+     "score": 1.03
+    },
+    {
+     "code": "603360.SH",
+     "name": "百傲化学",
+     "score": 0.896
+    }
+   ],
+   "state": "planned",
+   "recorded_at": "2026-12-15 16:25:23",
+   "buy_px": null,
+   "sell_px": null,
+   "gap_pct": null,
+   "ret_gross_pct": null,
+   "ret_net_pct": null,
+   "weighted_pct": null,
+   "exec": null,
+   "note": ""
   }
  ],
  "stats": {
-  "n_signal": 31,
+  "n_signal": 32,
   "n_closed": 1,
   "n_holding": 0,
-  "n_planned": 0,
+  "n_planned": 1,
   "n_void": 30,
   "void_reasons": {
    "风控未触发": 29,

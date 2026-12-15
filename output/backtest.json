@@ -1,27 +1,27 @@
 {
  "meta": {
-  "run_time": "2026-12-15 15:20:43",
+  "run_time": "2026-12-15 16:25:23",
   "start": "20201013",
-  "end": "20261214",
-  "days": 1499,
+  "end": "20261215",
+  "days": 1500,
   "initial_capital": 1000000.0,
   "rules": "T+1开盘买入/T+2开盘卖出/复利/佣金万2.5+印花税万5+滑点买0卖0"
  },
  "metrics": {
-  "总收益率%": 731.03,
-  "年化收益率%": 42.76,
+  "总收益率%": 735.28,
+  "年化收益率%": 42.85,
   "最大回撤%": -39.04,
   "卡玛比率": 1.1,
   "夏普比率": 1.33,
-  "交易次数": 1497,
-  "胜率%": 46.63,
-  "平均单笔收益%": 0.145,
-  "盈亏比": 1.12,
+  "交易次数": 1498,
+  "胜率%": 46.6,
+  "平均单笔收益%": 0.142,
+  "盈亏比": 1.11,
   "空仓天数": 1,
   "风控空仓天数": 0,
   "跳过买入次数": 9,
-  "总费用(元)": 1730587.0,
-  "同期市场等权基准%": 42.86
+  "总费用(元)": 1731801.0,
+  "同期市场等权基准%": 42.21
  },
  "equity": [
   {
@@ -6019,6 +6019,10 @@
   {
    "d": "2026-12-14",
    "nav": 8310785.0
+  },
+  {
+   "d": "2026-12-15",
+   "nav": 8353322.0
   }
  ],
  "benchmark": [
@@ -12017,34 +12021,13 @@
   {
    "d": "2026-12-14",
    "nav": 1428607.0
+  },
+  {
+   "d": "2026-12-15",
+   "nav": 1422071.0
   }
  ],
  "trades_recent": [
-  {
-   "signal_date": "20260910",
-   "code": "002515.SZ",
-   "name": "金字火腿",
-   "rank": 1,
-   "pool": "main",
-   "strategy": "dip",
-   "buy_date": "20260911",
-   "buy_px": 7.579999923706055,
-   "fill": "open",
-   "sell_date": "20260914",
-   "sell_px": 7.1,
-   "sell_px_open": 7.099999904632568,
-   "sell_px_close": 7.190000057220459,
-   "sell_frac_open": 1.0,
-   "ret_pct": -6.43,
-   "note": "",
-   "score": 1.453,
-   "gap_pct": -1.56,
-   "pool_n": 90,
-   "univ": 5561,
-   "margin": 0.142,
-   "pos_frac": 1.0,
-   "_fillin": false
-  },
   {
    "signal_date": "20260911",
    "code": "603113.SH",
@@ -13519,34 +13502,34 @@
    "margin": 0.057,
    "pos_frac": 0.15,
    "_fillin": false
+  },
+  {
+   "signal_date": "20261211",
+   "code": "603258.SH",
+   "name": "电魂网络",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261214",
+   "buy_px": 13.630000114440918,
+   "fill": "open",
+   "sell_date": "20261215",
+   "sell_px": 13.09,
+   "sell_px_open": 13.09000015258789,
+   "sell_px_close": 13.029999732971191,
+   "sell_frac_open": 1.0,
+   "ret_pct": -4.06,
+   "note": "",
+   "score": 1.407,
+   "gap_pct": 4.77,
+   "pool_n": 3,
+   "univ": 5583,
+   "margin": 0.723,
+   "pos_frac": 0.15,
+   "_fillin": false
   }
  ],
  "trades_executed_recent": [
-  {
-   "signal_date": "20260211",
-   "code": "600302.SH",
-   "name": "ST标准",
-   "rank": 1,
-   "pool": "main",
-   "strategy": "dip",
-   "buy_date": "20260212",
-   "buy_px": 12.710000038146973,
-   "fill": "open",
-   "sell_date": "20260213",
-   "sell_px": 12.4,
-   "sell_px_open": 12.399999618530273,
-   "sell_px_close": 12.380000114440918,
-   "sell_frac_open": 1.0,
-   "ret_pct": -2.54,
-   "note": "",
-   "score": 1.349,
-   "gap_pct": 0.47,
-   "pool_n": 17,
-   "univ": 5483,
-   "margin": 0.243,
-   "pos_frac": 0.3,
-   "_fillin": false
-  },
   {
    "signal_date": "20260212",
    "code": "603682.SH",
@@ -18521,18 +18504,43 @@
    "margin": 0.057,
    "pos_frac": 0.15,
    "_fillin": false
-  }
- ],
- "open_positions": [
+  },
   {
    "signal_date": "20261211",
    "code": "603258.SH",
    "name": "电魂网络",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
    "buy_date": "20261214",
    "buy_px": 13.630000114440918,
-   "cost_pct": 15.1,
-   "last_px": 13.180000305175781,
-   "unrealized_pct": -3.3
+   "fill": "open",
+   "sell_date": "20261215",
+   "sell_px": 13.09,
+   "sell_px_open": 13.09000015258789,
+   "sell_px_close": 13.029999732971191,
+   "sell_frac_open": 1.0,
+   "ret_pct": -4.06,
+   "note": "",
+   "score": 1.407,
+   "gap_pct": 4.77,
+   "pool_n": 3,
+   "univ": 5583,
+   "margin": 0.723,
+   "pos_frac": 0.15,
+   "_fillin": false
+  }
+ ],
+ "open_positions": [
+  {
+   "signal_date": "20261214",
+   "code": "603706.SH",
+   "name": "东方环宇",
+   "buy_date": "20261215",
+   "buy_px": 18.81999969482422,
+   "cost_pct": 14.9,
+   "last_px": 19.600000381469727,
+   "unrealized_pct": 4.14
   }
  ],
  "monthly": [
@@ -18834,7 +18842,7 @@
   },
   {
    "month": "202612",
-   "ret_pct": -0.7
+   "ret_pct": -0.19
   }
  ]
 }
