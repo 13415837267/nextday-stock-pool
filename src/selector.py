@@ -116,6 +116,7 @@ def build_indicators(panel: pd.DataFrame) -> pd.DataFrame:
     put("vol_ma5_prev", g["vol"].transform(lambda s: s.shift(1).rolling(5).mean()))
     panel["vol_ratio"] = panel["vol"] / panel["vol_ma5_prev"]
     put("mom3", ca.transform(lambda s: s.pct_change(3)) * 100)
+    put("mom5", ca.transform(lambda s: s.pct_change(5)) * 100)   # 第二百九十九轮: 5日动量(优先条件用)
     put("mom20", ca.transform(lambda s: s.pct_change(20)) * 100)
     put("mom60", ca.transform(lambda s: s.pct_change(60)) * 100)   # 中期动量(第一百五十四轮)
     panel["bias20"] = (panel["close_adj"] / panel["ma20"] - 1) * 100
@@ -796,7 +797,15 @@ def _select_one(
     else:
         raise ValueError(f"未知选股模式: {mode}")
 
-    df = df.assign(score=score).sort_values("score", ascending=False)
+    df = df.assign(score=score)
+    # 第二百九十九轮: 可选"优先条件" —— 满足的候选排到前面, 同组内仍按 score 降序。
+    #   全史阈值扫描(96 组)里唯一分半一致的两条: mom5<=-3 或 clv<=0.5 优先,
+    #   单笔 +0.328% -> +0.370%; "每天必有票"的口径下若无人满足则自然退回 score 第 1。
+    if sel_cfg.get("prefer_mom5_clv") and "mom5" in df.columns:
+        _pf = ((df["mom5"] <= -3.0) | (df["close_pos"] <= 0.5)).astype("int8")
+        df = df.assign(_pf=_pf).sort_values(["_pf", "score"], ascending=[False, False])
+    else:
+        df = df.sort_values("score", ascending=False)
     stats["scored"] = int(len(df))
     # 第二百三十轮: 第2名评分。top1 与 top2 的差(margin)是"这次选择有多确信"的度量:
     # 差很小意味着第1名与第2名几乎同分, 等于随机挑一只 —— 229轮证明"名额一旦换人
