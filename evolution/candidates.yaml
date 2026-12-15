@@ -169,3 +169,15 @@
   mined: true
   source: ablation
   audit_of_round: 173
+
+- id: abl_pool_switch_tiers
+  kind: structure
+  since: "2026-12-15"
+  expires: "2027-06-13"
+  patch:
+    selection.pool_switch_tiers: []
+  question: "`selection.pool_switch_tiers` 的系数全是 1.0 —— 这段配置是死代码吗？"
+  rationale: >
+    当前 3 档：[{"min": 41, "mode": "dip"}, {"min": 21, "mode": "momentum"}, {"min": 0, "mode": "oversold"}]，全部动作系数都等于 1.0，即在任何分支上都不改变仓位。若清空后回测**逐位不变**，它就是纯死配置，应当删除以缩小可误解空间；若有差异，说明它通过分支顺序间接影响了别的规则，需要查明是哪一条。 这是存在性审计，不产生任何新数值。
+  mined: true
+  source: ablation

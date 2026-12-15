@@ -1,6 +1,6 @@
-generated: '2026-12-14'
+generated: '2026-12-15'
 count: 0
-scanned_tiers: 7
+scanned_tiers: 2
 proposals: []
 orphans: []
 shadows: []
@@ -22,3 +22,6 @@ accepted:
 - id: abl_mkt_boost_tiers
   date: '2026-11-08'
   auto: false
+- id: abl_pool_switch_tiers
+  date: '2026-12-15'
+  auto: true
