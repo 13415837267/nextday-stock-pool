@@ -1,6 +1,6 @@
 {
  "meta": {
-  "run_time": "2026-12-14 18:28:16",
+  "run_time": "2026-12-15 08:44:40",
   "start": "20201012",
   "end": "20261214",
   "days": 1500,
@@ -14608,7 +14608,7 @@
   {
    "signal_date": "20260422",
    "code": "601330.SH",
-   "name": "XD绿色动",
+   "name": "绿色动力",
    "rank": 1,
    "pool": "main",
    "strategy": "oversold",
