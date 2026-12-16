@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 55,         # 292: 页面口径升级为策略口径 —— 卡 3 只连乘"真的买到"的成交单
+        "plan_ver": 54,         # 292: 页面口径升级为策略口径 —— 卡 3 只连乘"真的买到"的成交单
                                 #      (perf.book), 未买入的票不再污染总复利; 池深闸门改无条件传值
                                 #      (备用池为空时不再误判为满仓)。结构变了必须重算一次。
         "unused_ver_note": 44,  # 278: latest.json 新增 review(昨日买入票接受/破位复核)
@@ -2059,21 +2059,12 @@ def main():
         if bpx <= 0:
             return None
         rs = _bar(sd, code) if sd else None
-        # 【第三百一十三轮】口径回到项目规则: T+1 开盘买入 → T+2 **收盘**卖出(与回测 do_sell
-        #   同口径), 收益同样扣双边费用; 此前 _perf_row 取的是 T+2 开盘价(第292~308轮
-        #   "每天一只/开盘卖"口径的遗留), 与 311 轮恢复后由回测重建的 44 笔(收盘价, 含费)
-        #   对不上 —— 同一个月里两种价格口径会混在一起。
-        spx = float(rs["close"]) if rs is not None and float(rs["close"]) > 0 else None
-        _fee = ((1 - float(ex.get("slippage_sell", ex.get("slippage", 0.0)) or 0.0))
-                * (1 - float(ex.get("stamp_tax", 0.0) or 0.0))
-                * (1 - float(ex.get("commission_rate", 0.0) or 0.0))
-                / ((1 + float(ex.get("slippage_buy", ex.get("slippage", 0.0)) or 0.0))
-                   * (1 + float(ex.get("commission_rate", 0.0) or 0.0))))
+        spx = float(rs["open"]) if rs is not None and float(rs["open"]) > 0 else None
         return {"signal_date": pub, "buy_date": str(buy or ""), "sell_date": str(sell or ""),
                 "code": code, "name": name,
                 "buy_px": round(bpx, 2),
                 "sell_px": (round(spx, 2) if spx else None),
-                "ret_pct": (round((spx / bpx * _fee - 1) * 100, 2) if spx else None),
+                "ret_pct": (round((spx / bpx - 1) * 100, 2) if spx else None),
                 "state": ("已结算" if spx else "待结算")}
 
     def _sys_of(pub: str, fallback_pos=None) -> dict:
@@ -2121,7 +2112,7 @@ def main():
         #   (output/perf.json, src=replay)提供; 若让旧规则的 history 覆盖进来, 候选追踪里
         #   会出现大量"空仓", 与"每天都有计划票"自相矛盾。
         _pub = str(_r.get("publish_date", "")).replace("-", "")
-        if _pub == str(signal_date) or _pub < "20261215":
+        if _pub == str(signal_date) or _pub < "20261214":
             continue
         _p1 = _picks[0]
         _upsert(_perf_row(_r.get("publish_date", ""), _r.get("buy_date", ""),
@@ -2172,7 +2163,7 @@ def main():
         if _x.get("ret_pct") is not None:
             _cs *= (1 + float(_x["ret_pct"]) / 100)
     perf = {
-        "rule": "T+1 开盘买入 → T+2 收盘卖出（项目规则）",
+        "rule": "T+1 开盘满仓买入 → T+2 开盘卖出",
         "compound_pct": round((_cs - 1) * 100, 2),
         "n": len([x for x in perf_recs if x.get("ret_pct") is not None]),
         "recent": list(reversed(perf_recs))[:int(cfg["pages"].get("track_keep_days", 20))],

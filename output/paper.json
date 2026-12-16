@@ -2,8 +2,8 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-16 17:51:59",
-  "n": 33
+  "updated": "2026-12-16 11:17:33",
+  "n": 32
  },
  "records": [
   {
@@ -886,34 +886,8 @@
      "score": 0.896
     }
    ],
-   "state": "void",
-   "recorded_at": "2026-12-15 16:25:23",
-   "buy_px": null,
-   "sell_px": null,
-   "gap_pct": -0.763,
-   "ret_gross_pct": null,
-   "ret_net_pct": null,
-   "weighted_pct": null,
-   "exec": null,
-   "note": "风控未触发(缺口 -0.76% 未达 None%), 按规则空仓"
-  },
-  {
-   "signal_date": "20261216",
-   "buy_date": "20261217",
-   "sell_date": "20261218",
-   "code": "600189.SH",
-   "name": "泉阳泉",
-   "rank": 1,
-   "score": 1.276,
-   "strategy": "dip",
-   "regime_ok": false,
-   "allow_buy": true,
-   "plan_pos_pct": 40.0,
-   "floor_pct": -2.5,
-   "condition": "风控中(连续第10日): 只接恐慌深跌 —— 开盘缺口≤-2.5%才买, 仓位按40%执行; 若竞价缺口 ≥0.5%→60% 则按该比例减仓(照常成交, 不弃单); 最终仓位 40%(池深分档×1)",
-   "fallbacks": [],
    "state": "planned",
-   "recorded_at": "2026-12-16 17:51:58",
+   "recorded_at": "2026-12-15 16:25:23",
    "buy_px": null,
    "sell_px": null,
    "gap_pct": null,
@@ -925,13 +899,13 @@
   }
  ],
  "stats": {
-  "n_signal": 33,
+  "n_signal": 32,
   "n_closed": 1,
   "n_holding": 0,
   "n_planned": 1,
-  "n_void": 31,
+  "n_void": 30,
   "void_reasons": {
-   "风控未触发": 30,
+   "风控未触发": 29,
    "信号日决策为不买": 1
   },
   "win_pct": 100.0,

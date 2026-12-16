@@ -34,6 +34,13 @@
    "code": "000628.SZ",
    "name": "高新发展",
    "ret_pct": -3.55
+  },
+  {
+   "publish_date": "2026-12-14",
+   "sell_date": "2026-12-16",
+   "code": "603706.SH",
+   "name": "东方环宇",
+   "ret_pct": 1.71
   }
  ],
  "blocked": [

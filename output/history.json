@@ -11,36 +11,84 @@
    "sell_date": "2026-12-18",
    "regime_ok": false,
    "allow_buy": true,
-   "position_pct": 40.0,
+   "position_pct": 60.0,
    "pool_n": 22,
    "picks": [
     {
-     "code": "600189.SH",
-     "name": "泉阳泉",
-     "close": 8.76,
-     "pct": -3.42,
-     "reasons": "回调-3.4%、量比0.76(缩量)、20日动量7%、乖离-0.8%、换手4.0%、次日竞价深低开承接",
+     "code": "002611.SZ",
+     "name": "东方精工",
+     "close": 14.06,
+     "pct": 5.32,
+     "reasons": "涨幅5.3%、量比2.8、均线多头、换手7.4%、20日动量9%",
      "pa": {
-      "structure": "前波段低点 7.37（现价高 18.9%）",
-      "effort": "涨日量/跌日量 1.52（需求占优）",
-      "auction": "近10日冲高回落 0 次 / 收上前高 1 次",
-      "retain": "收盘在 20 日区间 57% 处",
-      "relative": "20日相对强弱 8.7pp（强于市场中位）",
-      "falsify": "T+1 收盘跌破 8.75（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 7.37",
-      "falsify_price": 8.75,
-      "structure_price": 7.37,
-      "ud_vol20": 1.52,
-      "reject10": 0,
-      "accept10": 1,
-      "rng_pos20": 0.572,
-      "rs20": 8.75
+      "structure": "前波段低点 11.30（现价高 24.4%）",
+      "effort": "涨日量/跌日量 1.39（需求占优）",
+      "auction": "近10日冲高回落 1 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 92% 处",
+      "relative": "20日相对强弱 10.5pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 13.43（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 11.30",
+      "falsify_price": 13.43,
+      "structure_price": 11.3,
+      "ud_vol20": 1.39,
+      "reject10": 1,
+      "accept10": 0,
+      "rng_pos20": 0.923,
+      "rs20": 10.51
      },
      "pool": "main",
-     "strategy_cn": "主力·趋势缩量回调"
+     "strategy_cn": "隔夜动量"
+    },
+    {
+     "code": "002774.SZ",
+     "name": "快意电梯",
+     "close": 12.11,
+     "pct": 4.85,
+     "reasons": "回调4.8%、量比1.29(缩量)、20日动量-14%、乖离-15.0%、换手5.8%、次日竞价深低开承接｜备用2·深跌阳线反转",
+     "pa": {
+      "structure": "前波段低点 12.32（现价低 1.7%）",
+      "effort": "涨日量/跌日量 0.79（跌日更放量，供给占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 1 次",
+      "retain": "收盘在 20 日区间 17% 处",
+      "relative": "20日相对强弱 -13.0pp（弱于市场中位）",
+      "falsify": "T+1 收盘跌破 11.02（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 12.32",
+      "falsify_price": 11.02,
+      "structure_price": 12.32,
+      "ud_vol20": 0.79,
+      "reject10": 0,
+      "accept10": 1,
+      "rng_pos20": 0.174,
+      "rs20": -13.03
+     },
+     "pool": "fb2",
+     "strategy_cn": "深跌阳线反转"
+    },
+    {
+     "code": "002026.SZ",
+     "name": "山东威达",
+     "close": 13.26,
+     "pct": -2.0,
+     "reasons": "回踩-2.0%、距5日线-1.9%、量比0.58(缩量)、20日动量22%、20日线向上｜备用3·趋势回踩5日线",
+     "pa": {
+      "structure": "前波段低点 9.68（现价高 36.9%）",
+      "effort": "涨日量/跌日量 1.27（需求占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 2 次（突破被接受）",
+      "retain": "收盘在 20 日区间 57% 处",
+      "relative": "20日相对强弱 23.6pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 12.98（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 9.68",
+      "falsify_price": 12.98,
+      "structure_price": 9.68,
+      "ud_vol20": 1.27,
+      "reject10": 0,
+      "accept10": 2,
+      "rng_pos20": 0.567,
+      "rs20": 23.62
+     },
+     "pool": "fb3",
+     "strategy_cn": "趋势回踩5日线"
     }
    ],
    "status": "待结算",
-   "config_fp": "0a93137e5cfe"
+   "config_fp": "31aab81561d6"
   },
   {
    "publish_date": "2026-12-15",
@@ -48,39 +96,101 @@
    "sell_date": "2026-12-17",
    "regime_ok": false,
    "allow_buy": true,
-   "position_pct": 40.0,
+   "position_pct": 60.0,
    "pool_n": 25,
    "picks": [
     {
-     "code": "603324.SH",
-     "name": "盛剑科技",
-     "close": 25.37,
-     "pct": -3.46,
-     "reasons": "回调-3.5%、量比0.55(缩量)、20日动量22%、乖离-17.6%、换手7.4%、次日竞价深低开承接",
+     "code": "601799.SH",
+     "name": "星宇股份",
+     "close": 65.5,
+     "pct": 6.69,
+     "reasons": "涨幅6.7%、量比3.5、均线多头、换手3.1%、20日动量3%",
      "pa": {
-      "structure": "前波段低点 18.41（现价高 37.8%）",
-      "effort": "涨日量/跌日量 1.17（弱平衡）",
-      "auction": "近10日冲高回落 1 次 / 收上前高 0 次",
-      "retain": "收盘在 20 日区间 19% 处",
-      "relative": "20日相对强弱 23.5pp（强于市场中位）",
-      "falsify": "T+1 收盘跌破 25.07（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 18.41",
-      "falsify_price": 25.07,
-      "structure_price": 18.41,
-      "ud_vol20": 1.17,
-      "reject10": 1,
-      "accept10": 0,
-      "rng_pos20": 0.19,
-      "rs20": 23.48
+      "structure": "前波段低点 56.35（现价高 16.2%）",
+      "effort": "涨日量/跌日量 1.71（需求占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 1 次",
+      "retain": "收盘在 20 日区间 87% 处",
+      "relative": "20日相对强弱 5.0pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 60.95（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 56.35",
+      "falsify_price": 60.95,
+      "structure_price": 56.35,
+      "ud_vol20": 1.71,
+      "reject10": 0,
+      "accept10": 1,
+      "rng_pos20": 0.869,
+      "rs20": 5.0
      },
      "pool": "main",
-     "strategy_cn": "主力·趋势缩量回调"
+     "strategy_cn": "隔夜动量"
+    },
+    {
+     "code": "605255.SH",
+     "name": "天普股份",
+     "close": 53.89,
+     "pct": 5.87,
+     "reasons": "回调5.9%、量比3.00(缩量)、20日动量-27%、乖离-14.6%、换手3.1%、次日竞价深低开承接｜备用2·深跌阳线反转",
+     "pa": {
+      "structure": "前波段低点 53.82（现价高 0.1%）",
+      "effort": "涨日量/跌日量 1.34（需求占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 29% 处",
+      "relative": "20日相对强弱 -25.4pp（弱于市场中位）",
+      "falsify": "T+1 收盘跌破 45.81（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 53.82",
+      "falsify_price": 45.81,
+      "structure_price": 53.82,
+      "ud_vol20": 1.34,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.288,
+      "rs20": -25.37
+     },
+     "pool": "fb2",
+     "strategy_cn": "深跌阳线反转"
+    },
+    {
+     "code": "603360.SH",
+     "name": "百傲化学",
+     "close": 11.48,
+     "pct": -2.46,
+     "reasons": "回踩-2.5%、距5日线-2.9%、量比0.63(缩量)、20日动量22%、20日线向上｜备用3·趋势回踩5日线",
+     "pa": {
+      "structure": "前波段低点 7.98（现价高 43.9%）",
+      "effort": "涨日量/跌日量 1.65（需求占优）",
+      "auction": "近10日冲高回落 1 次 / 收上前高 1 次",
+      "retain": "收盘在 20 日区间 73% 处",
+      "relative": "20日相对强弱 23.5pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 11.11（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 7.98",
+      "falsify_price": 11.11,
+      "structure_price": 7.98,
+      "ud_vol20": 1.65,
+      "reject10": 1,
+      "accept10": 1,
+      "rng_pos20": 0.726,
+      "rs20": 23.49
+     },
+     "pool": "fb3",
+     "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "待结算",
-   "config_fp": "317dce134f12",
-   "skip_chain": [
-    "第1名 盛剑科技: 缺口-1.2%未达承接线-2.5%"
-   ]
+   "status": "持仓中",
+   "config_fp": "6e3e2055b711",
+   "executed": {
+    "rank": 1,
+    "code": "601799.SH",
+    "name": "星宇股份",
+    "buy_date": "2026-12-16",
+    "buy_px": 65.0,
+    "sell_date": "2026-12-17",
+    "sell_px": null,
+    "ret_pct": null,
+    "position_pct": 100.0,
+    "pos_note": null,
+    "gap_pct": -0.76,
+    "pool_n": null,
+    "chain": [],
+    "holding": true
+   },
+   "skipped_codes": []
   },
   {
    "publish_date": "2026-12-14",
@@ -164,18 +274,32 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "无成交",
+   "status": "已结算",
    "config_fp": "6e3e2055b711",
-   "skipped_codes": [
-    "603706.SH",
-    "601669.SH",
-    "002026.SZ"
-   ],
-   "skip_chain": [
-    "第1名 东方环宇: 缺口-2.0%未达承接线-2.5%",
-    "第2名 中国电建: 缺口0.0%未达承接线-2.5%",
-    "第3名 山东威达: 缺口-0.7%未达承接线-2.5%"
-   ]
+   "executed": {
+    "rank": 1,
+    "code": "603706.SH",
+    "name": "东方环宇",
+    "buy_date": "2026-12-15",
+    "buy_px": 18.82,
+    "sell_date": "2026-12-16",
+    "sell_px": 19.2,
+    "ret_pct": 1.71,
+    "position_pct": 100.0,
+    "pos_note": null,
+    "gap_pct": -2.03,
+    "pool_n": null,
+    "chain": []
+   },
+   "skipped_codes": [],
+   "realized": {
+    "buy_date": "2026-12-15",
+    "sell_date": "2026-12-16",
+    "n_traded": 1,
+    "n_skipped": 0,
+    "avg_ret_pct": 1.71,
+    "win": 1
+   }
   },
   {
    "publish_date": "2026-12-11",
