@@ -623,9 +623,9 @@
    "code": "603706.SH",
    "name": "东方环宇",
    "buy_px": 18.82,
-   "sell_px": null,
-   "ret_pct": null,
-   "state": "待结算",
+   "sell_px": 19.2,
+   "ret_pct": 2.02,
+   "state": "已结算",
    "sys_state": "void",
    "sys_pos": 0.0,
    "traded": false
@@ -636,13 +636,27 @@
    "sell_date": "2026-12-17",
    "code": "603324.SH",
    "name": "盛剑科技",
+   "buy_px": 25.06,
+   "sell_px": null,
+   "ret_pct": null,
+   "state": "待结算",
+   "sys_state": "void",
+   "sys_pos": 60.0,
+   "traded": false
+  },
+  {
+   "signal_date": "2026-12-16",
+   "buy_date": "2026-12-17",
+   "sell_date": "2026-12-18",
+   "code": "600189.SH",
+   "name": "泉阳泉",
    "buy_px": null,
    "sell_px": null,
    "ret_pct": null,
    "state": "待买入",
-   "sys_state": "planned",
-   "sys_pos": 60.0,
-   "traded": false
+   "sys_state": null,
+   "sys_pos": 40.0,
+   "traded": null
   }
  ]
 }

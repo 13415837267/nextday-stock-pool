@@ -1,26 +1,26 @@
 {
- "update_time": "2026-12-16 15:23:36",
- "signal_date": "2026-12-15",
+ "update_time": "2026-12-16 17:49:04",
+ "signal_date": "2026-12-16",
  "config_fp": "317dce134f12",
  "plan": {
-  "buy_date": "2026-12-16",
+  "buy_date": "2026-12-17",
   "buy_point": "开盘集合竞价(09:15-09:25挂单, 09:25成交)",
-  "sell_date": "2026-12-17",
+  "sell_date": "2026-12-18",
   "sell_point": "T+2 当日收盘卖出（15:00 收盘集合竞价，持有整个 T+2 交易日）",
   "position": "若开仓: 买入评分第1名 1 只, 最高 100% 总资产仓位(评分分档: ≥1.2→100%/≥1→100% 总资产); 平日不设缺口门槛, T+1 开盘价直接成交(仅停牌/一字涨停买不到); 高开减仓: 竞价缺口 ≥0.5%→60%(照常成交, 只降仓位); 池深分档: 当日达标票 ≥16只→100%/≥11只→50%/≥1只→不做(达标≠买入只数, 恒买评分第1名; 标了不做的, 深低开仍可由下面的 gap_floor 回满仓); 深低开回满仓: 竞价缺口 ≤-1% 且达标≥5只 → 撤销池深折价、回100%仓; 刀口保护: 信号日全市场涨跌中位数 >-0.5% 且个股超额下跌≤-4pp → 不参与(个股独跌≠系统性错杀); 恐慌日回满仓: 全市场涨跌中位数 ≤-1.5% → 撤销评分/池深折价回100%仓; 恐慌加仓: 信号日全市场涨跌中位数落在 [-2.5%, -1%] → 仓位×1.5(超过100%的部分按融资利率计息); 风控日: 只在竞价缺口 ≤-2.5% 时按40%仓接恐慌深跌, 否则空仓; 出场: T+2 当日收盘卖出（15:00 收盘集合竞价，持有整个 T+2 交易日）(遵守A股T+1制度, 无当日卖出)"
  },
  "strategy": "次日开盘买入 · T+2收盘卖出（15:00）（趋势内缩量回调+次日开盘价成交＋备选补位:隔夜动量/深跌阳线反转/趋势回踩5日线）",
  "regime": {
   "ok": false,
-  "breadth": 0.786,
+  "breadth": 0.704,
   "mkt_above_ma": false,
   "block_days": 10,
   "max_block_days": 0,
   "reenter_frac": null,
   "stress": {
-   "dn": 42,
-   "up": 42,
-   "dn_ratio": 0.753,
+   "dn": 37,
+   "up": 35,
+   "dn_ratio": 0.664,
    "band": {
     "n": 87,
     "mean": 2.543,
@@ -33,72 +33,72 @@
  "stats": {
   "universe": 5582,
   "mode": "dip",
-  "non_st_board": 3053,
-  "liquidity": 811,
-  "price_action": 107,
-  "trend_ok": 25,
-  "scored": 25
+  "non_st_board": 3052,
+  "liquidity": 780,
+  "price_action": 87,
+  "trend_ok": 22,
+  "scored": 22
  },
  "picks": [
   {
-   "code": "603324.SH",
-   "name": "盛剑科技",
-   "close": 25.37,
-   "pct": -3.46,
-   "amount_yi": 2.75,
-   "turnover_rate": 7.41,
-   "vol_ratio": 0.55,
-   "mom20": 21.9,
-   "score": 2.662,
-   "_top2": 1.977,
-   "reasons": "回调-3.5%、量比0.55(缩量)、20日动量22%、乖离-17.6%、换手7.4%、次日竞价深低开承接",
+   "code": "600189.SH",
+   "name": "泉阳泉",
+   "close": 8.76,
+   "pct": -3.42,
+   "amount_yi": 2.56,
+   "turnover_rate": 4.04,
+   "vol_ratio": 0.76,
+   "mom20": 7.5,
+   "score": 1.276,
+   "_top2": 1.187,
+   "reasons": "回调-3.4%、量比0.76(缩量)、20日动量7%、乖离-0.8%、换手4.0%、次日竞价深低开承接",
    "strategy": "dip",
    "strategy_cn": "主力·趋势缩量回调",
    "pa": {
-    "structure": "前波段低点 18.41（现价高 37.8%）",
-    "effort": "涨日量/跌日量 1.17（弱平衡）",
-    "auction": "近10日冲高回落 1 次 / 收上前高 0 次",
-    "retain": "收盘在 20 日区间 19% 处",
-    "relative": "20日相对强弱 23.5pp（强于市场中位）",
-    "falsify": "T+1 收盘跌破 25.07（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 18.41",
-    "falsify_price": 25.07,
-    "structure_price": 18.41,
-    "ud_vol20": 1.17,
-    "reject10": 1,
-    "accept10": 0,
-    "rng_pos20": 0.19,
-    "rs20": 23.48
+    "structure": "前波段低点 7.37（现价高 18.9%）",
+    "effort": "涨日量/跌日量 1.52（需求占优）",
+    "auction": "近10日冲高回落 0 次 / 收上前高 1 次",
+    "retain": "收盘在 20 日区间 57% 处",
+    "relative": "20日相对强弱 8.7pp（强于市场中位）",
+    "falsify": "T+1 收盘跌破 8.75（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 7.37",
+    "falsify_price": 8.75,
+    "structure_price": 7.37,
+    "ud_vol20": 1.52,
+    "reject10": 0,
+    "accept10": 1,
+    "rng_pos20": 0.572,
+    "rs20": 8.75
    },
    "pool": "main",
-   "pool_n": 25
+   "pool_n": 22
   }
  ],
  "review": {
-  "publish_date": "2026-12-14",
-  "buy_date": "2026-12-15",
+  "publish_date": "2026-12-15",
+  "buy_date": "2026-12-16",
   "bought": false,
   "sys_state": "void",
-  "gap_pct": -0.664,
+  "gap_pct": -0.763,
   "floor_pct": null,
-  "planned_pos_pct": 0.0,
+  "planned_pos_pct": 60.0,
   "items": [
    {
-    "code": "603706.SH",
-    "name": "东方环宇",
-    "close": 19.6,
-    "pct": 2.03,
-    "high_ref": 19.42,
-    "low_ref": 18.41,
-    "state": "accept"
+    "code": "603324.SH",
+    "name": "盛剑科技",
+    "close": 24.99,
+    "pct": -1.5,
+    "high_ref": 26.3,
+    "low_ref": 25.07,
+    "state": "break"
    }
   ],
-  "n_accept": 1,
-  "n_break": 0
+  "n_accept": 0,
+  "n_break": 1
  },
  "capacity": {
-  "code": "603324.SH",
-  "amt_yi": 2.75,
-  "cap_open_wan": 38.3,
+  "code": "600189.SH",
+  "amt_yi": 2.56,
+  "cap_open_wan": 35.6,
   "ladder": [
    {
     "wan": 10,
@@ -110,14 +110,14 @@
    },
    {
     "wan": 100,
-    "wait": 5
+    "wait": 10
    },
    {
     "wan": 300,
     "wait": 30
    }
   ],
-  "sell_open_wan": 40.2,
+  "sell_open_wan": 37.4,
   "sell_ladder": [
    {
     "wan": 10,
@@ -133,67 +133,67 @@
    },
    {
     "wan": 300,
-    "wait": 60
+    "wait": 120
    }
   ]
  },
  "fillin": null,
  "plans": {
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-16",
   "main": {
    "strategy": "dip",
    "strategy_cn": "主方案 · 抄底(缩量阴线回调)",
-   "code": "603324.SH",
-   "name": "盛剑科技",
-   "close": 25.37,
-   "pct": -3.46,
-   "score": 2.662,
+   "code": "600189.SH",
+   "name": "泉阳泉",
+   "close": 8.76,
+   "pct": -3.42,
+   "score": 1.276,
    "score_kind": "横截面 z 分(当日同池比较, 非 0~100)",
    "score_band": {
-    "band": "≥ 1.8",
-    "n15": 94,
-    "m15": 1.49,
-    "w15": 59.6,
-    "nall": 163,
-    "mall": 1.063,
-    "wall": 57.1
+    "band": "1.2 ~ 1.5",
+    "n15": 90,
+    "m15": 1.521,
+    "w15": 60.0,
+    "nall": 203,
+    "mall": 1.173,
+    "wall": 58.1
    },
-   "signal": "回调-3.5%、量比0.55(缩量)、20日动量22%、乖离-17.6%、换手7.4%、次日竞价深低开承接",
+   "signal": "回调-3.4%、量比0.76(缩量)、20日动量7%、乖离-0.8%、换手4.0%、次日竞价深低开承接",
    "observe": [
     "系统口径: 可按 40% 仓位参与; ≥0.5%→60%",
     "开盘涨幅 < 10% 且非一字/非停牌才买得到 [回测口径]",
-    "价格行为·前波段低点 18.41（现价高 37.8%）",
-    "价格行为·涨日量/跌日量 1.17（弱平衡）",
-    "价格行为·近10日冲高回落 1 次 / 收上前高 0 次",
-    "价格行为·收盘在 20 日区间 19% 处",
-    "价格行为·20日相对强弱 23.5pp（强于市场中位）"
+    "价格行为·前波段低点 7.37（现价高 18.9%）",
+    "价格行为·涨日量/跌日量 1.52（需求占优）",
+    "价格行为·近10日冲高回落 0 次 / 收上前高 1 次",
+    "价格行为·收盘在 20 日区间 57% 处",
+    "价格行为·20日相对强弱 8.7pp（强于市场中位）"
    ],
    "abort": [
     "开盘涨幅 >= 10%(一字/接近涨停) [回测口径]",
     "停牌或全天无成交 [回测口径]",
     "开盘跌幅 <= -5%: 深破位, 修复概率显著下降 [未回测, 经验规则]",
-    "价格行为反证: T+1 收盘跌破 25.07（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 18.41"
+    "价格行为反证: T+1 收盘跌破 8.75（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 7.37"
    ],
    "pa": {
-    "structure": "前波段低点 18.41（现价高 37.8%）",
-    "effort": "涨日量/跌日量 1.17（弱平衡）",
-    "auction": "近10日冲高回落 1 次 / 收上前高 0 次",
-    "retain": "收盘在 20 日区间 19% 处",
-    "relative": "20日相对强弱 23.5pp（强于市场中位）",
-    "falsify": "T+1 收盘跌破 25.07（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 18.41",
-    "falsify_price": 25.07,
-    "structure_price": 18.41,
-    "ud_vol20": 1.17,
-    "reject10": 1,
-    "accept10": 0,
-    "rng_pos20": 0.19,
-    "rs20": 23.48
+    "structure": "前波段低点 7.37（现价高 18.9%）",
+    "effort": "涨日量/跌日量 1.52（需求占优）",
+    "auction": "近10日冲高回落 0 次 / 收上前高 1 次",
+    "retain": "收盘在 20 日区间 57% 处",
+    "relative": "20日相对强弱 8.7pp（强于市场中位）",
+    "falsify": "T+1 收盘跌破 8.75（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 7.37",
+    "falsify_price": 8.75,
+    "structure_price": 7.37,
+    "ud_vol20": 1.52,
+    "reject10": 0,
+    "accept10": 1,
+    "rng_pos20": 0.572,
+    "rs20": 8.75
    },
    "exit": "T+2 当日 15:00 收盘集合竞价卖出(持满整个 T+2 交易日)",
    "dates": {
-    "signal": "2026-12-15",
-    "buy": "2026-12-16",
-    "exit": "2026-12-17",
+    "signal": "2026-12-16",
+    "buy": "2026-12-17",
+    "exit": "2026-12-18",
     "hold_trading_days": 1,
     "exact": true,
     "note": "T 日收盘出信号 → T+1 开盘买入 → T+2 收盘卖出, 占用 2 个交易日"
@@ -202,8 +202,8 @@
    "position_pct": 40.0,
    "limit_order": {
     "place_by": "09:24",
-    "price": 25.37,
-    "deep_gap_price": 24.74,
+    "price": 8.76,
+    "deep_gap_price": 8.54,
     "deep_gap_frac": 0.4,
     "fill_rule": "集合竞价撮合价 <= 挂单价才成交; 成交价即开盘价, 无滑点",
     "sell_rule": "T+2 日 14:57 后挂跌停价卖出; 收盘集合竞价统一结算价为当日收盘价, 无滑点",
@@ -273,14 +273,14 @@
   "month_cap_active": false,
   "cap_note": "",
   "score_gate": 1.0,
-  "top_score": 2.662,
+  "top_score": 1.276,
   "gate_blocked": false,
   "score_tier_mult": 1.0,
-  "score_tier_note": "评分2.66→100%仓(1.2档)",
-  "pool_n": 25,
+  "score_tier_note": "评分1.28→100%仓(1.2档)",
+  "pool_n": 22,
   "pool_tier_mult": 1.0,
   "pool_tier_note": null,
-  "mkt_ret_pct": -0.37,
+  "mkt_ret_pct": -0.84,
   "knife_mult": 1.0,
   "knife_note": null,
   "mkt_floor_note": null,
@@ -288,15 +288,15 @@
   "steps": [
    {
     "rank": 1,
-    "code": "603324.SH",
-    "name": "盛剑科技",
-    "score": 2.662,
-    "close": 25.37,
-    "pct": -3.46,
+    "code": "600189.SH",
+    "name": "泉阳泉",
+    "score": 1.276,
+    "close": 8.76,
+    "pct": -3.42,
     "pool": "main",
     "strategy": "dip",
     "strategy_cn": "主力·趋势缩量回调",
-    "pool_n": 25,
+    "pool_n": 22,
     "rule": "9:25集合竞价缺口 ≤ -2.5% 且涨幅 < 10%、未停牌未一字 → 按40%仓位买入; 若竞价缺口 ≥0.5%→60% 则按该比例减仓(照常成交, 不弃单)",
     "fallback": ""
    }
@@ -334,7 +334,7 @@
  },
  "wait": {
   "last_fill": "2026-12-07",
-  "days": 8,
+  "days": 9,
   "pct_rank": 75.0,
   "n30": 1,
   "hist30": 6.3,
@@ -349,20 +349,34 @@
  },
  "perf": {
   "rule": "T+1 开盘满仓买入 → T+2 开盘卖出",
-  "compound_pct": 104.48,
-  "n": 44,
+  "compound_pct": 108.61,
+  "n": 45,
   "recent": [
+   {
+    "signal_date": "2026-12-16",
+    "buy_date": "2026-12-17",
+    "sell_date": "2026-12-18",
+    "code": "600189.SH",
+    "name": "泉阳泉",
+    "buy_px": null,
+    "sell_px": null,
+    "ret_pct": null,
+    "state": "待买入",
+    "sys_state": null,
+    "sys_pos": 40.0,
+    "traded": null
+   },
    {
     "signal_date": "2026-12-15",
     "buy_date": "2026-12-16",
     "sell_date": "2026-12-17",
     "code": "603324.SH",
     "name": "盛剑科技",
-    "buy_px": null,
+    "buy_px": 25.06,
     "sell_px": null,
     "ret_pct": null,
-    "state": "待买入",
-    "sys_state": "planned",
+    "state": "待结算",
+    "sys_state": "void",
     "sys_pos": 60.0,
     "traded": false
    },
@@ -373,9 +387,9 @@
     "code": "603706.SH",
     "name": "东方环宇",
     "buy_px": 18.82,
-    "sell_px": null,
-    "ret_pct": null,
-    "state": "待结算",
+    "sell_px": 19.2,
+    "ret_pct": 2.02,
+    "state": "已结算",
     "sys_state": "void",
     "sys_pos": 0.0,
     "traded": false
@@ -617,49 +631,44 @@
     "sys_state": "closed",
     "sys_pos": 40.0,
     "src": "replay"
-   },
-   {
-    "signal_date": "2026-07-01",
-    "buy_date": "2026-07-02",
-    "sell_date": "2026-07-03",
-    "code": "002585.SZ",
-    "name": "双星新材",
-    "buy_px": 11.6,
-    "sell_px": 11.04,
-    "ret_pct": -4.92,
-    "state": "已结算",
-    "sys_state": "closed",
-    "sys_pos": 40.0,
-    "src": "replay"
    }
   ],
   "months": [
    {
     "month": "2026-12",
-    "n": 1,
-    "n_all": 3,
-    "avg": 4.77,
+    "n": 2,
+    "n_all": 4,
+    "avg": 3.39,
     "win": 100.0,
-    "sum": 4.77,
-    "comp": 4.77,
+    "sum": 6.79,
+    "comp": 6.89,
     "items": [
      {
-      "signal_date": "2026-12-15",
-      "code": "603324.SH",
-      "name": "盛剑科技",
+      "signal_date": "2026-12-16",
+      "code": "600189.SH",
+      "name": "泉阳泉",
       "buy_px": null,
       "sell_px": null,
       "ret_pct": null,
       "state": "待买入"
      },
      {
+      "signal_date": "2026-12-15",
+      "code": "603324.SH",
+      "name": "盛剑科技",
+      "buy_px": 25.06,
+      "sell_px": null,
+      "ret_pct": null,
+      "state": "待结算"
+     },
+     {
       "signal_date": "2026-12-14",
       "code": "603706.SH",
       "name": "东方环宇",
       "buy_px": 18.82,
-      "sell_px": null,
-      "ret_pct": null,
-      "state": "待结算"
+      "sell_px": 19.2,
+      "ret_pct": 2.02,
+      "state": "已结算"
      },
      {
       "signal_date": "2026-12-04",
@@ -1906,9 +1915,7 @@
   }
  },
  "data_quality": {
-  "anomalies": [
-   "疑似除权: pct与收盘昨收不一致共1条(600826.SH等, 除权日属正常)"
-  ],
+  "anomalies": [],
   "errors": [],
   "rows": 5582
  },

@@ -6,6 +6,43 @@
  },
  "records": [
   {
+   "publish_date": "2026-12-16",
+   "buy_date": "2026-12-17",
+   "sell_date": "2026-12-18",
+   "regime_ok": false,
+   "allow_buy": true,
+   "position_pct": 40.0,
+   "pool_n": 22,
+   "picks": [
+    {
+     "code": "600189.SH",
+     "name": "泉阳泉",
+     "close": 8.76,
+     "pct": -3.42,
+     "reasons": "回调-3.4%、量比0.76(缩量)、20日动量7%、乖离-0.8%、换手4.0%、次日竞价深低开承接",
+     "pa": {
+      "structure": "前波段低点 7.37（现价高 18.9%）",
+      "effort": "涨日量/跌日量 1.52（需求占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 1 次",
+      "retain": "收盘在 20 日区间 57% 处",
+      "relative": "20日相对强弱 8.7pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 8.75（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 7.37",
+      "falsify_price": 8.75,
+      "structure_price": 7.37,
+      "ud_vol20": 1.52,
+      "reject10": 0,
+      "accept10": 1,
+      "rng_pos20": 0.572,
+      "rs20": 8.75
+     },
+     "pool": "main",
+     "strategy_cn": "主力·趋势缩量回调"
+    }
+   ],
+   "status": "待结算",
+   "config_fp": "317dce134f12"
+  },
+  {
    "publish_date": "2026-12-15",
    "buy_date": "2026-12-16",
    "sell_date": "2026-12-17",
@@ -40,7 +77,10 @@
     }
    ],
    "status": "待结算",
-   "config_fp": "317dce134f12"
+   "config_fp": "317dce134f12",
+   "skip_chain": [
+    "第1名 盛剑科技: 缺口-1.2%未达承接线-2.5%"
+   ]
   },
   {
    "publish_date": "2026-12-14",
@@ -124,9 +164,13 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "持仓中",
+   "status": "无成交",
    "config_fp": "6e3e2055b711",
-   "skipped_codes": [],
+   "skipped_codes": [
+    "603706.SH",
+    "601669.SH",
+    "002026.SZ"
+   ],
    "skip_chain": [
     "第1名 东方环宇: 缺口-2.0%未达承接线-2.5%",
     "第2名 中国电建: 缺口0.0%未达承接线-2.5%",
