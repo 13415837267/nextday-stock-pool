@@ -6,24 +6,174 @@
   "initial_capital": 1000000.0,
   "base_date": "2025-12-15",
   "rules": "T+1开盘买入/T+2开盘卖出/复利/佣金万2.5+印花税万5+滑点千1",
-  "generated": "2026-12-16 11:19:17",
+  "generated": "2026-12-16 21:24:31",
   "note": "复用回测引擎, 指标仅用截至当日数据; 买入取 T+1 真实开盘价, 卖出按 T+2 开盘/收盘两条腿加权(比例见每笔 sell_frac_open), 收益含佣金万2.5+印花税万5+滑点千1; 跨区间边界的持仓(区间前买入/区间后卖出)不计入成交明细, 但其盈亏已体现在起点与终点净值中"
  },
  "summary": {
-  "n_trades": 46,
-  "n_win": 27,
-  "win_rate": 58.7,
-  "avg_ret_pct": 1.63,
-  "sum_ret_pct": 75.01,
-  "best": 13.75,
-  "worst": -6.44,
-  "range_ret_pct": 62.82,
-  "range_mdd_pct": -7.26,
+  "n_trades": 242,
+  "n_win": 119,
+  "win_rate": 49.2,
+  "avg_ret_pct": 0.27,
+  "sum_ret_pct": 66.36,
+  "best": 14.21,
+  "worst": -14.28,
+  "range_ret_pct": 105.35,
+  "range_mdd_pct": -14.97,
   "base_date": "2025-12-15",
-  "base_nav": 1000595.0,
-  "end_nav": 1629146.0
+  "base_nav": 1057677.0,
+  "end_nav": 2171978.0
  },
  "trades": [
+  {
+   "signal_date": "20251215",
+   "code": "002719.SZ",
+   "name": "ST麦趣",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20251216",
+   "buy_px": 8.64,
+   "fill": "open",
+   "sell_date": "20251217",
+   "sell_px": 8.6,
+   "sell_px_open": 8.6,
+   "sell_px_close": 8.75,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.56,
+   "note": "",
+   "score": 0.615,
+   "gap_pct": -0.8,
+   "pool_n": 18,
+   "univ": 5457,
+   "margin": 0.014,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20251216",
+   "code": "002389.SZ",
+   "name": "航天彩虹",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20251217",
+   "buy_px": 24.15,
+   "fill": "open",
+   "sell_date": "20251218",
+   "sell_px": 23.4,
+   "sell_px_open": 23.4,
+   "sell_px_close": 23.44,
+   "sell_frac_open": 1.0,
+   "ret_pct": -3.2,
+   "note": "",
+   "score": 0.824,
+   "gap_pct": -1.95,
+   "pool_n": 32,
+   "univ": 5458,
+   "margin": 0.059,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20251217",
+   "code": "603032.SH",
+   "name": "德新科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20251218",
+   "buy_px": 18.66,
+   "fill": "open",
+   "sell_date": "20251219",
+   "sell_px": 18.6,
+   "sell_px_open": 18.6,
+   "sell_px_close": 19.83,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.42,
+   "note": "",
+   "score": 0.925,
+   "gap_pct": -0.85,
+   "pool_n": 11,
+   "univ": 5459,
+   "margin": 0.086,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20251218",
+   "code": "600226.SH",
+   "name": "亨通股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20251219",
+   "buy_px": 4.72,
+   "fill": "open",
+   "sell_date": "20251222",
+   "sell_px": 4.81,
+   "sell_px_open": 4.81,
+   "sell_px_close": 5.18,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.8,
+   "note": "",
+   "score": 0.997,
+   "gap_pct": -0.21,
+   "pool_n": 21,
+   "univ": 5460,
+   "margin": 0.116,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20251219",
+   "code": "003041.SZ",
+   "name": "真爱美家",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20251222",
+   "buy_px": 42.1,
+   "fill": "open",
+   "sell_date": "20251223",
+   "sell_px": 42.38,
+   "sell_px_open": 42.38,
+   "sell_px_close": 42.18,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.56,
+   "note": "",
+   "score": 0.604,
+   "gap_pct": 0.94,
+   "pool_n": 6,
+   "univ": 5461,
+   "margin": 0.053,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20251222",
+   "code": "605580.SH",
+   "name": "恒盛能源",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20251223",
+   "buy_px": 35.0,
+   "fill": "open",
+   "sell_date": "20251224",
+   "sell_px": 30.7,
+   "sell_px_open": 30.7,
+   "sell_px_close": 28.15,
+   "sell_frac_open": 1.0,
+   "ret_pct": -12.37,
+   "note": "",
+   "score": 0.427,
+   "gap_pct": 0.72,
+   "pool_n": 12,
+   "univ": 5461,
+   "margin": 0.301,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
   {
    "signal_date": "20251223",
    "code": "600868.SH",
@@ -50,6 +200,306 @@
    "_fillin": false
   },
   {
+   "signal_date": "20251224",
+   "code": "002291.SZ",
+   "name": "遥望科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20251225",
+   "buy_px": 6.36,
+   "fill": "open",
+   "sell_date": "20251226",
+   "sell_px": 6.4,
+   "sell_px_open": 6.4,
+   "sell_px_close": 6.43,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.53,
+   "note": "",
+   "score": 0.543,
+   "gap_pct": -0.78,
+   "pool_n": 7,
+   "univ": 5465,
+   "margin": 0.659,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20251225",
+   "code": "002453.SZ",
+   "name": "华软科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20251226",
+   "buy_px": 6.61,
+   "fill": "open",
+   "sell_date": "20251229",
+   "sell_px": 6.89,
+   "sell_px_open": 6.89,
+   "sell_px_close": 6.67,
+   "sell_frac_open": 1.0,
+   "ret_pct": 4.13,
+   "note": "",
+   "score": 0.354,
+   "gap_pct": 0.0,
+   "pool_n": 11,
+   "univ": 5466,
+   "margin": 0.708,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20251226",
+   "code": "600756.SH",
+   "name": "浪潮软件",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20251229",
+   "buy_px": 17.93,
+   "fill": "open",
+   "sell_date": "20251230",
+   "sell_px": 17.58,
+   "sell_px_open": 17.58,
+   "sell_px_close": 17.76,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.05,
+   "note": "",
+   "score": 0.69,
+   "gap_pct": 0.06,
+   "pool_n": 14,
+   "univ": 5466,
+   "margin": 0.173,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20251229",
+   "code": "603008.SH",
+   "name": "ST喜临门",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20251230",
+   "buy_px": 23.01,
+   "fill": "open",
+   "sell_date": "20251231",
+   "sell_px": 22.49,
+   "sell_px_open": 22.49,
+   "sell_px_close": 20.48,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.36,
+   "note": "",
+   "score": 1.491,
+   "gap_pct": -0.35,
+   "pool_n": 33,
+   "univ": 5466,
+   "margin": 0.361,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20251230",
+   "code": "002152.SZ",
+   "name": "广电运通",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20251231",
+   "buy_px": 13.3,
+   "fill": "open",
+   "sell_date": "20260105",
+   "sell_px": 13.85,
+   "sell_px_open": 13.85,
+   "sell_px_close": 13.55,
+   "sell_frac_open": 1.0,
+   "ret_pct": 4.03,
+   "note": "",
+   "score": 1.302,
+   "gap_pct": -0.37,
+   "pool_n": 25,
+   "univ": 5469,
+   "margin": 0.245,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20251231",
+   "code": "002367.SZ",
+   "name": "康力电梯",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260105",
+   "buy_px": 8.0,
+   "fill": "open",
+   "sell_date": "20260106",
+   "sell_px": 7.97,
+   "sell_px_open": 7.97,
+   "sell_px_close": 7.99,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.47,
+   "note": "",
+   "score": 1.282,
+   "gap_pct": -0.74,
+   "pool_n": 26,
+   "univ": 5470,
+   "margin": 0.144,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260105",
+   "code": "603322.SH",
+   "name": "超讯科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260106",
+   "buy_px": 40.0,
+   "fill": "open",
+   "sell_date": "20260107",
+   "sell_px": 39.8,
+   "sell_px_open": 39.8,
+   "sell_px_close": 39.89,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.6,
+   "note": "",
+   "score": 0.691,
+   "gap_pct": 0.5,
+   "pool_n": 12,
+   "univ": 5468,
+   "margin": 0.088,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260106",
+   "code": "603106.SH",
+   "name": "恒银科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260107",
+   "buy_px": 10.85,
+   "fill": "open",
+   "sell_date": "20260108",
+   "sell_px": 10.68,
+   "sell_px_open": 10.68,
+   "sell_px_close": 10.76,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.67,
+   "note": "",
+   "score": 0.594,
+   "gap_pct": -0.55,
+   "pool_n": 7,
+   "univ": 5469,
+   "margin": 0.16,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260107",
+   "code": "603829.SH",
+   "name": "洛凯股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260108",
+   "buy_px": 22.76,
+   "fill": "open",
+   "sell_date": "20260109",
+   "sell_px": 23.13,
+   "sell_px_open": 23.13,
+   "sell_px_close": 23.45,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.52,
+   "note": "",
+   "score": 0.764,
+   "gap_pct": 0.0,
+   "pool_n": 16,
+   "univ": 5469,
+   "margin": 1.123,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260108",
+   "code": "605588.SH",
+   "name": "冠石科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260109",
+   "buy_px": 55.7,
+   "fill": "open",
+   "sell_date": "20260112",
+   "sell_px": 55.08,
+   "sell_px_open": 55.08,
+   "sell_px_close": 55.43,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.21,
+   "note": "",
+   "score": 1.509,
+   "gap_pct": -0.36,
+   "pool_n": 23,
+   "univ": 5469,
+   "margin": 0.174,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260109",
+   "code": "603829.SH",
+   "name": "洛凯股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260112",
+   "buy_px": 23.45,
+   "fill": "open",
+   "sell_date": "20260113",
+   "sell_px": 23.23,
+   "sell_px_open": 23.23,
+   "sell_px_close": 24.08,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.04,
+   "note": "",
+   "score": 0.665,
+   "gap_pct": 0.0,
+   "pool_n": 6,
+   "univ": 5469,
+   "margin": 0.336,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260112",
+   "code": "605299.SH",
+   "name": "舒华体育",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260113",
+   "buy_px": 12.03,
+   "fill": "open",
+   "sell_date": "20260114",
+   "sell_px": 11.98,
+   "sell_px_open": 11.98,
+   "sell_px_close": 12.27,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.52,
+   "note": "",
+   "score": 0.195,
+   "gap_pct": 0.0,
+   "pool_n": 7,
+   "univ": 5469,
+   "margin": 0.038,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
    "signal_date": "20260113",
    "code": "002536.SZ",
    "name": "飞龙股份",
@@ -72,6 +522,31 @@
    "univ": 5469,
    "margin": 0.009,
    "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260114",
+   "code": "002085.SZ",
+   "name": "万丰奥威",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260115",
+   "buy_px": 17.2,
+   "fill": "open",
+   "sell_date": "20260116",
+   "sell_px": 17.4,
+   "sell_px_open": 17.4,
+   "sell_px_close": 16.98,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.06,
+   "note": "",
+   "score": 1.531,
+   "gap_pct": -0.69,
+   "pool_n": 28,
+   "univ": 5469,
+   "margin": 0.08,
+   "pos_frac": 0.6,
    "_fillin": false
   },
   {
@@ -125,6 +600,31 @@
    "_fillin": false
   },
   {
+   "signal_date": "20260119",
+   "code": "603089.SH",
+   "name": "正裕工业",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260120",
+   "buy_px": 14.26,
+   "fill": "open",
+   "sell_date": "20260121",
+   "sell_px": 14.31,
+   "sell_px_open": 14.31,
+   "sell_px_close": 14.44,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.25,
+   "note": "",
+   "score": 1.363,
+   "gap_pct": 0.21,
+   "pool_n": 22,
+   "univ": 5471,
+   "margin": 0.126,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
    "signal_date": "20260120",
    "code": "002759.SZ",
    "name": "ST天际",
@@ -150,6 +650,81 @@
    "_fillin": false
   },
   {
+   "signal_date": "20260121",
+   "code": "603698.SH",
+   "name": "航天工程",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "dip",
+   "buy_date": "20260122",
+   "buy_px": 34.88,
+   "fill": "open",
+   "sell_date": "20260123",
+   "sell_px": 36.07,
+   "sell_px_open": 36.07,
+   "sell_px_close": 37.67,
+   "sell_frac_open": 1.0,
+   "ret_pct": 3.31,
+   "note": "",
+   "score": 2.209,
+   "gap_pct": -0.06,
+   "pool_n": 20,
+   "univ": 5472,
+   "margin": 1.316,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260122",
+   "code": "603878.SH",
+   "name": "武进不锈",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260123",
+   "buy_px": 8.16,
+   "fill": "open",
+   "sell_date": "20260126",
+   "sell_px": 9.2,
+   "sell_px_open": 9.2,
+   "sell_px_close": 9.3,
+   "sell_frac_open": 1.0,
+   "ret_pct": 12.63,
+   "note": "",
+   "score": 0.424,
+   "gap_pct": 0.0,
+   "pool_n": 18,
+   "univ": 5473,
+   "margin": 0.848,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260123",
+   "code": "000753.SZ",
+   "name": "漳州发展",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260126",
+   "buy_px": 7.75,
+   "fill": "open",
+   "sell_date": "20260127",
+   "sell_px": 7.42,
+   "sell_px_open": 7.42,
+   "sell_px_close": 7.54,
+   "sell_frac_open": 1.0,
+   "ret_pct": -4.35,
+   "note": "",
+   "score": 0.543,
+   "gap_pct": 0.65,
+   "pool_n": 8,
+   "univ": 5473,
+   "margin": 0.196,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
    "signal_date": "20260126",
    "code": "600775.SH",
    "name": "南京熊猫",
@@ -172,6 +747,31 @@
    "univ": 5473,
    "margin": 0.002,
    "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260127",
+   "code": "603122.SH",
+   "name": "合富中国",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260128",
+   "buy_px": 18.45,
+   "fill": "open",
+   "sell_date": "20260129",
+   "sell_px": 18.33,
+   "sell_px_open": 18.33,
+   "sell_px_close": 17.8,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.75,
+   "note": "",
+   "score": 0.24,
+   "gap_pct": -0.91,
+   "pool_n": 20,
+   "univ": 5473,
+   "margin": 0.303,
+   "pos_frac": 0.15,
    "_fillin": false
   },
   {
@@ -225,6 +825,31 @@
    "_fillin": false
   },
   {
+   "signal_date": "20260130",
+   "code": "000998.SZ",
+   "name": "隆平高科",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260202",
+   "buy_px": 10.41,
+   "fill": "open",
+   "sell_date": "20260203",
+   "sell_px": 10.17,
+   "sell_px_open": 10.17,
+   "sell_px_close": 10.04,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.4,
+   "note": "",
+   "score": 1.731,
+   "gap_pct": -0.95,
+   "pool_n": 39,
+   "univ": 5477,
+   "margin": 0.429,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
    "signal_date": "20260202",
    "code": "002428.SZ",
    "name": "云南锗业",
@@ -246,7 +871,57 @@
    "pool_n": 107,
    "univ": 5477,
    "margin": 0.12,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260203",
+   "code": "002347.SZ",
+   "name": "泰尔股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260204",
+   "buy_px": 9.78,
+   "fill": "open",
+   "sell_date": "20260205",
+   "sell_px": 9.75,
+   "sell_px_open": 9.75,
+   "sell_px_close": 9.76,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.41,
+   "note": "",
+   "score": 0.885,
+   "gap_pct": -0.41,
+   "pool_n": 1,
+   "univ": 5478,
+   "margin": 0.334,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260204",
+   "code": "000719.SZ",
+   "name": "中原传媒",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260205",
+   "buy_px": 13.22,
+   "fill": "open",
+   "sell_date": "20260206",
+   "sell_px": 13.16,
+   "sell_px_open": 13.16,
+   "sell_px_close": 13.1,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.55,
+   "note": "",
+   "score": 1.187,
+   "gap_pct": -1.64,
+   "pool_n": 21,
+   "univ": 5478,
+   "margin": 0.036,
+   "pos_frac": 0.6,
    "_fillin": false
   },
   {
@@ -275,6 +950,131 @@
    "_fillin": false
   },
   {
+   "signal_date": "20260206",
+   "code": "000016.SZ",
+   "name": "*ST康佳A",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260209",
+   "buy_px": 3.73,
+   "fill": "open",
+   "sell_date": "20260210",
+   "sell_px": 4.12,
+   "sell_px_open": 4.12,
+   "sell_px_close": 4.02,
+   "sell_frac_open": 1.0,
+   "ret_pct": 10.35,
+   "note": "",
+   "score": 1.154,
+   "gap_pct": 1.36,
+   "pool_n": 12,
+   "univ": 5479,
+   "margin": 0.952,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260209",
+   "code": "003009.SZ",
+   "name": "中天火箭",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260210",
+   "buy_px": 70.55,
+   "fill": "open",
+   "sell_date": "20260211",
+   "sell_px": 69.11,
+   "sell_px_open": 69.11,
+   "sell_px_close": 68.04,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.14,
+   "note": "",
+   "score": 0.943,
+   "gap_pct": 0.01,
+   "pool_n": 6,
+   "univ": 5479,
+   "margin": 0.118,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260210",
+   "code": "603790.SH",
+   "name": "雅运股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260211",
+   "buy_px": 23.03,
+   "fill": "open",
+   "sell_date": "20260212",
+   "sell_px": 23.67,
+   "sell_px_open": 23.67,
+   "sell_px_close": 23.81,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.68,
+   "note": "",
+   "score": 0.959,
+   "gap_pct": -0.65,
+   "pool_n": 29,
+   "univ": 5482,
+   "margin": 0.207,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260211",
+   "code": "600302.SH",
+   "name": "ST标准",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "dip",
+   "buy_date": "20260212",
+   "buy_px": 12.71,
+   "fill": "open",
+   "sell_date": "20260213",
+   "sell_px": 12.4,
+   "sell_px_open": 12.4,
+   "sell_px_close": 12.38,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.54,
+   "note": "",
+   "score": 1.349,
+   "gap_pct": 0.47,
+   "pool_n": 17,
+   "univ": 5483,
+   "margin": 0.243,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260212",
+   "code": "603682.SH",
+   "name": "锦和商管",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260213",
+   "buy_px": 7.78,
+   "fill": "open",
+   "sell_date": "20260224",
+   "sell_px": 7.8,
+   "sell_px_open": 7.8,
+   "sell_px_close": 7.61,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.16,
+   "note": "",
+   "score": 1.419,
+   "gap_pct": -0.64,
+   "pool_n": 25,
+   "univ": 5484,
+   "margin": 0.172,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
    "signal_date": "20260213",
    "code": "000603.SZ",
    "name": "盛达资源",
@@ -296,7 +1096,132 @@
    "pool_n": 59,
    "univ": 5484,
    "margin": 0.575,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260224",
+   "code": "002451.SZ",
+   "name": "摩恩电气",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260225",
+   "buy_px": 10.46,
+   "fill": "open",
+   "sell_date": "20260226",
+   "sell_px": 10.58,
+   "sell_px_open": 10.58,
+   "sell_px_close": 10.66,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.05,
+   "note": "",
+   "score": 0.768,
+   "gap_pct": -0.48,
+   "pool_n": 7,
+   "univ": 5484,
+   "margin": 0.217,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260225",
+   "code": "603800.SH",
+   "name": "洪田股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260226",
+   "buy_px": 41.61,
+   "fill": "open",
+   "sell_date": "20260227",
+   "sell_px": 39.98,
+   "sell_px_open": 39.98,
+   "sell_px_close": 39.86,
+   "sell_frac_open": 1.0,
+   "ret_pct": -4.01,
+   "note": "",
+   "score": 0.401,
+   "gap_pct": 0.7,
+   "pool_n": 5,
+   "univ": 5484,
+   "margin": 0.16,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260226",
+   "code": "603690.SH",
+   "name": "至纯科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260227",
+   "buy_px": 29.03,
+   "fill": "open",
+   "sell_date": "20260302",
+   "sell_px": 28.54,
+   "sell_px_open": 28.54,
+   "sell_px_close": 28.36,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.79,
+   "note": "",
+   "score": 0.389,
+   "gap_pct": -1.09,
+   "pool_n": 14,
+   "univ": 5485,
+   "margin": 0.095,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260227",
+   "code": "600868.SH",
+   "name": "梅雁吉祥",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260302",
+   "buy_px": 4.1,
+   "fill": "open",
+   "sell_date": "20260303",
+   "sell_px": 4.05,
+   "sell_px_open": 4.05,
+   "sell_px_close": 3.7,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.32,
+   "note": "",
+   "score": 0.669,
+   "gap_pct": -2.38,
+   "pool_n": 7,
+   "univ": 5485,
+   "margin": 0.594,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260302",
+   "code": "000617.SZ",
+   "name": "中油资本",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260303",
+   "buy_px": 9.53,
+   "fill": "open",
+   "sell_date": "20260304",
+   "sell_px": 9.15,
+   "sell_px_open": 9.15,
+   "sell_px_close": 8.92,
+   "sell_frac_open": 1.0,
+   "ret_pct": -4.08,
+   "note": "",
+   "score": 1.258,
+   "gap_pct": -0.94,
+   "pool_n": 34,
+   "univ": 5485,
+   "margin": 0.218,
+   "pos_frac": 0.6,
    "_fillin": false
   },
   {
@@ -321,7 +1246,157 @@
    "pool_n": 64,
    "univ": 5485,
    "margin": 1.036,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260304",
+   "code": "603666.SH",
+   "name": "亿嘉和",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260305",
+   "buy_px": 28.9,
+   "fill": "open",
+   "sell_date": "20260306",
+   "sell_px": 28.67,
+   "sell_px_open": 28.67,
+   "sell_px_close": 29.18,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.9,
+   "note": "",
+   "score": 0.212,
+   "gap_pct": 1.05,
+   "pool_n": 4,
+   "univ": 5486,
+   "margin": 0.424,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260305",
+   "code": "600538.SH",
+   "name": "国发股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260306",
+   "buy_px": 6.32,
+   "fill": "open",
+   "sell_date": "20260309",
+   "sell_px": 6.29,
+   "sell_px_open": 6.29,
+   "sell_px_close": 6.3,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.57,
+   "note": "",
+   "score": 0.0,
+   "gap_pct": -0.16,
+   "pool_n": 13,
+   "univ": 5487,
+   "margin": null,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260306",
+   "code": "003042.SZ",
+   "name": "中农联合",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260309",
+   "buy_px": 18.75,
+   "fill": "open",
+   "sell_date": "20260310",
+   "sell_px": 18.47,
+   "sell_px_open": 18.47,
+   "sell_px_close": 18.57,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.59,
+   "note": "",
+   "score": 0.424,
+   "gap_pct": -0.42,
+   "pool_n": 11,
+   "univ": 5488,
+   "margin": 0.848,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260309",
+   "code": "002565.SZ",
+   "name": "顺灏股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260310",
+   "buy_px": 14.5,
+   "fill": "open",
+   "sell_date": "20260311",
+   "sell_px": 14.47,
+   "sell_px_open": 14.47,
+   "sell_px_close": 14.23,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.31,
+   "note": "",
+   "score": 0.252,
+   "gap_pct": -0.41,
+   "pool_n": 14,
+   "univ": 5489,
+   "margin": 0.013,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260310",
+   "code": "600851.SH",
+   "name": "海欣股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260311",
+   "buy_px": 9.02,
+   "fill": "open",
+   "sell_date": "20260312",
+   "sell_px": 8.9,
+   "sell_px_open": 8.9,
+   "sell_px_close": 8.9,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.43,
+   "note": "",
+   "score": 1.546,
+   "gap_pct": 0.78,
+   "pool_n": 33,
+   "univ": 5489,
+   "margin": 0.389,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260311",
+   "code": "600032.SH",
+   "name": "浙江新能",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260312",
+   "buy_px": 9.02,
+   "fill": "open",
+   "sell_date": "20260313",
+   "sell_px": 9.24,
+   "sell_px_open": 9.24,
+   "sell_px_close": 8.99,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.34,
+   "note": "",
+   "score": 1.171,
+   "gap_pct": -0.99,
+   "pool_n": 22,
+   "univ": 5489,
+   "margin": 0.198,
+   "pos_frac": 0.6,
    "_fillin": false
   },
   {
@@ -371,7 +1446,7 @@
    "pool_n": 99,
    "univ": 5489,
    "margin": 0.215,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
    "_fillin": false
   },
   {
@@ -396,7 +1471,7 @@
    "pool_n": 53,
    "univ": 5489,
    "margin": 0.403,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
    "_fillin": false
   },
   {
@@ -421,7 +1496,32 @@
    "pool_n": 93,
    "univ": 5489,
    "margin": 0.151,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260318",
+   "code": "002824.SZ",
+   "name": "和胜股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260319",
+   "buy_px": 19.4,
+   "fill": "open",
+   "sell_date": "20260320",
+   "sell_px": 19.21,
+   "sell_px_open": 19.21,
+   "sell_px_close": 18.39,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.08,
+   "note": "",
+   "score": 0.94,
+   "gap_pct": -1.77,
+   "pool_n": 8,
+   "univ": 5490,
+   "margin": 0.164,
+   "pos_frac": 0.15,
    "_fillin": false
   },
   {
@@ -446,7 +1546,7 @@
    "pool_n": 52,
    "univ": 5490,
    "margin": 0.092,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
    "_fillin": false
   },
   {
@@ -471,7 +1571,157 @@
    "pool_n": 47,
    "univ": 5491,
    "margin": 0.371,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260323",
+   "code": "600681.SH",
+   "name": "百川能源",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260324",
+   "buy_px": 4.56,
+   "fill": "open",
+   "sell_date": "20260325",
+   "sell_px": 4.8,
+   "sell_px_open": 4.8,
+   "sell_px_close": 4.84,
+   "sell_frac_open": 1.0,
+   "ret_pct": 5.16,
+   "note": "",
+   "score": 0.709,
+   "gap_pct": -3.59,
+   "pool_n": 26,
+   "univ": 5491,
+   "margin": 0.192,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260324",
+   "code": "002918.SZ",
+   "name": "蒙娜丽莎",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260325",
+   "buy_px": 11.15,
+   "fill": "open",
+   "sell_date": "20260326",
+   "sell_px": 11.4,
+   "sell_px_open": 11.4,
+   "sell_px_close": 11.17,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.14,
+   "note": "",
+   "score": 1.18,
+   "gap_pct": -0.36,
+   "pool_n": 0,
+   "univ": 5491,
+   "margin": 0.17,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260325",
+   "code": "600111.SH",
+   "name": "北方稀土",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260326",
+   "buy_px": 47.35,
+   "fill": "open",
+   "sell_date": "20260327",
+   "sell_px": 45.26,
+   "sell_px_open": 45.26,
+   "sell_px_close": 47.27,
+   "sell_frac_open": 1.0,
+   "ret_pct": -4.51,
+   "note": "",
+   "score": 0.866,
+   "gap_pct": -0.98,
+   "pool_n": 2,
+   "univ": 5493,
+   "margin": 0.15,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260326",
+   "code": "600098.SH",
+   "name": "广州发展",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260327",
+   "buy_px": 8.2,
+   "fill": "open",
+   "sell_date": "20260330",
+   "sell_px": 7.83,
+   "sell_px_open": 7.83,
+   "sell_px_close": 7.36,
+   "sell_frac_open": 1.0,
+   "ret_pct": -4.61,
+   "note": "",
+   "score": 0.92,
+   "gap_pct": -1.91,
+   "pool_n": 26,
+   "univ": 5493,
+   "margin": 0.468,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260327",
+   "code": "603358.SH",
+   "name": "华达科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260330",
+   "buy_px": 30.29,
+   "fill": "open",
+   "sell_date": "20260331",
+   "sell_px": 33.85,
+   "sell_px_open": 33.85,
+   "sell_px_close": 34.5,
+   "sell_frac_open": 1.0,
+   "ret_pct": 11.64,
+   "note": "",
+   "score": 2.343,
+   "gap_pct": -0.03,
+   "pool_n": 7,
+   "univ": 5493,
+   "margin": 1.428,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260330",
+   "code": "600118.SH",
+   "name": "中国卫星",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260331",
+   "buy_px": 81.11,
+   "fill": "open",
+   "sell_date": "20260401",
+   "sell_px": 83.0,
+   "sell_px_open": 83.0,
+   "sell_px_close": 79.94,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.23,
+   "note": "",
+   "score": 0.847,
+   "gap_pct": -0.02,
+   "pool_n": 7,
+   "univ": 5494,
+   "margin": 0.18,
+   "pos_frac": 0.15,
    "_fillin": false
   },
   {
@@ -496,7 +1746,382 @@
    "pool_n": 46,
    "univ": 5496,
    "margin": 0.854,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260401",
+   "code": "002861.SZ",
+   "name": "瀛通通讯",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260402",
+   "buy_px": 15.18,
+   "fill": "open",
+   "sell_date": "20260403",
+   "sell_px": 15.41,
+   "sell_px_open": 15.41,
+   "sell_px_close": 14.42,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.41,
+   "note": "",
+   "score": 1.049,
+   "gap_pct": -0.98,
+   "pool_n": 8,
+   "univ": 5497,
+   "margin": 0.629,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260402",
+   "code": "002840.SZ",
+   "name": "华统股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260403",
+   "buy_px": 11.52,
+   "fill": "open",
+   "sell_date": "20260407",
+   "sell_px": 11.7,
+   "sell_px_open": 11.7,
+   "sell_px_close": 12.94,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.46,
+   "note": "",
+   "score": 0.682,
+   "gap_pct": -0.17,
+   "pool_n": 29,
+   "univ": 5497,
+   "margin": 0.242,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260403",
+   "code": "002036.SZ",
+   "name": "联创电子",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260407",
+   "buy_px": 8.86,
+   "fill": "open",
+   "sell_date": "20260408",
+   "sell_px": 9.15,
+   "sell_px_open": 9.15,
+   "sell_px_close": 9.27,
+   "sell_frac_open": 1.0,
+   "ret_pct": 3.17,
+   "note": "",
+   "score": 0.42,
+   "gap_pct": -0.45,
+   "pool_n": 19,
+   "univ": 5497,
+   "margin": 0.424,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260407",
+   "code": "002820.SZ",
+   "name": "桂发祥",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260408",
+   "buy_px": 10.57,
+   "fill": "open",
+   "sell_date": "20260409",
+   "sell_px": 10.59,
+   "sell_px_open": 10.59,
+   "sell_px_close": 10.28,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.09,
+   "note": "",
+   "score": 0.842,
+   "gap_pct": 2.62,
+   "pool_n": 3,
+   "univ": 5497,
+   "margin": 0.039,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260408",
+   "code": "600850.SH",
+   "name": "电科数字",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260409",
+   "buy_px": 20.4,
+   "fill": "open",
+   "sell_date": "20260410",
+   "sell_px": 20.15,
+   "sell_px_open": 20.15,
+   "sell_px_close": 19.9,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.32,
+   "note": "",
+   "score": 2.0,
+   "gap_pct": -1.59,
+   "pool_n": 2,
+   "univ": 5499,
+   "margin": 0.871,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260409",
+   "code": "603269.SH",
+   "name": "海鸥股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260410",
+   "buy_px": 14.28,
+   "fill": "open",
+   "sell_date": "20260413",
+   "sell_px": 14.34,
+   "sell_px_open": 14.34,
+   "sell_px_close": 14.55,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.32,
+   "note": "",
+   "score": 0.801,
+   "gap_pct": 2.0,
+   "pool_n": 7,
+   "univ": 5499,
+   "margin": 0.015,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260410",
+   "code": "600509.SH",
+   "name": "天富能源",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260413",
+   "buy_px": 8.04,
+   "fill": "open",
+   "sell_date": "20260414",
+   "sell_px": 8.02,
+   "sell_px_open": 8.02,
+   "sell_px_close": 8.05,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.35,
+   "note": "",
+   "score": 0.509,
+   "gap_pct": -0.12,
+   "pool_n": 6,
+   "univ": 5502,
+   "margin": 0.187,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260413",
+   "code": "000862.SZ",
+   "name": "银星能源",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260414",
+   "buy_px": 6.37,
+   "fill": "open",
+   "sell_date": "20260415",
+   "sell_px": 6.4,
+   "sell_px_open": 6.4,
+   "sell_px_close": 6.25,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.37,
+   "note": "",
+   "score": 1.04,
+   "gap_pct": -0.31,
+   "pool_n": 12,
+   "univ": 5494,
+   "margin": 0.512,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260414",
+   "code": "002548.SZ",
+   "name": "金新农",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260415",
+   "buy_px": 5.17,
+   "fill": "open",
+   "sell_date": "20260416",
+   "sell_px": 5.06,
+   "sell_px_open": 5.06,
+   "sell_px_close": 5.16,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.23,
+   "note": "",
+   "score": 1.02,
+   "gap_pct": 0.0,
+   "pool_n": 0,
+   "univ": 5496,
+   "margin": 0.434,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260415",
+   "code": "002867.SZ",
+   "name": "周大生",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260416",
+   "buy_px": 12.99,
+   "fill": "open",
+   "sell_date": "20260417",
+   "sell_px": 12.45,
+   "sell_px_open": 12.45,
+   "sell_px_close": 12.32,
+   "sell_frac_open": 1.0,
+   "ret_pct": -4.25,
+   "note": "",
+   "score": 1.541,
+   "gap_pct": -0.46,
+   "pool_n": 23,
+   "univ": 5494,
+   "margin": 0.232,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260416",
+   "code": "600108.SH",
+   "name": "亚盛集团",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260417",
+   "buy_px": 4.55,
+   "fill": "open",
+   "sell_date": "20260420",
+   "sell_px": 4.52,
+   "sell_px_open": 4.52,
+   "sell_px_close": 4.59,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.76,
+   "note": "",
+   "score": 0.776,
+   "gap_pct": -0.22,
+   "pool_n": 1,
+   "univ": 5498,
+   "margin": 0.365,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260417",
+   "code": "601218.SH",
+   "name": "吉鑫科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260420",
+   "buy_px": 6.21,
+   "fill": "open",
+   "sell_date": "20260421",
+   "sell_px": 6.31,
+   "sell_px_open": 6.31,
+   "sell_px_close": 6.25,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.51,
+   "note": "",
+   "score": 0.451,
+   "gap_pct": 0.0,
+   "pool_n": 15,
+   "univ": 5506,
+   "margin": 0.148,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260420",
+   "code": "603393.SH",
+   "name": "新天然气",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260421",
+   "buy_px": 33.53,
+   "fill": "open",
+   "sell_date": "20260422",
+   "sell_px": 33.45,
+   "sell_px_open": 33.45,
+   "sell_px_close": 33.39,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.34,
+   "note": "",
+   "score": 0.762,
+   "gap_pct": -0.18,
+   "pool_n": 14,
+   "univ": 5507,
+   "margin": 0.132,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260421",
+   "code": "003006.SZ",
+   "name": "百亚股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260422",
+   "buy_px": 19.11,
+   "fill": "open",
+   "sell_date": "20260423",
+   "sell_px": 18.9,
+   "sell_px_open": 18.9,
+   "sell_px_close": 19.22,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.2,
+   "note": "",
+   "score": 1.443,
+   "gap_pct": -1.95,
+   "pool_n": 32,
+   "univ": 5498,
+   "margin": 0.125,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260422",
+   "code": "601330.SH",
+   "name": "绿色动力",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260423",
+   "buy_px": 8.72,
+   "fill": "open",
+   "sell_date": "20260424",
+   "sell_px": 8.98,
+   "sell_px_open": 8.98,
+   "sell_px_close": 8.6,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.88,
+   "note": "",
+   "score": 1.188,
+   "gap_pct": 0.35,
+   "pool_n": 15,
+   "univ": 5497,
+   "margin": 0.807,
+   "pos_frac": 0.15,
    "_fillin": false
   },
   {
@@ -550,6 +2175,31 @@
    "_fillin": false
   },
   {
+   "signal_date": "20260427",
+   "code": "002923.SZ",
+   "name": "润都股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260428",
+   "buy_px": 13.41,
+   "fill": "open",
+   "sell_date": "20260429",
+   "sell_px": 13.52,
+   "sell_px_open": 13.52,
+   "sell_px_close": 13.28,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.72,
+   "note": "",
+   "score": 0.691,
+   "gap_pct": 6.94,
+   "pool_n": 17,
+   "univ": 5495,
+   "margin": 0.125,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
    "signal_date": "20260428",
    "code": "605162.SH",
    "name": "新中港",
@@ -575,6 +2225,156 @@
    "_fillin": false
   },
   {
+   "signal_date": "20260429",
+   "code": "000048.SZ",
+   "name": "京基智农",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260430",
+   "buy_px": 14.5,
+   "fill": "open",
+   "sell_date": "20260506",
+   "sell_px": 14.75,
+   "sell_px_open": 14.75,
+   "sell_px_close": 14.67,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.62,
+   "note": "",
+   "score": 0.861,
+   "gap_pct": -1.49,
+   "pool_n": 8,
+   "univ": 5462,
+   "margin": 0.201,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260430",
+   "code": "002568.SZ",
+   "name": "百润股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260506",
+   "buy_px": 19.02,
+   "fill": "open",
+   "sell_date": "20260507",
+   "sell_px": 18.75,
+   "sell_px_open": 18.75,
+   "sell_px_close": 18.53,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.52,
+   "note": "",
+   "score": 1.541,
+   "gap_pct": -0.21,
+   "pool_n": 25,
+   "univ": 5460,
+   "margin": 0.51,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260506",
+   "code": "603122.SH",
+   "name": "合富中国",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260507",
+   "buy_px": 15.54,
+   "fill": "open",
+   "sell_date": "20260508",
+   "sell_px": 15.72,
+   "sell_px_open": 15.72,
+   "sell_px_close": 16.04,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.06,
+   "note": "",
+   "score": 0.531,
+   "gap_pct": 0.0,
+   "pool_n": 8,
+   "univ": 5490,
+   "margin": 0.166,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260507",
+   "code": "002189.SZ",
+   "name": "中光学",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260508",
+   "buy_px": 22.64,
+   "fill": "open",
+   "sell_date": "20260511",
+   "sell_px": 24.0,
+   "sell_px_open": 24.0,
+   "sell_px_close": 24.5,
+   "sell_frac_open": 1.0,
+   "ret_pct": 5.9,
+   "note": "",
+   "score": 1.101,
+   "gap_pct": 0.0,
+   "pool_n": 23,
+   "univ": 5493,
+   "margin": 0.06,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260508",
+   "code": "601868.SH",
+   "name": "中国能建",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260511",
+   "buy_px": 3.23,
+   "fill": "open",
+   "sell_date": "20260512",
+   "sell_px": 3.25,
+   "sell_px_open": 3.25,
+   "sell_px_close": 3.32,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.52,
+   "note": "",
+   "score": 1.854,
+   "gap_pct": 0.31,
+   "pool_n": 21,
+   "univ": 5491,
+   "margin": 0.436,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260511",
+   "code": "600721.SH",
+   "name": "百花医药",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260512",
+   "buy_px": 8.52,
+   "fill": "open",
+   "sell_date": "20260513",
+   "sell_px": 8.41,
+   "sell_px_open": 8.41,
+   "sell_px_close": 8.38,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.39,
+   "note": "",
+   "score": 1.336,
+   "gap_pct": -0.12,
+   "pool_n": 15,
+   "univ": 5491,
+   "margin": 0.833,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
    "signal_date": "20260512",
    "code": "002940.SZ",
    "name": "昂利康",
@@ -597,6 +2397,31 @@
    "univ": 5490,
    "margin": 0.308,
    "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260513",
+   "code": "000892.SZ",
+   "name": "ST欢瑞",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260514",
+   "buy_px": 4.65,
+   "fill": "open",
+   "sell_date": "20260515",
+   "sell_px": 4.42,
+   "sell_px_open": 4.42,
+   "sell_px_close": 4.37,
+   "sell_frac_open": 1.0,
+   "ret_pct": -5.04,
+   "note": "",
+   "score": 0.779,
+   "gap_pct": 0.22,
+   "pool_n": 18,
+   "univ": 5493,
+   "margin": 0.75,
+   "pos_frac": 0.15,
    "_fillin": false
   },
   {
@@ -650,6 +2475,56 @@
    "_fillin": false
   },
   {
+   "signal_date": "20260518",
+   "code": "002590.SZ",
+   "name": "万安科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260519",
+   "buy_px": 13.31,
+   "fill": "open",
+   "sell_date": "20260520",
+   "sell_px": 13.35,
+   "sell_px_open": 13.35,
+   "sell_px_close": 12.97,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.2,
+   "note": "",
+   "score": 0.918,
+   "gap_pct": -0.3,
+   "pool_n": 25,
+   "univ": 5499,
+   "margin": 0.128,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260519",
+   "code": "603313.SH",
+   "name": "梦百合",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260520",
+   "buy_px": 6.09,
+   "fill": "open",
+   "sell_date": "20260521",
+   "sell_px": 5.91,
+   "sell_px_open": 5.91,
+   "sell_px_close": 5.73,
+   "sell_frac_open": 1.0,
+   "ret_pct": -3.05,
+   "note": "",
+   "score": 0.435,
+   "gap_pct": 0.16,
+   "pool_n": 13,
+   "univ": 5519,
+   "margin": 0.33,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
    "signal_date": "20260520",
    "code": "603788.SH",
    "name": "宁波高发",
@@ -671,7 +2546,7 @@
    "pool_n": 44,
    "univ": 5498,
    "margin": 0.106,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
    "_fillin": false
   },
   {
@@ -696,7 +2571,82 @@
    "pool_n": 103,
    "univ": 5501,
    "margin": 0.388,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260522",
+   "code": "000020.SZ",
+   "name": "深华发Ａ",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260525",
+   "buy_px": 13.29,
+   "fill": "open",
+   "sell_date": "20260526",
+   "sell_px": 12.87,
+   "sell_px_open": 12.87,
+   "sell_px_close": 12.97,
+   "sell_frac_open": 1.0,
+   "ret_pct": -3.26,
+   "note": "",
+   "score": 0.419,
+   "gap_pct": 0.61,
+   "pool_n": 5,
+   "univ": 5504,
+   "margin": 0.426,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260525",
+   "code": "000969.SZ",
+   "name": "安泰科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260526",
+   "buy_px": 23.77,
+   "fill": "open",
+   "sell_date": "20260527",
+   "sell_px": 23.59,
+   "sell_px_open": 23.59,
+   "sell_px_close": 24.36,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.86,
+   "note": "",
+   "score": 1.327,
+   "gap_pct": -1.0,
+   "pool_n": 26,
+   "univ": 5504,
+   "margin": 0.186,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260526",
+   "code": "003028.SZ",
+   "name": "振邦智能",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260527",
+   "buy_px": 31.28,
+   "fill": "open",
+   "sell_date": "20260528",
+   "sell_px": 29.13,
+   "sell_px_open": 29.13,
+   "sell_px_close": 28.16,
+   "sell_frac_open": 1.0,
+   "ret_pct": -6.97,
+   "note": "",
+   "score": 1.009,
+   "gap_pct": -0.35,
+   "pool_n": 35,
+   "univ": 5504,
+   "margin": 0.072,
+   "pos_frac": 0.6,
    "_fillin": false
   },
   {
@@ -721,7 +2671,32 @@
    "pool_n": 100,
    "univ": 5506,
    "margin": 0.103,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260528",
+   "code": "603619.SH",
+   "name": "中曼石油",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260529",
+   "buy_px": 25.85,
+   "fill": "open",
+   "sell_date": "20260601",
+   "sell_px": 26.1,
+   "sell_px_open": 26.1,
+   "sell_px_close": 26.29,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.87,
+   "note": "",
+   "score": 0.579,
+   "gap_pct": -1.37,
+   "pool_n": 12,
+   "univ": 5506,
+   "margin": 0.028,
+   "pos_frac": 0.15,
    "_fillin": false
   },
   {
@@ -746,7 +2721,557 @@
    "pool_n": 90,
    "univ": 5506,
    "margin": 0.131,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260601",
+   "code": "002981.SZ",
+   "name": "朝阳科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260602",
+   "buy_px": 27.08,
+   "fill": "open",
+   "sell_date": "20260603",
+   "sell_px": 27.01,
+   "sell_px_open": 27.01,
+   "sell_px_close": 26.32,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.36,
+   "note": "",
+   "score": 0.631,
+   "gap_pct": -1.31,
+   "pool_n": 33,
+   "univ": 5508,
+   "margin": 0.01,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260602",
+   "code": "600331.SH",
+   "name": "宏达股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260603",
+   "buy_px": 14.85,
+   "fill": "open",
+   "sell_date": "20260604",
+   "sell_px": 14.77,
+   "sell_px_open": 14.77,
+   "sell_px_close": 14.33,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.64,
+   "note": "",
+   "score": 0.437,
+   "gap_pct": 0.0,
+   "pool_n": 14,
+   "univ": 5507,
+   "margin": 0.067,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260603",
+   "code": "603318.SH",
+   "name": "水发燃气",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260604",
+   "buy_px": 9.32,
+   "fill": "open",
+   "sell_date": "20260605",
+   "sell_px": 9.09,
+   "sell_px_open": 9.09,
+   "sell_px_close": 8.88,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.57,
+   "note": "",
+   "score": 1.53,
+   "gap_pct": -1.06,
+   "pool_n": 14,
+   "univ": 5511,
+   "margin": 1.148,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260604",
+   "code": "601231.SH",
+   "name": "环旭电子",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260605",
+   "buy_px": 45.25,
+   "fill": "open",
+   "sell_date": "20260608",
+   "sell_px": 39.8,
+   "sell_px_open": 39.8,
+   "sell_px_close": 38.78,
+   "sell_frac_open": 1.0,
+   "ret_pct": -12.13,
+   "note": "",
+   "score": 1.217,
+   "gap_pct": -1.11,
+   "pool_n": 21,
+   "univ": 5511,
+   "margin": 1.125,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260605",
+   "code": "003043.SZ",
+   "name": "华亚智能",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260608",
+   "buy_px": 67.93,
+   "fill": "open",
+   "sell_date": "20260609",
+   "sell_px": 68.37,
+   "sell_px_open": 68.37,
+   "sell_px_close": 73.29,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.55,
+   "note": "",
+   "score": 1.218,
+   "gap_pct": -1.47,
+   "pool_n": 24,
+   "univ": 5514,
+   "margin": 0.193,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260608",
+   "code": "605128.SH",
+   "name": "上海沿浦",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260609",
+   "buy_px": 23.48,
+   "fill": "open",
+   "sell_date": "20260610",
+   "sell_px": 24.3,
+   "sell_px_open": 24.3,
+   "sell_px_close": 24.7,
+   "sell_frac_open": 1.0,
+   "ret_pct": 3.39,
+   "note": "",
+   "score": 0.895,
+   "gap_pct": 0.38,
+   "pool_n": 18,
+   "univ": 5515,
+   "margin": 0.235,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260609",
+   "code": "000973.SZ",
+   "name": "佛塑科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260610",
+   "buy_px": 14.4,
+   "fill": "open",
+   "sell_date": "20260611",
+   "sell_px": 14.07,
+   "sell_px_open": 14.07,
+   "sell_px_close": 14.0,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.31,
+   "note": "",
+   "score": 0.858,
+   "gap_pct": -0.89,
+   "pool_n": 4,
+   "univ": 5515,
+   "margin": 0.045,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260610",
+   "code": "600610.SH",
+   "name": "中毅达",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260611",
+   "buy_px": 7.95,
+   "fill": "open",
+   "sell_date": "20260612",
+   "sell_px": 8.09,
+   "sell_px_open": 8.09,
+   "sell_px_close": 8.14,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.66,
+   "note": "",
+   "score": 1.016,
+   "gap_pct": -1.24,
+   "pool_n": 12,
+   "univ": 5512,
+   "margin": 0.219,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260611",
+   "code": "603185.SH",
+   "name": "弘元绿能",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260612",
+   "buy_px": 17.66,
+   "fill": "open",
+   "sell_date": "20260615",
+   "sell_px": 17.4,
+   "sell_px_open": 17.4,
+   "sell_px_close": 18.45,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.57,
+   "note": "",
+   "score": 0.946,
+   "gap_pct": -0.95,
+   "pool_n": 18,
+   "univ": 5511,
+   "margin": 0.033,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260612",
+   "code": "000661.SZ",
+   "name": "长春高新",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260615",
+   "buy_px": 65.31,
+   "fill": "open",
+   "sell_date": "20260616",
+   "sell_px": 65.38,
+   "sell_px_open": 65.38,
+   "sell_px_close": 64.86,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.01,
+   "note": "",
+   "score": 1.667,
+   "gap_pct": -1.79,
+   "pool_n": 16,
+   "univ": 5512,
+   "margin": 0.735,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260615",
+   "code": "605167.SH",
+   "name": "利柏特",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260616",
+   "buy_px": 13.74,
+   "fill": "open",
+   "sell_date": "20260617",
+   "sell_px": 13.36,
+   "sell_px_open": 13.36,
+   "sell_px_close": 14.14,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.86,
+   "note": "",
+   "score": 1.427,
+   "gap_pct": -0.79,
+   "pool_n": 2,
+   "univ": 5508,
+   "margin": 0.007,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260616",
+   "code": "603121.SH",
+   "name": "华培动力",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260617",
+   "buy_px": 15.02,
+   "fill": "open",
+   "sell_date": "20260618",
+   "sell_px": 14.71,
+   "sell_px_open": 14.71,
+   "sell_px_close": 14.18,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.16,
+   "note": "",
+   "score": 1.326,
+   "gap_pct": -0.99,
+   "pool_n": 7,
+   "univ": 5513,
+   "margin": 0.323,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260617",
+   "code": "600791.SH",
+   "name": "京能置业",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260618",
+   "buy_px": 10.48,
+   "fill": "open",
+   "sell_date": "20260622",
+   "sell_px": 10.08,
+   "sell_px_open": 10.08,
+   "sell_px_close": 10.78,
+   "sell_frac_open": 1.0,
+   "ret_pct": -3.91,
+   "note": "",
+   "score": 1.324,
+   "gap_pct": 1.26,
+   "pool_n": 14,
+   "univ": 5509,
+   "margin": 0.498,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260618",
+   "code": "002316.SZ",
+   "name": "亚联发展",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260622",
+   "buy_px": 4.39,
+   "fill": "open",
+   "sell_date": "20260623",
+   "sell_px": 4.43,
+   "sell_px_open": 4.43,
+   "sell_px_close": 4.55,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.81,
+   "note": "",
+   "score": 0.703,
+   "gap_pct": -0.23,
+   "pool_n": 19,
+   "univ": 5507,
+   "margin": 0.015,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260622",
+   "code": "603567.SH",
+   "name": "珍宝岛",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260623",
+   "buy_px": 5.0,
+   "fill": "open",
+   "sell_date": "20260624",
+   "sell_px": 4.9,
+   "sell_px_open": 4.9,
+   "sell_px_close": 4.56,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.1,
+   "note": "",
+   "score": 1.339,
+   "gap_pct": 0.81,
+   "pool_n": 7,
+   "univ": 5510,
+   "margin": 0.323,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260623",
+   "code": "603339.SH",
+   "name": "四方科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260624",
+   "buy_px": 14.42,
+   "fill": "open",
+   "sell_date": "20260625",
+   "sell_px": 15.08,
+   "sell_px_open": 15.08,
+   "sell_px_close": 14.83,
+   "sell_frac_open": 1.0,
+   "ret_pct": 4.47,
+   "note": "",
+   "score": 1.402,
+   "gap_pct": -0.96,
+   "pool_n": 26,
+   "univ": 5513,
+   "margin": 0.985,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260624",
+   "code": "000688.SZ",
+   "name": "国城矿业",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260625",
+   "buy_px": 35.45,
+   "fill": "open",
+   "sell_date": "20260626",
+   "sell_px": 33.5,
+   "sell_px_open": 33.5,
+   "sell_px_close": 32.26,
+   "sell_frac_open": 1.0,
+   "ret_pct": -5.6,
+   "note": "",
+   "score": 1.055,
+   "gap_pct": -1.47,
+   "pool_n": 13,
+   "univ": 5512,
+   "margin": 0.554,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260625",
+   "code": "601901.SH",
+   "name": "方正证券",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260626",
+   "buy_px": 7.4,
+   "fill": "open",
+   "sell_date": "20260629",
+   "sell_px": 7.19,
+   "sell_px_open": 7.19,
+   "sell_px_close": 7.15,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.94,
+   "note": "",
+   "score": 1.154,
+   "gap_pct": -1.6,
+   "pool_n": 25,
+   "univ": 5511,
+   "margin": 0.465,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260626",
+   "code": "600198.SH",
+   "name": "大唐电信",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260629",
+   "buy_px": 9.63,
+   "fill": "open",
+   "sell_date": "20260630",
+   "sell_px": 9.08,
+   "sell_px_open": 9.08,
+   "sell_px_close": 9.65,
+   "sell_frac_open": 1.0,
+   "ret_pct": -5.81,
+   "note": "",
+   "score": 1.097,
+   "gap_pct": -1.23,
+   "pool_n": 37,
+   "univ": 5513,
+   "margin": 1.048,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260629",
+   "code": "603903.SH",
+   "name": "中持股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260630",
+   "buy_px": 13.1,
+   "fill": "open",
+   "sell_date": "20260701",
+   "sell_px": 13.49,
+   "sell_px_open": 13.49,
+   "sell_px_close": 13.53,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.87,
+   "note": "",
+   "score": 1.694,
+   "gap_pct": 0.38,
+   "pool_n": 23,
+   "univ": 5527,
+   "margin": 1.542,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260630",
+   "code": "600714.SH",
+   "name": "金瑞矿业",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260701",
+   "buy_px": 21.0,
+   "fill": "open",
+   "sell_date": "20260702",
+   "sell_px": 20.0,
+   "sell_px_open": 20.0,
+   "sell_px_close": 18.82,
+   "sell_frac_open": 1.0,
+   "ret_pct": -4.86,
+   "note": "",
+   "score": 0.653,
+   "gap_pct": 2.29,
+   "pool_n": 4,
+   "univ": 5525,
+   "margin": 0.256,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260701",
+   "code": "002150.SZ",
+   "name": "正泰电源",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260702",
+   "buy_px": 25.2,
+   "fill": "open",
+   "sell_date": "20260703",
+   "sell_px": 26.0,
+   "sell_px_open": 26.0,
+   "sell_px_close": 26.9,
+   "sell_frac_open": 1.0,
+   "ret_pct": 3.07,
+   "note": "",
+   "score": 1.31,
+   "gap_pct": -3.82,
+   "pool_n": 18,
+   "univ": 5511,
+   "margin": 0.004,
+   "pos_frac": 0.15,
    "_fillin": false
   },
   {
@@ -771,7 +3296,57 @@
    "pool_n": 42,
    "univ": 5527,
    "margin": 0.071,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260703",
+   "code": "603087.SH",
+   "name": "甘李药业",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260706",
+   "buy_px": 61.33,
+   "fill": "open",
+   "sell_date": "20260707",
+   "sell_px": 66.6,
+   "sell_px_open": 66.6,
+   "sell_px_close": 65.54,
+   "sell_frac_open": 1.0,
+   "ret_pct": 8.48,
+   "note": "",
+   "score": 0.916,
+   "gap_pct": 0.56,
+   "pool_n": 32,
+   "univ": 5527,
+   "margin": 0.16,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260706",
+   "code": "002126.SZ",
+   "name": "银轮股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260707",
+   "buy_px": 55.21,
+   "fill": "open",
+   "sell_date": "20260708",
+   "sell_px": 53.39,
+   "sell_px_open": 53.39,
+   "sell_px_close": 51.7,
+   "sell_frac_open": 1.0,
+   "ret_pct": -3.39,
+   "note": "",
+   "score": 0.955,
+   "gap_pct": 0.02,
+   "pool_n": 38,
+   "univ": 5527,
+   "margin": 0.056,
+   "pos_frac": 0.6,
    "_fillin": false
   },
   {
@@ -796,7 +3371,7 @@
    "pool_n": 65,
    "univ": 5527,
    "margin": 0.433,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
    "_fillin": false
   },
   {
@@ -821,7 +3396,32 @@
    "pool_n": 51,
    "univ": 5528,
    "margin": 0.299,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260709",
+   "code": "600487.SH",
+   "name": "亨通光电",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260710",
+   "buy_px": 80.8,
+   "fill": "open",
+   "sell_date": "20260713",
+   "sell_px": 75.08,
+   "sell_px_open": 75.08,
+   "sell_px_close": 70.01,
+   "sell_frac_open": 1.0,
+   "ret_pct": -7.17,
+   "note": "",
+   "score": 1.157,
+   "gap_pct": 0.92,
+   "pool_n": 1,
+   "univ": 5529,
+   "margin": 0.773,
+   "pos_frac": 0.15,
    "_fillin": false
   },
   {
@@ -846,7 +3446,232 @@
    "pool_n": 41,
    "univ": 5530,
    "margin": 0.191,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260713",
+   "code": "002603.SZ",
+   "name": "以岭药业",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260714",
+   "buy_px": 16.32,
+   "fill": "open",
+   "sell_date": "20260715",
+   "sell_px": 16.76,
+   "sell_px_open": 16.76,
+   "sell_px_close": 17.44,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.59,
+   "note": "",
+   "score": 1.042,
+   "gap_pct": -0.91,
+   "pool_n": 26,
+   "univ": 5530,
+   "margin": 0.24,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260714",
+   "code": "001211.SZ",
+   "name": "双枪科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260715",
+   "buy_px": 21.17,
+   "fill": "open",
+   "sell_date": "20260716",
+   "sell_px": 21.33,
+   "sell_px_open": 21.33,
+   "sell_px_close": 20.03,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.66,
+   "note": "",
+   "score": 0.834,
+   "gap_pct": 1.2,
+   "pool_n": 2,
+   "univ": 5528,
+   "margin": 0.115,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260715",
+   "code": "600505.SH",
+   "name": "西昌电力",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260716",
+   "buy_px": 10.78,
+   "fill": "open",
+   "sell_date": "20260717",
+   "sell_px": 10.71,
+   "sell_px_open": 10.71,
+   "sell_px_close": 11.6,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.75,
+   "note": "",
+   "score": 0.803,
+   "gap_pct": -0.09,
+   "pool_n": 8,
+   "univ": 5528,
+   "margin": 0.174,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260716",
+   "code": "002466.SZ",
+   "name": "天齐锂业",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260717",
+   "buy_px": 48.45,
+   "fill": "open",
+   "sell_date": "20260720",
+   "sell_px": 46.01,
+   "sell_px_open": 46.01,
+   "sell_px_close": 42.29,
+   "sell_frac_open": 1.0,
+   "ret_pct": -5.13,
+   "note": "",
+   "score": 0.774,
+   "gap_pct": -1.8,
+   "pool_n": 11,
+   "univ": 5529,
+   "margin": 0.121,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260717",
+   "code": "605179.SH",
+   "name": "一鸣食品",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260720",
+   "buy_px": 14.41,
+   "fill": "open",
+   "sell_date": "20260721",
+   "sell_px": 15.01,
+   "sell_px_open": 15.01,
+   "sell_px_close": 14.35,
+   "sell_frac_open": 1.0,
+   "ret_pct": 4.06,
+   "note": "",
+   "score": 1.329,
+   "gap_pct": -1.5,
+   "pool_n": 38,
+   "univ": 5528,
+   "margin": 0.953,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260720",
+   "code": "600930.SH",
+   "name": "华电新能",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260721",
+   "buy_px": 4.37,
+   "fill": "open",
+   "sell_date": "20260722",
+   "sell_px": 4.27,
+   "sell_px_open": 4.27,
+   "sell_px_close": 4.29,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.39,
+   "note": "",
+   "score": 0.835,
+   "gap_pct": -0.46,
+   "pool_n": 9,
+   "univ": 5528,
+   "margin": 0.055,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260721",
+   "code": "600869.SH",
+   "name": "远东股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260722",
+   "buy_px": 15.88,
+   "fill": "open",
+   "sell_date": "20260723",
+   "sell_px": 15.57,
+   "sell_px_open": 15.57,
+   "sell_px_close": 15.61,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.05,
+   "note": "",
+   "score": 1.336,
+   "gap_pct": -1.49,
+   "pool_n": 4,
+   "univ": 5529,
+   "margin": 0.135,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260722",
+   "code": "601975.SH",
+   "name": "招商南油",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260723",
+   "buy_px": 3.59,
+   "fill": "open",
+   "sell_date": "20260724",
+   "sell_px": 3.65,
+   "sell_px_open": 3.65,
+   "sell_px_close": 3.54,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.57,
+   "note": "",
+   "score": 0.606,
+   "gap_pct": 0.28,
+   "pool_n": 6,
+   "univ": 5530,
+   "margin": 0.104,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260723",
+   "code": "000519.SZ",
+   "name": "中兵红箭",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260724",
+   "buy_px": 13.9,
+   "fill": "open",
+   "sell_date": "20260727",
+   "sell_px": 13.78,
+   "sell_px_open": 13.78,
+   "sell_px_close": 14.3,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.96,
+   "note": "",
+   "score": 1.23,
+   "gap_pct": -1.14,
+   "pool_n": 3,
+   "univ": 5530,
+   "margin": 0.65,
+   "pos_frac": 0.15,
    "_fillin": false
   },
   {
@@ -871,7 +3696,332 @@
    "pool_n": 51,
    "univ": 5531,
    "margin": 0.282,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260727",
+   "code": "002324.SZ",
+   "name": "普利特",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260728",
+   "buy_px": 8.6,
+   "fill": "open",
+   "sell_date": "20260729",
+   "sell_px": 8.72,
+   "sell_px_open": 8.72,
+   "sell_px_close": 8.93,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.29,
+   "note": "",
+   "score": 0.912,
+   "gap_pct": -0.69,
+   "pool_n": 1,
+   "univ": 5533,
+   "margin": 0.636,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260728",
+   "code": "002657.SZ",
+   "name": "中科金财",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260729",
+   "buy_px": 14.06,
+   "fill": "open",
+   "sell_date": "20260730",
+   "sell_px": 14.4,
+   "sell_px_open": 14.4,
+   "sell_px_close": 15.03,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.32,
+   "note": "",
+   "score": 0.218,
+   "gap_pct": -0.64,
+   "pool_n": 10,
+   "univ": 5533,
+   "margin": 0.061,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260729",
+   "code": "603290.SH",
+   "name": "斯达半导",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260730",
+   "buy_px": 81.49,
+   "fill": "open",
+   "sell_date": "20260731",
+   "sell_px": 83.5,
+   "sell_px_open": 83.5,
+   "sell_px_close": 80.49,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.36,
+   "note": "",
+   "score": 1.125,
+   "gap_pct": -1.16,
+   "pool_n": 2,
+   "univ": 5534,
+   "margin": 0.235,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260730",
+   "code": "603859.SH",
+   "name": "能科科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260731",
+   "buy_px": 38.69,
+   "fill": "open",
+   "sell_date": "20260803",
+   "sell_px": 39.48,
+   "sell_px_open": 39.48,
+   "sell_px_close": 40.1,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.94,
+   "note": "",
+   "score": 0.426,
+   "gap_pct": 3.15,
+   "pool_n": 13,
+   "univ": 5534,
+   "margin": 0.555,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260731",
+   "code": "605088.SH",
+   "name": "冠盛股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260803",
+   "buy_px": 20.3,
+   "fill": "open",
+   "sell_date": "20260804",
+   "sell_px": 21.5,
+   "sell_px_open": 21.5,
+   "sell_px_close": 21.12,
+   "sell_frac_open": 1.0,
+   "ret_pct": 5.81,
+   "note": "",
+   "score": 0.815,
+   "gap_pct": 0.4,
+   "pool_n": 2,
+   "univ": 5534,
+   "margin": 0.278,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260803",
+   "code": "001400.SZ",
+   "name": "江顺科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260804",
+   "buy_px": 70.23,
+   "fill": "open",
+   "sell_date": "20260805",
+   "sell_px": 70.37,
+   "sell_px_open": 70.37,
+   "sell_px_close": 73.28,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.1,
+   "note": "",
+   "score": 1.322,
+   "gap_pct": 1.99,
+   "pool_n": 8,
+   "univ": 5535,
+   "margin": 0.694,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260804",
+   "code": "600641.SH",
+   "name": "先导基电",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260805",
+   "buy_px": 24.5,
+   "fill": "open",
+   "sell_date": "20260806",
+   "sell_px": 26.2,
+   "sell_px_open": 26.2,
+   "sell_px_close": 28.44,
+   "sell_frac_open": 1.0,
+   "ret_pct": 6.83,
+   "note": "",
+   "score": 1.238,
+   "gap_pct": 0.37,
+   "pool_n": 5,
+   "univ": 5535,
+   "margin": 0.705,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260805",
+   "code": "002077.SZ",
+   "name": "大港股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260806",
+   "buy_px": 12.27,
+   "fill": "open",
+   "sell_date": "20260807",
+   "sell_px": 12.8,
+   "sell_px_open": 12.8,
+   "sell_px_close": 12.79,
+   "sell_frac_open": 1.0,
+   "ret_pct": 4.22,
+   "note": "",
+   "score": 0.762,
+   "gap_pct": -1.84,
+   "pool_n": 0,
+   "univ": 5535,
+   "margin": 0.131,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260806",
+   "code": "603262.SH",
+   "name": "技源集团",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260807",
+   "buy_px": 20.08,
+   "fill": "open",
+   "sell_date": "20260810",
+   "sell_px": 19.77,
+   "sell_px_open": 19.77,
+   "sell_px_close": 19.64,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.64,
+   "note": "",
+   "score": 0.636,
+   "gap_pct": -1.76,
+   "pool_n": 12,
+   "univ": 5538,
+   "margin": 0.703,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260807",
+   "code": "001206.SZ",
+   "name": "依依股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260810",
+   "buy_px": 16.75,
+   "fill": "open",
+   "sell_date": "20260811",
+   "sell_px": 17.58,
+   "sell_px_open": 17.58,
+   "sell_px_close": 17.68,
+   "sell_frac_open": 1.0,
+   "ret_pct": 4.85,
+   "note": "",
+   "score": 0.299,
+   "gap_pct": 0.06,
+   "pool_n": 7,
+   "univ": 5539,
+   "margin": 0.101,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260810",
+   "code": "002047.SZ",
+   "name": "宝鹰股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260811",
+   "buy_px": 3.35,
+   "fill": "open",
+   "sell_date": "20260812",
+   "sell_px": 3.83,
+   "sell_px_open": 3.83,
+   "sell_px_close": 3.92,
+   "sell_frac_open": 1.0,
+   "ret_pct": 14.21,
+   "note": "",
+   "score": 0.0,
+   "gap_pct": 3.4,
+   "pool_n": 2,
+   "univ": 5539,
+   "margin": null,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260811",
+   "code": "000661.SZ",
+   "name": "长春高新",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260812",
+   "buy_px": 86.78,
+   "fill": "open",
+   "sell_date": "20260813",
+   "sell_px": 86.0,
+   "sell_px_open": 86.0,
+   "sell_px_close": 85.45,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.0,
+   "note": "",
+   "score": 1.283,
+   "gap_pct": -0.02,
+   "pool_n": 36,
+   "univ": 5542,
+   "margin": 0.084,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260812",
+   "code": "002803.SZ",
+   "name": "吉宏股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260813",
+   "buy_px": 19.72,
+   "fill": "open",
+   "sell_date": "20260814",
+   "sell_px": 19.85,
+   "sell_px_open": 19.85,
+   "sell_px_close": 19.48,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.56,
+   "note": "",
+   "score": 0.0,
+   "gap_pct": -0.5,
+   "pool_n": 4,
+   "univ": 5543,
+   "margin": null,
+   "pos_frac": 0.15,
    "_fillin": false
   },
   {
@@ -897,6 +4047,56 @@
    "univ": 5543,
    "margin": 0.148,
    "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260814",
+   "code": "002190.SZ",
+   "name": "成飞集成",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260817",
+   "buy_px": 25.05,
+   "fill": "open",
+   "sell_date": "20260818",
+   "sell_px": 25.2,
+   "sell_px_open": 25.2,
+   "sell_px_close": 24.18,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.5,
+   "note": "",
+   "score": 1.457,
+   "gap_pct": -0.63,
+   "pool_n": 36,
+   "univ": 5543,
+   "margin": 0.207,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260817",
+   "code": "600418.SH",
+   "name": "江淮汽车",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "dip",
+   "buy_date": "20260818",
+   "buy_px": 22.72,
+   "fill": "open",
+   "sell_date": "20260819",
+   "sell_px": 21.88,
+   "sell_px_open": 21.88,
+   "sell_px_close": 20.94,
+   "sell_frac_open": 1.0,
+   "ret_pct": -3.79,
+   "note": "",
+   "score": 1.119,
+   "gap_pct": 0.66,
+   "pool_n": 10,
+   "univ": 5544,
+   "margin": 0.654,
+   "pos_frac": 0.15,
    "_fillin": false
   },
   {
@@ -950,6 +4150,31 @@
    "_fillin": false
   },
   {
+   "signal_date": "20260820",
+   "code": "002427.SZ",
+   "name": "尤夫股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260821",
+   "buy_px": 4.57,
+   "fill": "open",
+   "sell_date": "20260824",
+   "sell_px": 4.53,
+   "sell_px_open": 4.53,
+   "sell_px_close": 4.59,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.97,
+   "note": "",
+   "score": 1.214,
+   "gap_pct": -0.87,
+   "pool_n": 21,
+   "univ": 5548,
+   "margin": 0.258,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
    "signal_date": "20260821",
    "code": "002580.SZ",
    "name": "圣阳股份",
@@ -972,6 +4197,156 @@
    "univ": 5549,
    "margin": 0.031,
    "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260824",
+   "code": "002949.SZ",
+   "name": "华阳国际",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260825",
+   "buy_px": 11.3,
+   "fill": "open",
+   "sell_date": "20260826",
+   "sell_px": 12.47,
+   "sell_px_open": 12.47,
+   "sell_px_close": 13.68,
+   "sell_frac_open": 1.0,
+   "ret_pct": 10.24,
+   "note": "",
+   "score": 1.228,
+   "gap_pct": -0.09,
+   "pool_n": 36,
+   "univ": 5549,
+   "margin": 0.056,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260825",
+   "code": "603988.SH",
+   "name": "中电电机",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "dip",
+   "buy_date": "20260826",
+   "buy_px": 20.1,
+   "fill": "open",
+   "sell_date": "20260827",
+   "sell_px": 20.1,
+   "sell_px_open": 20.1,
+   "sell_px_close": 20.37,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.1,
+   "note": "",
+   "score": 1.266,
+   "gap_pct": 0.2,
+   "pool_n": 16,
+   "univ": 5550,
+   "margin": 0.271,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260826",
+   "code": "601388.SH",
+   "name": "怡球资源",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260827",
+   "buy_px": 3.55,
+   "fill": "open",
+   "sell_date": "20260828",
+   "sell_px": 3.57,
+   "sell_px_open": 3.57,
+   "sell_px_close": 3.59,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.46,
+   "note": "",
+   "score": 1.531,
+   "gap_pct": -2.74,
+   "pool_n": 28,
+   "univ": 5550,
+   "margin": 0.525,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260827",
+   "code": "600389.SH",
+   "name": "江山股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260828",
+   "buy_px": 18.84,
+   "fill": "open",
+   "sell_date": "20260831",
+   "sell_px": 19.31,
+   "sell_px_open": 19.31,
+   "sell_px_close": 18.93,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.39,
+   "note": "",
+   "score": 0.0,
+   "gap_pct": 0.16,
+   "pool_n": 3,
+   "univ": 5550,
+   "margin": null,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260828",
+   "code": "002190.SZ",
+   "name": "成飞集成",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260831",
+   "buy_px": 25.75,
+   "fill": "open",
+   "sell_date": "20260901",
+   "sell_px": 25.86,
+   "sell_px_open": 25.86,
+   "sell_px_close": 26.28,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.33,
+   "note": "",
+   "score": 1.779,
+   "gap_pct": -0.92,
+   "pool_n": 33,
+   "univ": 5551,
+   "margin": 0.785,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260831",
+   "code": "601058.SH",
+   "name": "赛轮轮胎",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260901",
+   "buy_px": 15.2,
+   "fill": "open",
+   "sell_date": "20260902",
+   "sell_px": 15.51,
+   "sell_px_open": 15.51,
+   "sell_px_close": 15.53,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.94,
+   "note": "",
+   "score": 1.151,
+   "gap_pct": 0.0,
+   "pool_n": 23,
+   "univ": 5551,
+   "margin": 0.154,
+   "pos_frac": 0.6,
    "_fillin": false
   },
   {
@@ -1025,6 +4400,131 @@
    "_fillin": false
   },
   {
+   "signal_date": "20260903",
+   "code": "605299.SH",
+   "name": "舒华体育",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260904",
+   "buy_px": 14.0,
+   "fill": "open",
+   "sell_date": "20260907",
+   "sell_px": 13.7,
+   "sell_px_open": 13.7,
+   "sell_px_close": 13.29,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.24,
+   "note": "",
+   "score": 1.299,
+   "gap_pct": 1.23,
+   "pool_n": 29,
+   "univ": 5555,
+   "margin": 0.096,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260904",
+   "code": "002157.SZ",
+   "name": "正邦科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260907",
+   "buy_px": 3.19,
+   "fill": "open",
+   "sell_date": "20260908",
+   "sell_px": 3.23,
+   "sell_px_open": 3.23,
+   "sell_px_close": 3.26,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.15,
+   "note": "",
+   "score": 1.314,
+   "gap_pct": -0.93,
+   "pool_n": 36,
+   "univ": 5556,
+   "margin": 0.092,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260907",
+   "code": "603256.SH",
+   "name": "宏和科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260908",
+   "buy_px": 123.08,
+   "fill": "open",
+   "sell_date": "20260909",
+   "sell_px": 128.79,
+   "sell_px_open": 128.79,
+   "sell_px_close": 128.25,
+   "sell_frac_open": 1.0,
+   "ret_pct": 4.53,
+   "note": "",
+   "score": 0.369,
+   "gap_pct": -0.6,
+   "pool_n": 10,
+   "univ": 5557,
+   "margin": 0.141,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260908",
+   "code": "603127.SH",
+   "name": "昭衍新药",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260909",
+   "buy_px": 43.0,
+   "fill": "open",
+   "sell_date": "20260910",
+   "sell_px": 43.4,
+   "sell_px_open": 43.4,
+   "sell_px_close": 42.57,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.83,
+   "note": "",
+   "score": 0.294,
+   "gap_pct": -1.42,
+   "pool_n": 4,
+   "univ": 5558,
+   "margin": 0.002,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260909",
+   "code": "600744.SH",
+   "name": "华银电力",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260910",
+   "buy_px": 6.3,
+   "fill": "open",
+   "sell_date": "20260911",
+   "sell_px": 7.16,
+   "sell_px_open": 7.16,
+   "sell_px_close": 7.06,
+   "sell_frac_open": 1.0,
+   "ret_pct": 13.54,
+   "note": "",
+   "score": 0.297,
+   "gap_pct": -0.94,
+   "pool_n": 20,
+   "univ": 5560,
+   "margin": 0.075,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
    "signal_date": "20260910",
    "code": "002515.SZ",
    "name": "金字火腿",
@@ -1071,7 +4571,182 @@
    "pool_n": 74,
    "univ": 5562,
    "margin": 0.112,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260914",
+   "code": "002268.SZ",
+   "name": "电科网安",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260915",
+   "buy_px": 14.89,
+   "fill": "open",
+   "sell_date": "20260916",
+   "sell_px": 14.33,
+   "sell_px_open": 14.33,
+   "sell_px_close": 14.17,
+   "sell_frac_open": 1.0,
+   "ret_pct": -3.86,
+   "note": "",
+   "score": 0.895,
+   "gap_pct": 1.78,
+   "pool_n": 24,
+   "univ": 5561,
+   "margin": 0.041,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260915",
+   "code": "002439.SZ",
+   "name": "启明星辰",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260916",
+   "buy_px": 13.61,
+   "fill": "open",
+   "sell_date": "20260917",
+   "sell_px": 13.31,
+   "sell_px_open": 13.31,
+   "sell_px_close": 13.59,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.3,
+   "note": "",
+   "score": 0.552,
+   "gap_pct": -2.23,
+   "pool_n": 37,
+   "univ": 5562,
+   "margin": 0.398,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260916",
+   "code": "600363.SH",
+   "name": "ST联光",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260917",
+   "buy_px": 15.34,
+   "fill": "open",
+   "sell_date": "20260918",
+   "sell_px": 15.38,
+   "sell_px_open": 15.38,
+   "sell_px_close": 16.06,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.16,
+   "note": "",
+   "score": 1.032,
+   "gap_pct": -0.78,
+   "pool_n": 5,
+   "univ": 5564,
+   "margin": 0.195,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260917",
+   "code": "600516.SH",
+   "name": "方大炭素",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260918",
+   "buy_px": 5.42,
+   "fill": "open",
+   "sell_date": "20260921",
+   "sell_px": 5.56,
+   "sell_px_open": 5.56,
+   "sell_px_close": 5.53,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.48,
+   "note": "",
+   "score": 1.085,
+   "gap_pct": -1.63,
+   "pool_n": 29,
+   "univ": 5565,
+   "margin": 0.118,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260918",
+   "code": "600363.SH",
+   "name": "ST联光",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260921",
+   "buy_px": 16.0,
+   "fill": "open",
+   "sell_date": "20260922",
+   "sell_px": 16.07,
+   "sell_px_open": 16.07,
+   "sell_px_close": 15.98,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.34,
+   "note": "",
+   "score": 0.15,
+   "gap_pct": -0.37,
+   "pool_n": 3,
+   "univ": 5565,
+   "margin": 0.026,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260921",
+   "code": "000931.SZ",
+   "name": "中关村",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260922",
+   "buy_px": 4.62,
+   "fill": "open",
+   "sell_date": "20260923",
+   "sell_px": 4.65,
+   "sell_px_open": 4.65,
+   "sell_px_close": 4.57,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.55,
+   "note": "",
+   "score": 0.365,
+   "gap_pct": -0.22,
+   "pool_n": 8,
+   "univ": 5565,
+   "margin": 0.018,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260922",
+   "code": "600679.SH",
+   "name": "上海凤凰",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260923",
+   "buy_px": 10.88,
+   "fill": "open",
+   "sell_date": "20260924",
+   "sell_px": 10.7,
+   "sell_px_open": 10.7,
+   "sell_px_close": 10.63,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.75,
+   "note": "",
+   "score": 1.03,
+   "gap_pct": -0.37,
+   "pool_n": 29,
+   "univ": 5567,
+   "margin": 0.192,
+   "pos_frac": 0.6,
    "_fillin": false
   },
   {
@@ -1100,6 +4775,31 @@
    "_fillin": false
   },
   {
+   "signal_date": "20260924",
+   "code": "605366.SH",
+   "name": "宏柏新材",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20260928",
+   "buy_px": 9.15,
+   "fill": "open",
+   "sell_date": "20260929",
+   "sell_px": 9.56,
+   "sell_px_open": 9.56,
+   "sell_px_close": 9.75,
+   "sell_frac_open": 1.0,
+   "ret_pct": 4.38,
+   "note": "",
+   "score": 0.962,
+   "gap_pct": -0.76,
+   "pool_n": 40,
+   "univ": 5569,
+   "margin": 0.297,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
    "signal_date": "20260928",
    "code": "002201.SZ",
    "name": "九鼎新材",
@@ -1121,7 +4821,107 @@
    "pool_n": 43,
    "univ": 5569,
    "margin": 0.062,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260929",
+   "code": "600547.SH",
+   "name": "山东黄金",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20260930",
+   "buy_px": 26.7,
+   "fill": "open",
+   "sell_date": "20261008",
+   "sell_px": 26.6,
+   "sell_px_open": 26.6,
+   "sell_px_close": 26.43,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.47,
+   "note": "",
+   "score": 0.859,
+   "gap_pct": 0.79,
+   "pool_n": 8,
+   "univ": 5571,
+   "margin": 0.854,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20260930",
+   "code": "002833.SZ",
+   "name": "弘亚数控",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20261008",
+   "buy_px": 19.26,
+   "fill": "open",
+   "sell_date": "20261009",
+   "sell_px": 19.35,
+   "sell_px_open": 19.35,
+   "sell_px_close": 19.37,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.37,
+   "note": "",
+   "score": 0.828,
+   "gap_pct": -0.36,
+   "pool_n": 29,
+   "univ": 5572,
+   "margin": 0.068,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261008",
+   "code": "002030.SZ",
+   "name": "达安基因",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20261009",
+   "buy_px": 5.91,
+   "fill": "open",
+   "sell_date": "20261012",
+   "sell_px": 5.95,
+   "sell_px_open": 5.95,
+   "sell_px_close": 5.84,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.58,
+   "note": "",
+   "score": 1.167,
+   "gap_pct": -0.84,
+   "pool_n": 29,
+   "univ": 5572,
+   "margin": 0.347,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261009",
+   "code": "002104.SZ",
+   "name": "恒宝股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261012",
+   "buy_px": 10.3,
+   "fill": "open",
+   "sell_date": "20261013",
+   "sell_px": 9.99,
+   "sell_px_open": 9.99,
+   "sell_px_close": 10.35,
+   "sell_frac_open": 1.0,
+   "ret_pct": -3.11,
+   "note": "",
+   "score": 0.774,
+   "gap_pct": -0.58,
+   "pool_n": 2,
+   "univ": 5573,
+   "margin": 0.06,
+   "pos_frac": 0.15,
    "_fillin": false
   },
   {
@@ -1146,7 +4946,557 @@
    "pool_n": 44,
    "univ": 5573,
    "margin": 0.031,
-   "pos_frac": 0.4,
+   "pos_frac": 1.0,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261013",
+   "code": "603950.SH",
+   "name": "长源东谷",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261014",
+   "buy_px": 45.63,
+   "fill": "open",
+   "sell_date": "20261015",
+   "sell_px": 44.48,
+   "sell_px_open": 44.48,
+   "sell_px_close": 43.25,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.62,
+   "note": "",
+   "score": 0.993,
+   "gap_pct": 0.02,
+   "pool_n": 1,
+   "univ": 5572,
+   "margin": 0.27,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261014",
+   "code": "600633.SH",
+   "name": "浙数文化",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20261015",
+   "buy_px": 10.6,
+   "fill": "open",
+   "sell_date": "20261016",
+   "sell_px": 10.75,
+   "sell_px_open": 10.75,
+   "sell_px_close": 10.68,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.31,
+   "note": "",
+   "score": 0.467,
+   "gap_pct": -2.39,
+   "pool_n": 25,
+   "univ": 5572,
+   "margin": 0.076,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261015",
+   "code": "600382.SH",
+   "name": "广东明珠",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261016",
+   "buy_px": 5.47,
+   "fill": "open",
+   "sell_date": "20261019",
+   "sell_px": 5.4,
+   "sell_px_open": 5.4,
+   "sell_px_close": 5.42,
+   "sell_frac_open": 1.0,
+   "ret_pct": -14.28,
+   "note": "",
+   "score": 0.283,
+   "gap_pct": 0.18,
+   "pool_n": 18,
+   "univ": 5574,
+   "margin": 0.566,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261016",
+   "code": "000893.SZ",
+   "name": "亚钾国际",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261019",
+   "buy_px": 35.76,
+   "fill": "open",
+   "sell_date": "20261020",
+   "sell_px": 35.4,
+   "sell_px_open": 35.4,
+   "sell_px_close": 36.83,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.11,
+   "note": "",
+   "score": 0.71,
+   "gap_pct": 4.32,
+   "pool_n": 14,
+   "univ": 5575,
+   "margin": 0.194,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261019",
+   "code": "600498.SH",
+   "name": "烽火通信",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261020",
+   "buy_px": 29.99,
+   "fill": "open",
+   "sell_date": "20261021",
+   "sell_px": 31.0,
+   "sell_px_open": 31.0,
+   "sell_px_close": 31.05,
+   "sell_frac_open": 1.0,
+   "ret_pct": 3.26,
+   "note": "",
+   "score": 0.774,
+   "gap_pct": -0.5,
+   "pool_n": 4,
+   "univ": 5575,
+   "margin": 0.071,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261020",
+   "code": "002396.SZ",
+   "name": "星网锐捷",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261021",
+   "buy_px": 27.05,
+   "fill": "open",
+   "sell_date": "20261022",
+   "sell_px": 26.78,
+   "sell_px_open": 26.78,
+   "sell_px_close": 25.7,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.1,
+   "note": "",
+   "score": 0.83,
+   "gap_pct": 1.5,
+   "pool_n": 7,
+   "univ": 5575,
+   "margin": 0.312,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261021",
+   "code": "002201.SZ",
+   "name": "九鼎新材",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261022",
+   "buy_px": 8.81,
+   "fill": "open",
+   "sell_date": "20261023",
+   "sell_px": 9.0,
+   "sell_px_open": 9.0,
+   "sell_px_close": 8.54,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.05,
+   "note": "",
+   "score": 0.639,
+   "gap_pct": -0.9,
+   "pool_n": 10,
+   "univ": 5576,
+   "margin": 0.408,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261022",
+   "code": "000528.SZ",
+   "name": "柳工",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20261023",
+   "buy_px": 7.88,
+   "fill": "open",
+   "sell_date": "20261026",
+   "sell_px": 8.34,
+   "sell_px_open": 8.34,
+   "sell_px_close": 7.9,
+   "sell_frac_open": 1.0,
+   "ret_pct": 5.73,
+   "note": "",
+   "score": 0.484,
+   "gap_pct": -1.01,
+   "pool_n": 27,
+   "univ": 5577,
+   "margin": 0.067,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261023",
+   "code": "002169.SZ",
+   "name": "智光电气",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261026",
+   "buy_px": 9.35,
+   "fill": "open",
+   "sell_date": "20261027",
+   "sell_px": 9.26,
+   "sell_px_open": 9.26,
+   "sell_px_close": 8.81,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.06,
+   "note": "",
+   "score": 1.15,
+   "gap_pct": -2.09,
+   "pool_n": 1,
+   "univ": 5577,
+   "margin": 0.121,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261026",
+   "code": "603011.SH",
+   "name": "合锻智能",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261027",
+   "buy_px": 19.77,
+   "fill": "open",
+   "sell_date": "20261028",
+   "sell_px": 18.35,
+   "sell_px_open": 18.35,
+   "sell_px_close": 18.62,
+   "sell_frac_open": 1.0,
+   "ret_pct": -7.28,
+   "note": "",
+   "score": 0.482,
+   "gap_pct": 0.41,
+   "pool_n": 9,
+   "univ": 5577,
+   "margin": 0.449,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261027",
+   "code": "002379.SZ",
+   "name": "宏桥控股",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261028",
+   "buy_px": 14.74,
+   "fill": "open",
+   "sell_date": "20261029",
+   "sell_px": 14.33,
+   "sell_px_open": 14.33,
+   "sell_px_close": 14.2,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.88,
+   "note": "",
+   "score": 0.0,
+   "gap_pct": 1.31,
+   "pool_n": 11,
+   "univ": 5577,
+   "margin": null,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261028",
+   "code": "603269.SH",
+   "name": "海鸥股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261029",
+   "buy_px": 16.5,
+   "fill": "open",
+   "sell_date": "20261030",
+   "sell_px": 15.15,
+   "sell_px_open": 15.15,
+   "sell_px_close": 14.29,
+   "sell_frac_open": 1.0,
+   "ret_pct": -8.27,
+   "note": "",
+   "score": 1.342,
+   "gap_pct": 0.0,
+   "pool_n": 1,
+   "univ": 5576,
+   "margin": 0.167,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261029",
+   "code": "000020.SZ",
+   "name": "深华发Ａ",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261030",
+   "buy_px": 10.85,
+   "fill": "open",
+   "sell_date": "20261102",
+   "sell_px": 11.03,
+   "sell_px_open": 11.03,
+   "sell_px_close": 11.61,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.56,
+   "note": "",
+   "score": 0.517,
+   "gap_pct": -1.18,
+   "pool_n": 11,
+   "univ": 5577,
+   "margin": 0.66,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261030",
+   "code": "001210.SZ",
+   "name": "金房能源",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261102",
+   "buy_px": 20.34,
+   "fill": "open",
+   "sell_date": "20261103",
+   "sell_px": 20.63,
+   "sell_px_open": 20.63,
+   "sell_px_close": 19.71,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.32,
+   "note": "",
+   "score": 0.934,
+   "gap_pct": -0.88,
+   "pool_n": 6,
+   "univ": 5577,
+   "margin": 0.876,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261102",
+   "code": "605162.SH",
+   "name": "新中港",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261103",
+   "buy_px": 7.99,
+   "fill": "open",
+   "sell_date": "20261104",
+   "sell_px": 7.91,
+   "sell_px_open": 7.91,
+   "sell_px_close": 8.0,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.1,
+   "note": "",
+   "score": 1.0,
+   "gap_pct": 0.0,
+   "pool_n": 0,
+   "univ": 5577,
+   "margin": 0.19,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261103",
+   "code": "000725.SZ",
+   "name": "京东方Ａ",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261104",
+   "buy_px": 4.39,
+   "fill": "open",
+   "sell_date": "20261105",
+   "sell_px": 4.53,
+   "sell_px_open": 4.53,
+   "sell_px_close": 4.59,
+   "sell_frac_open": 1.0,
+   "ret_pct": 3.09,
+   "note": "",
+   "score": 0.599,
+   "gap_pct": -0.23,
+   "pool_n": 12,
+   "univ": 5578,
+   "margin": 0.25,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261104",
+   "code": "603011.SH",
+   "name": "合锻智能",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261105",
+   "buy_px": 16.94,
+   "fill": "open",
+   "sell_date": "20261106",
+   "sell_px": 16.8,
+   "sell_px_open": 16.8,
+   "sell_px_close": 16.91,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.93,
+   "note": "",
+   "score": 1.365,
+   "gap_pct": -0.93,
+   "pool_n": 5,
+   "univ": 5578,
+   "margin": 0.192,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261105",
+   "code": "600478.SH",
+   "name": "科力远",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261106",
+   "buy_px": 3.53,
+   "fill": "open",
+   "sell_date": "20261109",
+   "sell_px": 3.63,
+   "sell_px_open": 3.63,
+   "sell_px_close": 3.45,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.73,
+   "note": "",
+   "score": 1.782,
+   "gap_pct": -1.94,
+   "pool_n": 1,
+   "univ": 5578,
+   "margin": 0.557,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261106",
+   "code": "000713.SZ",
+   "name": "国投丰乐",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261109",
+   "buy_px": 5.53,
+   "fill": "open",
+   "sell_date": "20261110",
+   "sell_px": 5.52,
+   "sell_px_open": 5.52,
+   "sell_px_close": 5.5,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.28,
+   "note": "",
+   "score": 0.259,
+   "gap_pct": -0.36,
+   "pool_n": 9,
+   "univ": 5579,
+   "margin": 0.154,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261109",
+   "code": "600758.SH",
+   "name": "辽宁能源",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261110",
+   "buy_px": 3.21,
+   "fill": "open",
+   "sell_date": "20261111",
+   "sell_px": 3.2,
+   "sell_px_open": 3.2,
+   "sell_px_close": 3.19,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.41,
+   "note": "",
+   "score": 0.548,
+   "gap_pct": -0.93,
+   "pool_n": 4,
+   "univ": 5579,
+   "margin": 0.77,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261110",
+   "code": "002279.SZ",
+   "name": "久其软件",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261111",
+   "buy_px": 6.07,
+   "fill": "open",
+   "sell_date": "20261112",
+   "sell_px": 6.04,
+   "sell_px_open": 6.04,
+   "sell_px_close": 5.9,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.59,
+   "note": "",
+   "score": 0.374,
+   "gap_pct": -0.65,
+   "pool_n": 2,
+   "univ": 5580,
+   "margin": 0.05,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261111",
+   "code": "002066.SZ",
+   "name": "瑞泰科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261112",
+   "buy_px": 14.21,
+   "fill": "open",
+   "sell_date": "20261113",
+   "sell_px": 14.0,
+   "sell_px_open": 14.0,
+   "sell_px_close": 12.97,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.58,
+   "note": "",
+   "score": 1.022,
+   "gap_pct": -0.14,
+   "pool_n": 5,
+   "univ": 5580,
+   "margin": 0.437,
+   "pos_frac": 0.15,
    "_fillin": false
   },
   {
@@ -1173,1020 +5523,1610 @@
    "margin": 0.363,
    "pos_frac": 1.0,
    "_fillin": false
+  },
+  {
+   "signal_date": "20261113",
+   "code": "000034.SZ",
+   "name": "神州数码",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20261116",
+   "buy_px": 21.43,
+   "fill": "open",
+   "sell_date": "20261117",
+   "sell_px": 21.38,
+   "sell_px_open": 21.38,
+   "sell_px_close": 22.07,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.33,
+   "note": "",
+   "score": 1.401,
+   "gap_pct": -1.79,
+   "pool_n": 33,
+   "univ": 5579,
+   "margin": 0.645,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261116",
+   "code": "603683.SH",
+   "name": "晶华新材",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "dip",
+   "buy_date": "20261117",
+   "buy_px": 16.33,
+   "fill": "open",
+   "sell_date": "20261118",
+   "sell_px": 15.38,
+   "sell_px_open": 15.38,
+   "sell_px_close": 13.9,
+   "sell_frac_open": 1.0,
+   "ret_pct": -5.91,
+   "note": "",
+   "score": 1.138,
+   "gap_pct": -0.12,
+   "pool_n": 18,
+   "univ": 5579,
+   "margin": 0.314,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261117",
+   "code": "605196.SH",
+   "name": "华通线缆",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261118",
+   "buy_px": 23.59,
+   "fill": "open",
+   "sell_date": "20261119",
+   "sell_px": 23.33,
+   "sell_px_open": 23.33,
+   "sell_px_close": 23.14,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.2,
+   "note": "",
+   "score": 1.058,
+   "gap_pct": 0.08,
+   "pool_n": 11,
+   "univ": 5580,
+   "margin": 0.169,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261118",
+   "code": "600360.SH",
+   "name": "华微电子",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261119",
+   "buy_px": 8.18,
+   "fill": "open",
+   "sell_date": "20261120",
+   "sell_px": 8.04,
+   "sell_px_open": 8.04,
+   "sell_px_close": 9.01,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.81,
+   "note": "",
+   "score": 0.441,
+   "gap_pct": -0.97,
+   "pool_n": 10,
+   "univ": 5580,
+   "margin": 0.031,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261119",
+   "code": "002348.SZ",
+   "name": "高乐股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261120",
+   "buy_px": 7.04,
+   "fill": "open",
+   "sell_date": "20261123",
+   "sell_px": 7.38,
+   "sell_px_open": 7.38,
+   "sell_px_close": 7.88,
+   "sell_frac_open": 1.0,
+   "ret_pct": 4.72,
+   "note": "",
+   "score": 0.0,
+   "gap_pct": -2.22,
+   "pool_n": 12,
+   "univ": 5580,
+   "margin": null,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261120",
+   "code": "002443.SZ",
+   "name": "金洲管道",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261123",
+   "buy_px": 8.7,
+   "fill": "open",
+   "sell_date": "20261124",
+   "sell_px": 9.25,
+   "sell_px_open": 9.25,
+   "sell_px_close": 8.99,
+   "sell_frac_open": 1.0,
+   "ret_pct": 6.22,
+   "note": "",
+   "score": 0.071,
+   "gap_pct": -1.25,
+   "pool_n": 2,
+   "univ": 5580,
+   "margin": 0.142,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261123",
+   "code": "002066.SZ",
+   "name": "瑞泰科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261124",
+   "buy_px": 11.22,
+   "fill": "open",
+   "sell_date": "20261125",
+   "sell_px": 10.67,
+   "sell_px_open": 10.67,
+   "sell_px_close": 10.3,
+   "sell_frac_open": 1.0,
+   "ret_pct": -5.0,
+   "note": "",
+   "score": 1.465,
+   "gap_pct": 1.26,
+   "pool_n": 2,
+   "univ": 5581,
+   "margin": 0.067,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261124",
+   "code": "600698.SH",
+   "name": "湖南天雁",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261125",
+   "buy_px": 5.89,
+   "fill": "open",
+   "sell_date": "20261126",
+   "sell_px": 5.75,
+   "sell_px_open": 5.75,
+   "sell_px_close": 5.67,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.47,
+   "note": "",
+   "score": 0.335,
+   "gap_pct": -1.67,
+   "pool_n": 2,
+   "univ": 5581,
+   "margin": 0.198,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261125",
+   "code": "600510.SH",
+   "name": "黑牡丹",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "dip",
+   "buy_date": "20261126",
+   "buy_px": 6.67,
+   "fill": "open",
+   "sell_date": "20261127",
+   "sell_px": 6.61,
+   "sell_px_open": 6.61,
+   "sell_px_close": 6.89,
+   "sell_frac_open": 1.0,
+   "ret_pct": -1.0,
+   "note": "",
+   "score": 1.034,
+   "gap_pct": 0.15,
+   "pool_n": 8,
+   "univ": 5581,
+   "margin": 0.329,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261126",
+   "code": "003004.SZ",
+   "name": "声迅股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261127",
+   "buy_px": 36.73,
+   "fill": "open",
+   "sell_date": "20261130",
+   "sell_px": 38.91,
+   "sell_px_open": 38.91,
+   "sell_px_close": 39.99,
+   "sell_frac_open": 1.0,
+   "ret_pct": 5.83,
+   "note": "",
+   "score": 0.923,
+   "gap_pct": -0.11,
+   "pool_n": 1,
+   "univ": 5581,
+   "margin": 0.443,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261127",
+   "code": "603616.SH",
+   "name": "韩建河山",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261130",
+   "buy_px": 3.73,
+   "fill": "open",
+   "sell_date": "20261201",
+   "sell_px": 3.83,
+   "sell_px_open": 3.83,
+   "sell_px_close": 3.92,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.58,
+   "note": "",
+   "score": 0.951,
+   "gap_pct": 1.08,
+   "pool_n": 0,
+   "univ": 5581,
+   "margin": 0.182,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261130",
+   "code": "601811.SH",
+   "name": "新华文轩",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261201",
+   "buy_px": 15.3,
+   "fill": "open",
+   "sell_date": "20261202",
+   "sell_px": 14.86,
+   "sell_px_open": 14.86,
+   "sell_px_close": 15.02,
+   "sell_frac_open": 1.0,
+   "ret_pct": -2.97,
+   "note": "",
+   "score": 0.797,
+   "gap_pct": -1.61,
+   "pool_n": 0,
+   "univ": 5580,
+   "margin": 0.328,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261201",
+   "code": "603036.SH",
+   "name": "如通股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20261202",
+   "buy_px": 14.0,
+   "fill": "open",
+   "sell_date": "20261203",
+   "sell_px": 14.1,
+   "sell_px_open": 14.1,
+   "sell_px_close": 14.23,
+   "sell_frac_open": 1.0,
+   "ret_pct": 0.61,
+   "note": "",
+   "score": 0.424,
+   "gap_pct": -0.43,
+   "pool_n": 28,
+   "univ": 5580,
+   "margin": 0.848,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261202",
+   "code": "600671.SH",
+   "name": "天目药业",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261203",
+   "buy_px": 13.46,
+   "fill": "open",
+   "sell_date": "20261204",
+   "sell_px": 13.62,
+   "sell_px_open": 13.62,
+   "sell_px_close": 12.65,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.09,
+   "note": "",
+   "score": 0.707,
+   "gap_pct": 0.52,
+   "pool_n": 1,
+   "univ": 5581,
+   "margin": 1.414,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261203",
+   "code": "000863.SZ",
+   "name": "三湘印象",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261204",
+   "buy_px": 3.57,
+   "fill": "open",
+   "sell_date": "20261207",
+   "sell_px": 3.45,
+   "sell_px_open": 3.45,
+   "sell_px_close": 3.44,
+   "sell_frac_open": 1.0,
+   "ret_pct": -3.46,
+   "note": "",
+   "score": 0.102,
+   "gap_pct": 0.0,
+   "pool_n": 14,
+   "univ": 5582,
+   "margin": 0.06,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261204",
+   "code": "002011.SZ",
+   "name": "盾安环境",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "momentum",
+   "buy_date": "20261207",
+   "buy_px": 12.44,
+   "fill": "open",
+   "sell_date": "20261208",
+   "sell_px": 12.76,
+   "sell_px_open": 12.76,
+   "sell_px_close": 12.73,
+   "sell_frac_open": 1.0,
+   "ret_pct": 2.47,
+   "note": "",
+   "score": 0.071,
+   "gap_pct": -0.64,
+   "pool_n": 27,
+   "univ": 5582,
+   "margin": 0.142,
+   "pos_frac": 0.6,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261207",
+   "code": "600732.SH",
+   "name": "爱旭股份",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261208",
+   "buy_px": 11.2,
+   "fill": "open",
+   "sell_date": "20261209",
+   "sell_px": 11.16,
+   "sell_px_open": 11.16,
+   "sell_px_close": 11.12,
+   "sell_frac_open": 1.0,
+   "ret_pct": -0.46,
+   "note": "",
+   "score": 0.457,
+   "gap_pct": 0.09,
+   "pool_n": 14,
+   "univ": 5581,
+   "margin": 0.232,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261208",
+   "code": "002695.SZ",
+   "name": "煌上煌",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261209",
+   "buy_px": 7.96,
+   "fill": "open",
+   "sell_date": "20261210",
+   "sell_px": 7.69,
+   "sell_px_open": 7.69,
+   "sell_px_close": 7.94,
+   "sell_frac_open": 1.0,
+   "ret_pct": -3.49,
+   "note": "",
+   "score": 1.065,
+   "gap_pct": -0.38,
+   "pool_n": 2,
+   "univ": 5582,
+   "margin": 0.032,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261209",
+   "code": "002765.SZ",
+   "name": "蓝黛科技",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261210",
+   "buy_px": 6.1,
+   "fill": "open",
+   "sell_date": "20261211",
+   "sell_px": 5.91,
+   "sell_px_open": 5.91,
+   "sell_px_close": 6.09,
+   "sell_frac_open": 1.0,
+   "ret_pct": -3.21,
+   "note": "",
+   "score": 0.141,
+   "gap_pct": 0.33,
+   "pool_n": 8,
+   "univ": 5582,
+   "margin": 0.282,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261210",
+   "code": "002300.SZ",
+   "name": "太阳电缆",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261211",
+   "buy_px": 6.68,
+   "fill": "open",
+   "sell_date": "20261214",
+   "sell_px": 6.81,
+   "sell_px_open": 6.81,
+   "sell_px_close": 7.05,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.84,
+   "note": "",
+   "score": 0.729,
+   "gap_pct": -1.33,
+   "pool_n": 3,
+   "univ": 5582,
+   "margin": 0.057,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261211",
+   "code": "603258.SH",
+   "name": "电魂网络",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261214",
+   "buy_px": 13.63,
+   "fill": "open",
+   "sell_date": "20261215",
+   "sell_px": 13.09,
+   "sell_px_open": 13.09,
+   "sell_px_close": 13.03,
+   "sell_frac_open": 1.0,
+   "ret_pct": -4.06,
+   "note": "",
+   "score": 1.407,
+   "gap_pct": 4.77,
+   "pool_n": 3,
+   "univ": 5583,
+   "margin": 0.723,
+   "pos_frac": 0.15,
+   "_fillin": false
+  },
+  {
+   "signal_date": "20261214",
+   "code": "603706.SH",
+   "name": "东方环宇",
+   "rank": 1,
+   "pool": "main",
+   "strategy": "oversold",
+   "buy_date": "20261215",
+   "buy_px": 18.82,
+   "fill": "open",
+   "sell_date": "20261216",
+   "sell_px": 19.2,
+   "sell_px_open": 19.2,
+   "sell_px_close": 18.39,
+   "sell_frac_open": 1.0,
+   "ret_pct": 1.92,
+   "note": "",
+   "score": 0.76,
+   "gap_pct": -2.03,
+   "pool_n": 5,
+   "univ": 5582,
+   "margin": 0.706,
+   "pos_frac": 0.15,
+   "_fillin": false
   }
  ],
  "curve": [
   {
    "d": "2025-12-16",
-   "nav": 1000655.0
+   "nav": 1056015.0
   },
   {
    "d": "2025-12-17",
-   "nav": 1000715.0
+   "nav": 1039793.0
   },
   {
    "d": "2025-12-18",
-   "nav": 1000774.0
+   "nav": 1033649.0
   },
   {
    "d": "2025-12-19",
-   "nav": 1000834.0
+   "nav": 1046768.0
   },
   {
    "d": "2025-12-22",
-   "nav": 1000893.0
+   "nav": 1047658.0
   },
   {
    "d": "2025-12-23",
-   "nav": 1000953.0
+   "nav": 1030525.0
   },
   {
    "d": "2025-12-24",
-   "nav": 1012102.0
+   "nav": 1039260.0
   },
   {
    "d": "2025-12-25",
-   "nav": 1002845.0
+   "nav": 1030687.0
   },
   {
    "d": "2025-12-26",
-   "nav": 1002904.0
+   "nav": 1031986.0
   },
   {
    "d": "2025-12-29",
-   "nav": 1002964.0
+   "nav": 1034941.0
   },
   {
    "d": "2025-12-30",
-   "nav": 1003024.0
+   "nav": 1016789.0
   },
   {
    "d": "2025-12-31",
-   "nav": 1003083.0
+   "nav": 1042618.0
   },
   {
    "d": "2026-01-05",
-   "nav": 1003143.0
+   "nav": 1041499.0
   },
   {
    "d": "2026-01-06",
-   "nav": 1003203.0
+   "nav": 1040626.0
   },
   {
    "d": "2026-01-07",
-   "nav": 1003263.0
+   "nav": 1037689.0
   },
   {
    "d": "2026-01-08",
-   "nav": 1003322.0
+   "nav": 1040117.0
   },
   {
    "d": "2026-01-09",
-   "nav": 1003382.0
+   "nav": 1036983.0
   },
   {
    "d": "2026-01-12",
-   "nav": 1003442.0
+   "nav": 1031022.0
   },
   {
    "d": "2026-01-13",
-   "nav": 1003501.0
+   "nav": 1030278.0
   },
   {
    "d": "2026-01-14",
-   "nav": 1018921.0
+   "nav": 1045982.0
   },
   {
    "d": "2026-01-15",
-   "nav": 1003267.0
+   "nav": 1032991.0
   },
   {
    "d": "2026-01-16",
-   "nav": 983278.0
+   "nav": 1015786.0
   },
   {
    "d": "2026-01-19",
-   "nav": 1053941.0
+   "nav": 1088785.0
   },
   {
    "d": "2026-01-20",
-   "nav": 1042953.0
+   "nav": 1084071.0
   },
   {
    "d": "2026-01-21",
-   "nav": 1086029.0
+   "nav": 1123579.0
   },
   {
    "d": "2026-01-22",
-   "nav": 1081046.0
+   "nav": 1124104.0
   },
   {
    "d": "2026-01-23",
-   "nav": 1081111.0
+   "nav": 1140927.0
   },
   {
    "d": "2026-01-26",
-   "nav": 1081175.0
+   "nav": 1139359.0
   },
   {
    "d": "2026-01-27",
-   "nav": 1110996.0
+   "nav": 1169282.0
   },
   {
    "d": "2026-01-28",
-   "nav": 1104162.0
+   "nav": 1163274.0
   },
   {
    "d": "2026-01-29",
-   "nav": 1126469.0
+   "nav": 1184222.0
   },
   {
    "d": "2026-01-30",
-   "nav": 1118298.0
+   "nav": 1175633.0
   },
   {
    "d": "2026-02-02",
-   "nav": 1106434.0
+   "nav": 1146230.0
   },
   {
    "d": "2026-02-03",
-   "nav": 1125583.0
+   "nav": 1195846.0
   },
   {
    "d": "2026-02-04",
-   "nav": 1128905.0
+   "nav": 1205780.0
   },
   {
    "d": "2026-02-05",
-   "nav": 1128972.0
+   "nav": 1206224.0
   },
   {
    "d": "2026-02-06",
-   "nav": 1136435.0
+   "nav": 1207565.0
   },
   {
    "d": "2026-02-09",
-   "nav": 1158108.0
+   "nav": 1246381.0
   },
   {
    "d": "2026-02-10",
-   "nav": 1158177.0
+   "nav": 1246598.0
   },
   {
    "d": "2026-02-11",
-   "nav": 1158246.0
+   "nav": 1270930.0
   },
   {
    "d": "2026-02-12",
-   "nav": 1158315.0
+   "nav": 1262358.0
   },
   {
    "d": "2026-02-13",
-   "nav": 1158384.0
+   "nav": 1253121.0
   },
   {
    "d": "2026-02-24",
-   "nav": 1176240.0
+   "nav": 1310761.0
   },
   {
    "d": "2026-02-25",
-   "nav": 1178629.0
+   "nav": 1319560.0
   },
   {
    "d": "2026-02-26",
-   "nav": 1178699.0
+   "nav": 1312534.0
   },
   {
    "d": "2026-02-27",
-   "nav": 1178769.0
+   "nav": 1312176.0
   },
   {
    "d": "2026-03-02",
-   "nav": 1178839.0
+   "nav": 1305524.0
   },
   {
    "d": "2026-03-03",
-   "nav": 1178909.0
+   "nav": 1300319.0
   },
   {
    "d": "2026-03-04",
-   "nav": 1188428.0
+   "nav": 1299006.0
   },
   {
    "d": "2026-03-05",
-   "nav": 1197083.0
+   "nav": 1322078.0
   },
   {
    "d": "2026-03-06",
-   "nav": 1197154.0
+   "nav": 1322074.0
   },
   {
    "d": "2026-03-09",
-   "nav": 1197225.0
+   "nav": 1316482.0
   },
   {
    "d": "2026-03-10",
-   "nav": 1197297.0
+   "nav": 1317306.0
   },
   {
    "d": "2026-03-11",
-   "nav": 1197368.0
+   "nav": 1312166.0
   },
   {
    "d": "2026-03-12",
-   "nav": 1197439.0
+   "nav": 1323504.0
   },
   {
    "d": "2026-03-13",
-   "nav": 1162555.0
+   "nav": 1284317.0
   },
   {
    "d": "2026-03-16",
-   "nav": 1180158.0
+   "nav": 1355245.0
   },
   {
    "d": "2026-03-17",
-   "nav": 1157292.0
+   "nav": 1289553.0
   },
   {
    "d": "2026-03-18",
-   "nav": 1168491.0
+   "nav": 1320736.0
   },
   {
    "d": "2026-03-19",
-   "nav": 1156151.0
+   "nav": 1282778.0
   },
   {
    "d": "2026-03-20",
-   "nav": 1129334.0
+   "nav": 1209538.0
   },
   {
    "d": "2026-03-23",
-   "nav": 1128632.0
+   "nav": 1207237.0
   },
   {
    "d": "2026-03-24",
-   "nav": 1137336.0
+   "nav": 1294892.0
   },
   {
    "d": "2026-03-25",
-   "nav": 1137403.0
+   "nav": 1271125.0
   },
   {
    "d": "2026-03-26",
-   "nav": 1137471.0
+   "nav": 1267937.0
   },
   {
    "d": "2026-03-27",
-   "nav": 1137539.0
+   "nav": 1244428.0
   },
   {
    "d": "2026-03-30",
-   "nav": 1137606.0
+   "nav": 1247573.0
   },
   {
    "d": "2026-03-31",
-   "nav": 1137674.0
+   "nav": 1252333.0
   },
   {
    "d": "2026-04-01",
-   "nav": 1163850.0
+   "nav": 1326880.0
   },
   {
    "d": "2026-04-02",
-   "nav": 1158791.0
+   "nav": 1312121.0
   },
   {
    "d": "2026-04-03",
-   "nav": 1158860.0
+   "nav": 1331913.0
   },
   {
    "d": "2026-04-07",
-   "nav": 1158929.0
+   "nav": 1330553.0
   },
   {
    "d": "2026-04-08",
-   "nav": 1158998.0
+   "nav": 1334128.0
   },
   {
    "d": "2026-04-09",
-   "nav": 1159067.0
+   "nav": 1329198.0
   },
   {
    "d": "2026-04-10",
-   "nav": 1159136.0
+   "nav": 1333322.0
   },
   {
    "d": "2026-04-13",
-   "nav": 1159205.0
+   "nav": 1331185.0
   },
   {
    "d": "2026-04-14",
-   "nav": 1159274.0
+   "nav": 1330675.0
   },
   {
    "d": "2026-04-15",
-   "nav": 1159343.0
+   "nav": 1328245.0
   },
   {
    "d": "2026-04-16",
-   "nav": 1159412.0
+   "nav": 1294470.0
   },
   {
    "d": "2026-04-17",
-   "nav": 1159481.0
+   "nav": 1292602.0
   },
   {
    "d": "2026-04-20",
-   "nav": 1159550.0
+   "nav": 1295595.0
   },
   {
    "d": "2026-04-21",
-   "nav": 1159619.0
+   "nav": 1294827.0
   },
   {
    "d": "2026-04-22",
-   "nav": 1159688.0
+   "nav": 1287411.0
   },
   {
    "d": "2026-04-23",
-   "nav": 1159757.0
+   "nav": 1295989.0
   },
   {
    "d": "2026-04-24",
-   "nav": 1186820.0
+   "nav": 1321315.0
   },
   {
    "d": "2026-04-27",
-   "nav": 1161821.0
+   "nav": 1293484.0
   },
   {
    "d": "2026-04-28",
-   "nav": 1157570.0
+   "nav": 1294179.0
   },
   {
    "d": "2026-04-29",
-   "nav": 1172686.0
+   "nav": 1306977.0
   },
   {
    "d": "2026-04-30",
-   "nav": 1160569.0
+   "nav": 1296634.0
   },
   {
    "d": "2026-05-06",
-   "nav": 1160638.0
+   "nav": 1281360.0
   },
   {
    "d": "2026-05-07",
-   "nav": 1160707.0
+   "nav": 1287337.0
   },
   {
    "d": "2026-05-08",
-   "nav": 1160776.0
+   "nav": 1334895.0
   },
   {
    "d": "2026-05-11",
-   "nav": 1160845.0
+   "nav": 1337356.0
   },
   {
    "d": "2026-05-12",
-   "nav": 1160914.0
+   "nav": 1333911.0
   },
   {
    "d": "2026-05-13",
-   "nav": 1250267.0
+   "nav": 1436661.0
   },
   {
    "d": "2026-05-14",
-   "nav": 1320661.0
+   "nav": 1505257.0
   },
   {
    "d": "2026-05-15",
-   "nav": 1461934.0
+   "nav": 1667167.0
   },
   {
    "d": "2026-05-18",
-   "nav": 1440352.0
+   "nav": 1642554.0
   },
   {
    "d": "2026-05-19",
-   "nav": 1430248.0
+   "nav": 1635933.0
   },
   {
    "d": "2026-05-20",
-   "nav": 1430333.0
+   "nav": 1625732.0
   },
   {
    "d": "2026-05-21",
-   "nav": 1426537.0
+   "nav": 1614607.0
   },
   {
    "d": "2026-05-22",
-   "nav": 1439446.0
+   "nav": 1651198.0
   },
   {
    "d": "2026-05-25",
-   "nav": 1434470.0
+   "nav": 1631060.0
   },
   {
    "d": "2026-05-26",
-   "nav": 1434555.0
+   "nav": 1615124.0
   },
   {
    "d": "2026-05-27",
-   "nav": 1434640.0
+   "nav": 1561621.0
   },
   {
    "d": "2026-05-28",
-   "nav": 1441014.0
+   "nav": 1569915.0
   },
   {
    "d": "2026-05-29",
-   "nav": 1446042.0
+   "nav": 1584241.0
   },
   {
    "d": "2026-06-01",
-   "nav": 1453135.0
+   "nav": 1604724.0
   },
   {
    "d": "2026-06-02",
-   "nav": 1462275.0
+   "nav": 1626505.0
   },
   {
    "d": "2026-06-03",
-   "nav": 1462362.0
+   "nav": 1627098.0
   },
   {
    "d": "2026-06-04",
-   "nav": 1462449.0
+   "nav": 1623331.0
   },
   {
    "d": "2026-06-05",
-   "nav": 1462536.0
+   "nav": 1562716.0
   },
   {
    "d": "2026-06-08",
-   "nav": 1462623.0
+   "nav": 1486611.0
   },
   {
    "d": "2026-06-09",
-   "nav": 1462710.0
+   "nav": 1513542.0
   },
   {
    "d": "2026-06-10",
-   "nav": 1462798.0
+   "nav": 1508028.0
   },
   {
    "d": "2026-06-11",
-   "nav": 1462885.0
+   "nav": 1519600.0
   },
   {
    "d": "2026-06-12",
-   "nav": 1462972.0
+   "nav": 1510894.0
   },
   {
    "d": "2026-06-15",
-   "nav": 1463059.0
+   "nav": 1509291.0
   },
   {
    "d": "2026-06-16",
-   "nav": 1463146.0
+   "nav": 1503222.0
   },
   {
    "d": "2026-06-17",
-   "nav": 1463233.0
+   "nav": 1499704.0
   },
   {
    "d": "2026-06-18",
-   "nav": 1463320.0
+   "nav": 1482887.0
   },
   {
    "d": "2026-06-22",
-   "nav": 1463407.0
+   "nav": 1492814.0
   },
   {
    "d": "2026-06-23",
-   "nav": 1463494.0
+   "nav": 1481241.0
   },
   {
    "d": "2026-06-24",
-   "nav": 1463581.0
+   "nav": 1546429.0
   },
   {
    "d": "2026-06-25",
-   "nav": 1463668.0
+   "nav": 1514565.0
   },
   {
    "d": "2026-06-26",
-   "nav": 1463756.0
+   "nav": 1482360.0
   },
   {
    "d": "2026-06-29",
-   "nav": 1463843.0
+   "nav": 1450296.0
   },
   {
    "d": "2026-06-30",
-   "nav": 1463930.0
+   "nav": 1460293.0
   },
   {
    "d": "2026-07-01",
-   "nav": 1464017.0
+   "nav": 1456790.0
   },
   {
    "d": "2026-07-02",
-   "nav": 1464104.0
+   "nav": 1453099.0
   },
   {
    "d": "2026-07-03",
-   "nav": 1470551.0
+   "nav": 1471658.0
   },
   {
    "d": "2026-07-06",
-   "nav": 1482232.0
+   "nav": 1584878.0
   },
   {
    "d": "2026-07-07",
-   "nav": 1482321.0
+   "nav": 1547283.0
   },
   {
    "d": "2026-07-08",
-   "nav": 1448986.0
+   "nav": 1457840.0
   },
   {
    "d": "2026-07-09",
-   "nav": 1451253.0
+   "nav": 1463746.0
   },
   {
    "d": "2026-07-10",
-   "nav": 1447042.0
+   "nav": 1444807.0
   },
   {
    "d": "2026-07-13",
-   "nav": 1439133.0
+   "nav": 1417566.0
   },
   {
    "d": "2026-07-14",
-   "nav": 1438756.0
+   "nav": 1459504.0
   },
   {
    "d": "2026-07-15",
-   "nav": 1438842.0
+   "nav": 1436181.0
   },
   {
    "d": "2026-07-16",
-   "nav": 1438928.0
+   "nav": 1441614.0
   },
   {
    "d": "2026-07-17",
-   "nav": 1439013.0
+   "nav": 1431966.0
   },
   {
    "d": "2026-07-20",
-   "nav": 1439099.0
+   "nav": 1503964.0
   },
   {
    "d": "2026-07-21",
-   "nav": 1439185.0
+   "nav": 1459243.0
   },
   {
    "d": "2026-07-22",
-   "nav": 1439270.0
+   "nav": 1448426.0
   },
   {
    "d": "2026-07-23",
-   "nav": 1439356.0
+   "nav": 1455722.0
   },
   {
    "d": "2026-07-24",
-   "nav": 1439442.0
+   "nav": 1460423.0
   },
   {
    "d": "2026-07-27",
-   "nav": 1491288.0
+   "nav": 1584928.0
   },
   {
    "d": "2026-07-28",
-   "nav": 1497941.0
+   "nav": 1604893.0
   },
   {
    "d": "2026-07-29",
-   "nav": 1498030.0
+   "nav": 1610380.0
   },
   {
    "d": "2026-07-30",
-   "nav": 1498119.0
+   "nav": 1603244.0
   },
   {
    "d": "2026-07-31",
-   "nav": 1498209.0
+   "nav": 1625638.0
   },
   {
    "d": "2026-08-03",
-   "nav": 1498298.0
+   "nav": 1631980.0
   },
   {
    "d": "2026-08-04",
-   "nav": 1498387.0
+   "nav": 1635929.0
   },
   {
    "d": "2026-08-05",
-   "nav": 1498476.0
+   "nav": 1656310.0
   },
   {
    "d": "2026-08-06",
-   "nav": 1498565.0
+   "nav": 1658793.0
   },
   {
    "d": "2026-08-07",
-   "nav": 1498655.0
+   "nav": 1658887.0
   },
   {
    "d": "2026-08-10",
-   "nav": 1498744.0
+   "nav": 1671770.0
   },
   {
    "d": "2026-08-11",
-   "nav": 1498833.0
+   "nav": 1686711.0
   },
   {
    "d": "2026-08-12",
-   "nav": 1498922.0
+   "nav": 1699443.0
   },
   {
    "d": "2026-08-13",
-   "nav": 1499011.0
+   "nav": 1694988.0
   },
   {
    "d": "2026-08-14",
-   "nav": 1480596.0
+   "nav": 1677146.0
   },
   {
    "d": "2026-08-17",
-   "nav": 1488113.0
+   "nav": 1684197.0
   },
   {
    "d": "2026-08-18",
-   "nav": 1488201.0
+   "nav": 1684204.0
   },
   {
    "d": "2026-08-19",
-   "nav": 1465710.0
+   "nav": 1655698.0
   },
   {
    "d": "2026-08-20",
-   "nav": 1453479.0
+   "nav": 1641881.0
   },
   {
    "d": "2026-08-21",
-   "nav": 1452389.0
+   "nav": 1631790.0
   },
   {
    "d": "2026-08-24",
-   "nav": 1601203.0
+   "nav": 1798116.0
   },
   {
    "d": "2026-08-25",
-   "nav": 1628126.0
+   "nav": 1938719.0
   },
   {
    "d": "2026-08-26",
-   "nav": 1628223.0
+   "nav": 1942287.0
   },
   {
    "d": "2026-08-27",
-   "nav": 1628320.0
+   "nav": 1953399.0
   },
   {
    "d": "2026-08-28",
-   "nav": 1628417.0
+   "nav": 1952287.0
   },
   {
    "d": "2026-08-31",
-   "nav": 1628514.0
+   "nav": 1955073.0
   },
   {
    "d": "2026-09-01",
-   "nav": 1628611.0
+   "nav": 1979842.0
   },
   {
    "d": "2026-09-02",
-   "nav": 1638001.0
+   "nav": 1991060.0
   },
   {
    "d": "2026-09-03",
-   "nav": 1633392.0
+   "nav": 1985457.0
   },
   {
    "d": "2026-09-04",
-   "nav": 1632167.0
+   "nav": 1936918.0
   },
   {
    "d": "2026-09-07",
-   "nav": 1632264.0
+   "nav": 1968091.0
   },
   {
    "d": "2026-09-08",
-   "nav": 1632361.0
+   "nav": 1979738.0
   },
   {
    "d": "2026-09-09",
-   "nav": 1632459.0
+   "nav": 1989480.0
   },
   {
    "d": "2026-09-10",
-   "nav": 1632556.0
+   "nav": 2020036.0
   },
   {
    "d": "2026-09-11",
-   "nav": 1569798.0
+   "nav": 1949396.0
   },
   {
    "d": "2026-09-14",
-   "nav": 1521583.0
+   "nav": 1878059.0
   },
   {
    "d": "2026-09-15",
-   "nav": 1519985.0
+   "nav": 1841711.0
   },
   {
    "d": "2026-09-16",
-   "nav": 1520075.0
+   "nav": 1817257.0
   },
   {
    "d": "2026-09-17",
-   "nav": 1520166.0
+   "nav": 1802215.0
   },
   {
    "d": "2026-09-18",
-   "nav": 1520256.0
+   "nav": 1840611.0
   },
   {
    "d": "2026-09-21",
-   "nav": 1520347.0
+   "nav": 1831934.0
   },
   {
    "d": "2026-09-22",
-   "nav": 1520437.0
+   "nav": 1836946.0
   },
   {
    "d": "2026-09-23",
-   "nav": 1520528.0
+   "nav": 1814960.0
   },
   {
    "d": "2026-09-24",
-   "nav": 1519061.0
+   "nav": 1813345.0
   },
   {
    "d": "2026-09-28",
-   "nav": 1555547.0
+   "nav": 1977136.0
   },
   {
    "d": "2026-09-29",
-   "nav": 1556825.0
+   "nav": 1909332.0
   },
   {
    "d": "2026-09-30",
-   "nav": 1567801.0
+   "nav": 1949250.0
   },
   {
    "d": "2026-10-08",
-   "nav": 1567894.0
+   "nav": 1952691.0
   },
   {
    "d": "2026-10-09",
-   "nav": 1567987.0
+   "nav": 1969220.0
   },
   {
    "d": "2026-10-12",
-   "nav": 1568081.0
+   "nav": 1946827.0
   },
   {
    "d": "2026-10-13",
-   "nav": 1649861.0
+   "nav": 2196691.0
   },
   {
    "d": "2026-10-14",
-   "nav": 1652571.0
+   "nav": 2203022.0
   },
   {
    "d": "2026-10-15",
-   "nav": 1652670.0
+   "nav": 2202255.0
   },
   {
    "d": "2026-10-16",
-   "nav": 1652768.0
+   "nav": 2213652.0
   },
   {
    "d": "2026-10-19",
-   "nav": 1652866.0
+   "nav": 2170528.0
   },
   {
    "d": "2026-10-20",
-   "nav": 1652965.0
+   "nav": 2170437.0
   },
   {
    "d": "2026-10-21",
-   "nav": 1653063.0
+   "nav": 2170313.0
   },
   {
    "d": "2026-10-22",
-   "nav": 1653162.0
+   "nav": 2189309.0
   },
   {
    "d": "2026-10-23",
-   "nav": 1653260.0
+   "nav": 2281055.0
   },
   {
    "d": "2026-10-26",
-   "nav": 1653358.0
+   "nav": 2244951.0
   },
   {
    "d": "2026-10-27",
-   "nav": 1653457.0
+   "nav": 2222248.0
   },
   {
    "d": "2026-10-28",
-   "nav": 1653555.0
+   "nav": 2214190.0
   },
   {
    "d": "2026-10-29",
-   "nav": 1653654.0
+   "nav": 2201950.0
   },
   {
    "d": "2026-10-30",
-   "nav": 1653752.0
+   "nav": 2198244.0
   },
   {
    "d": "2026-11-02",
-   "nav": 1653851.0
+   "nav": 2196805.0
   },
   {
    "d": "2026-11-03",
-   "nav": 1653949.0
+   "nav": 2193446.0
   },
   {
    "d": "2026-11-04",
-   "nav": 1654047.0
+   "nav": 2211206.0
   },
   {
    "d": "2026-11-05",
-   "nav": 1654146.0
+   "nav": 2215386.0
   },
   {
    "d": "2026-11-06",
-   "nav": 1654244.0
+   "nav": 2203343.0
   },
   {
    "d": "2026-11-09",
-   "nav": 1654343.0
+   "nav": 2206665.0
   },
   {
    "d": "2026-11-10",
-   "nav": 1654441.0
+   "nav": 2208843.0
   },
   {
    "d": "2026-11-11",
-   "nav": 1654540.0
+   "nav": 2205411.0
   },
   {
    "d": "2026-11-12",
-   "nav": 1654638.0
+   "nav": 2198522.0
   },
   {
    "d": "2026-11-13",
-   "nav": 1628332.0
+   "nav": 2165600.0
   },
   {
    "d": "2026-11-16",
-   "nav": 1627111.0
+   "nav": 2170920.0
   },
   {
    "d": "2026-11-17",
-   "nav": 1627208.0
+   "nav": 2136616.0
   },
   {
    "d": "2026-11-18",
-   "nav": 1627305.0
+   "nav": 2137043.0
   },
   {
    "d": "2026-11-19",
-   "nav": 1627402.0
+   "nav": 2137225.0
   },
   {
    "d": "2026-11-20",
-   "nav": 1627499.0
+   "nav": 2163828.0
   },
   {
    "d": "2026-11-23",
-   "nav": 1627596.0
+   "nav": 2152642.0
   },
   {
    "d": "2026-11-24",
-   "nav": 1627692.0
+   "nav": 2154020.0
   },
   {
    "d": "2026-11-25",
-   "nav": 1627789.0
+   "nav": 2138845.0
   },
   {
    "d": "2026-11-26",
-   "nav": 1627886.0
+   "nav": 2134763.0
   },
   {
    "d": "2026-11-27",
-   "nav": 1627983.0
+   "nav": 2157625.0
   },
   {
    "d": "2026-11-30",
-   "nav": 1628080.0
+   "nav": 2164274.0
   },
   {
    "d": "2026-12-01",
-   "nav": 1628177.0
+   "nav": 2156675.0
   },
   {
    "d": "2026-12-02",
-   "nav": 1628274.0
+   "nav": 2165180.0
   },
   {
    "d": "2026-12-03",
-   "nav": 1628371.0
+   "nav": 2168715.0
   },
   {
    "d": "2026-12-04",
-   "nav": 1628468.0
+   "nav": 2159628.0
   },
   {
    "d": "2026-12-07",
-   "nav": 1628565.0
+   "nav": 2195852.0
   },
   {
    "d": "2026-12-08",
-   "nav": 1628662.0
+   "nav": 2190210.0
   },
   {
    "d": "2026-12-09",
-   "nav": 1628758.0
+   "nav": 2176691.0
   },
   {
    "d": "2026-12-10",
-   "nav": 1628855.0
+   "nav": 2172613.0
   },
   {
    "d": "2026-12-11",
-   "nav": 1628952.0
+   "nav": 2172354.0
   },
   {
    "d": "2026-12-14",
-   "nav": 1629049.0
+   "nav": 2161863.0
   },
   {
    "d": "2026-12-15",
-   "nav": 1629146.0
+   "nav": 2172929.0
+  },
+  {
+   "d": "2026-12-16",
+   "nav": 2171978.0
   }
  ],
- "base_nav": 1000595.0,
+ "base_nav": 1057677.0,
  "daily": [
   {
    "date": "20251216",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002719.SZ",
+     "name": "ST麦趣",
+     "ret_pct": -0.56
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20251217",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002389.SZ",
+     "name": "航天彩虹",
+     "ret_pct": -3.2
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20251218",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603032.SH",
+     "name": "德新科技",
+     "ret_pct": -0.42
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20251219",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "600226.SH",
+     "name": "亨通股份",
+     "ret_pct": 1.8
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20251222",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "003041.SZ",
+     "name": "真爱美家",
+     "ret_pct": 0.56
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20251223",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "605580.SH",
+     "name": "恒盛能源",
+     "ret_pct": -12.37
+    }
+   ],
    "skipped": []
   },
   {
@@ -2205,85 +7145,157 @@
   {
    "date": "20251225",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002291.SZ",
+     "name": "遥望科技",
+     "ret_pct": 0.53
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20251226",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002453.SZ",
+     "name": "华软科技",
+     "ret_pct": 4.13
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20251229",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600756.SH",
+     "name": "浪潮软件",
+     "ret_pct": -2.05
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20251230",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "603008.SH",
+     "name": "ST喜临门",
+     "ret_pct": -2.36
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20251231",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002152.SZ",
+     "name": "广电运通",
+     "ret_pct": 4.03
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260105",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002367.SZ",
+     "name": "康力电梯",
+     "ret_pct": -0.47
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260106",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603322.SH",
+     "name": "超讯科技",
+     "ret_pct": -0.6
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260107",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603106.SH",
+     "name": "恒银科技",
+     "ret_pct": -1.67
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260108",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603829.SH",
+     "name": "洛凯股份",
+     "ret_pct": 1.52
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260109",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "605588.SH",
+     "name": "冠石科技",
+     "ret_pct": -1.21
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260112",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603829.SH",
+     "name": "洛凯股份",
+     "ret_pct": -1.04
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260113",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "605299.SH",
+     "name": "舒华体育",
+     "ret_pct": -0.52
+    }
+   ],
    "skipped": []
   },
   {
@@ -2302,8 +7314,14 @@
   {
    "date": "20260115",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002085.SZ",
+     "name": "万丰奥威",
+     "ret_pct": 1.06
+    }
+   ],
    "skipped": []
   },
   {
@@ -2335,8 +7353,14 @@
   {
    "date": "20260120",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "603089.SH",
+     "name": "正裕工业",
+     "ret_pct": 0.25
+    }
+   ],
    "skipped": []
   },
   {
@@ -2355,22 +7379,40 @@
   {
    "date": "20260122",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603698.SH",
+     "name": "航天工程",
+     "ret_pct": 3.31
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260123",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603878.SH",
+     "name": "武进不锈",
+     "ret_pct": 12.63
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260126",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000753.SZ",
+     "name": "漳州发展",
+     "ret_pct": -4.35
+    }
+   ],
    "skipped": []
   },
   {
@@ -2389,8 +7431,14 @@
   {
    "date": "20260128",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603122.SH",
+     "name": "合富中国",
+     "ret_pct": -0.75
+    }
+   ],
    "skipped": []
   },
   {
@@ -2422,14 +7470,20 @@
   {
    "date": "20260202",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "000998.SZ",
+     "name": "隆平高科",
+     "ret_pct": -2.4
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260203",
    "trade_ok": true,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "002428.SZ",
@@ -2442,15 +7496,27 @@
   {
    "date": "20260204",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002347.SZ",
+     "name": "泰尔股份",
+     "ret_pct": -0.41
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260205",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "000719.SZ",
+     "name": "中原传媒",
+     "ret_pct": -0.55
+    }
+   ],
    "skipped": []
   },
   {
@@ -2469,42 +7535,72 @@
   {
    "date": "20260209",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000016.SZ",
+     "name": "*ST康佳A",
+     "ret_pct": 10.35
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260210",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "003009.SZ",
+     "name": "中天火箭",
+     "ret_pct": -2.14
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260211",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "603790.SH",
+     "name": "雅运股份",
+     "ret_pct": 2.68
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260212",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600302.SH",
+     "name": "ST标准",
+     "ret_pct": -2.54
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260213",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "603682.SH",
+     "name": "锦和商管",
+     "ret_pct": 0.16
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260224",
    "trade_ok": true,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "000603.SZ",
@@ -2517,42 +7613,78 @@
   {
    "date": "20260225",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002451.SZ",
+     "name": "摩恩电气",
+     "ret_pct": 1.05
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260226",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603800.SH",
+     "name": "洪田股份",
+     "ret_pct": -4.01
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260227",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603690.SH",
+     "name": "至纯科技",
+     "ret_pct": -1.79
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260302",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
-   "skipped": []
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600868.SH",
+     "name": "梅雁吉祥",
+     "ret_pct": -1.32
+    }
+   ],
+   "skipped": [
+    {
+     "code": "600722.SH",
+     "name": "金牛化工",
+     "note": "开盘一字涨停"
+    }
+   ]
   },
   {
    "date": "20260303",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "000617.SZ",
+     "name": "中油资本",
+     "ret_pct": -4.08
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260304",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "603103.SH",
@@ -2565,43 +7697,79 @@
   {
    "date": "20260305",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603666.SH",
+     "name": "亿嘉和",
+     "ret_pct": -0.9
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260306",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600538.SH",
+     "name": "国发股份",
+     "ret_pct": -0.57
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260309",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "003042.SZ",
+     "name": "中农联合",
+     "ret_pct": -1.59
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260310",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002565.SZ",
+     "name": "顺灏股份",
+     "ret_pct": -0.31
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260311",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "600851.SH",
+     "name": "海欣股份",
+     "ret_pct": -1.43
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260312",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "600032.SH",
+     "name": "浙江新能",
+     "ret_pct": 2.34
+    }
+   ],
    "skipped": []
   },
   {
@@ -2620,7 +7788,7 @@
   {
    "date": "20260316",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "605060.SH",
@@ -2633,7 +7801,7 @@
   {
    "date": "20260317",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "603191.SH",
@@ -2646,7 +7814,7 @@
   {
    "date": "20260318",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "002843.SZ",
@@ -2659,14 +7827,20 @@
   {
    "date": "20260319",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002824.SZ",
+     "name": "和胜股份",
+     "ret_pct": -1.08
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260320",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "600498.SH",
@@ -2679,7 +7853,7 @@
   {
    "date": "20260323",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "002843.SZ",
@@ -2692,49 +7866,85 @@
   {
    "date": "20260324",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "600681.SH",
+     "name": "百川能源",
+     "ret_pct": 5.16
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260325",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002918.SZ",
+     "name": "蒙娜丽莎",
+     "ret_pct": 2.14
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260326",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600111.SH",
+     "name": "北方稀土",
+     "ret_pct": -4.51
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260327",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "600098.SH",
+     "name": "广州发展",
+     "ret_pct": -4.61
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260330",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603358.SH",
+     "name": "华达科技",
+     "ret_pct": 11.64
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260331",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600118.SH",
+     "name": "中国卫星",
+     "ret_pct": 2.23
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260401",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "002015.SZ",
@@ -2742,111 +7952,207 @@
      "ret_pct": 4.62
     }
    ],
-   "skipped": []
+   "skipped": [
+    {
+     "code": "000065.SZ",
+     "name": "北方国际",
+     "note": "开盘一字涨停"
+    }
+   ]
   },
   {
    "date": "20260402",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002861.SZ",
+     "name": "瀛通通讯",
+     "ret_pct": 1.41
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260403",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002840.SZ",
+     "name": "华统股份",
+     "ret_pct": 1.46
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260407",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002036.SZ",
+     "name": "联创电子",
+     "ret_pct": 3.17
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260408",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002820.SZ",
+     "name": "桂发祥",
+     "ret_pct": 0.09
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260409",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600850.SH",
+     "name": "电科数字",
+     "ret_pct": -1.32
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260410",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603269.SH",
+     "name": "海鸥股份",
+     "ret_pct": 0.32
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260413",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600509.SH",
+     "name": "天富能源",
+     "ret_pct": -0.35
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260414",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000862.SZ",
+     "name": "银星能源",
+     "ret_pct": 0.37
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260415",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002548.SZ",
+     "name": "金新农",
+     "ret_pct": -2.23
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260416",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002867.SZ",
+     "name": "周大生",
+     "ret_pct": -4.25
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260417",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600108.SH",
+     "name": "亚盛集团",
+     "ret_pct": -0.76
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260420",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "601218.SH",
+     "name": "吉鑫科技",
+     "ret_pct": 1.51
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260421",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603393.SH",
+     "name": "新天然气",
+     "ret_pct": -0.34
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260422",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "003006.SZ",
+     "name": "百亚股份",
+     "ret_pct": -1.2
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260423",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "601330.SH",
+     "name": "绿色动力",
+     "ret_pct": 2.88
+    }
+   ],
    "skipped": []
   },
   {
@@ -2878,8 +8184,14 @@
   {
    "date": "20260428",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002923.SZ",
+     "name": "润都股份",
+     "ret_pct": 0.72
+    }
+   ],
    "skipped": []
   },
   {
@@ -2898,43 +8210,79 @@
   {
    "date": "20260430",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000048.SZ",
+     "name": "京基智农",
+     "ret_pct": 1.62
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260506",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002568.SZ",
+     "name": "百润股份",
+     "ret_pct": -1.52
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260507",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603122.SH",
+     "name": "合富中国",
+     "ret_pct": 1.06
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260508",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002189.SZ",
+     "name": "中光学",
+     "ret_pct": 5.9
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260511",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "601868.SH",
+     "name": "中国能建",
+     "ret_pct": 0.52
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260512",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600721.SH",
+     "name": "百花医药",
+     "ret_pct": -1.39
+    }
+   ],
    "skipped": []
   },
   {
@@ -2953,8 +8301,14 @@
   {
    "date": "20260514",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000892.SZ",
+     "name": "ST欢瑞",
+     "ret_pct": -5.04
+    }
+   ],
    "skipped": []
   },
   {
@@ -2986,21 +8340,33 @@
   {
    "date": "20260519",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002590.SZ",
+     "name": "万安科技",
+     "ret_pct": 0.2
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260520",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603313.SH",
+     "name": "梦百合",
+     "ret_pct": -3.05
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260521",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "603788.SH",
@@ -3013,7 +8379,7 @@
   {
    "date": "20260522",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "600736.SH",
@@ -3026,28 +8392,46 @@
   {
    "date": "20260525",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000020.SZ",
+     "name": "深华发Ａ",
+     "ret_pct": -3.26
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260526",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "000969.SZ",
+     "name": "安泰科技",
+     "ret_pct": -0.86
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260527",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "003028.SZ",
+     "name": "振邦智能",
+     "ret_pct": -6.97
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260528",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "603399.SH",
@@ -3060,14 +8444,20 @@
   {
    "date": "20260529",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603619.SH",
+     "name": "中曼石油",
+     "ret_pct": 0.87
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260601",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "603278.SH",
@@ -3080,161 +8470,293 @@
   {
    "date": "20260602",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002981.SZ",
+     "name": "朝阳科技",
+     "ret_pct": -0.36
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260603",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600331.SH",
+     "name": "宏达股份",
+     "ret_pct": -0.64
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260604",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603318.SH",
+     "name": "水发燃气",
+     "ret_pct": -2.57
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260605",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "601231.SH",
+     "name": "环旭电子",
+     "ret_pct": -12.13
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260608",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "003043.SZ",
+     "name": "华亚智能",
+     "ret_pct": 0.55
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260609",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "605128.SH",
+     "name": "上海沿浦",
+     "ret_pct": 3.39
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260610",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000973.SZ",
+     "name": "佛塑科技",
+     "ret_pct": -2.31
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260611",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600610.SH",
+     "name": "中毅达",
+     "ret_pct": 1.66
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260612",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603185.SH",
+     "name": "弘元绿能",
+     "ret_pct": -1.57
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260615",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000661.SZ",
+     "name": "长春高新",
+     "ret_pct": 0.01
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260616",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "605167.SH",
+     "name": "利柏特",
+     "ret_pct": -2.86
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260617",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603121.SH",
+     "name": "华培动力",
+     "ret_pct": -2.16
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260618",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600791.SH",
+     "name": "京能置业",
+     "ret_pct": -3.91
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260622",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002316.SZ",
+     "name": "亚联发展",
+     "ret_pct": 0.81
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260623",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603567.SH",
+     "name": "珍宝岛",
+     "ret_pct": -2.1
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260624",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "603339.SH",
+     "name": "四方科技",
+     "ret_pct": 4.47
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260625",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000688.SZ",
+     "name": "国城矿业",
+     "ret_pct": -5.6
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260626",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "601901.SH",
+     "name": "方正证券",
+     "ret_pct": -2.94
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260629",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "600198.SH",
+     "name": "大唐电信",
+     "ret_pct": -5.81
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260630",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "603903.SH",
+     "name": "中持股份",
+     "ret_pct": 2.87
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260701",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600714.SH",
+     "name": "金瑞矿业",
+     "ret_pct": -4.86
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260702",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002150.SZ",
+     "name": "正泰电源",
+     "ret_pct": 3.07
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260703",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "601208.SH",
@@ -3247,21 +8769,33 @@
   {
    "date": "20260706",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "603087.SH",
+     "name": "甘李药业",
+     "ret_pct": 8.48
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260707",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002126.SZ",
+     "name": "银轮股份",
+     "ret_pct": -3.39
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260708",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "600500.SH",
@@ -3274,7 +8808,7 @@
   {
    "date": "20260709",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "002842.SZ",
@@ -3287,14 +8821,20 @@
   {
    "date": "20260710",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600487.SH",
+     "name": "亨通光电",
+     "ret_pct": -7.17
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260713",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "600961.SH",
@@ -3307,70 +8847,124 @@
   {
    "date": "20260714",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002603.SZ",
+     "name": "以岭药业",
+     "ret_pct": 2.59
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260715",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "001211.SZ",
+     "name": "双枪科技",
+     "ret_pct": 0.66
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260716",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600505.SH",
+     "name": "西昌电力",
+     "ret_pct": -0.75
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260717",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002466.SZ",
+     "name": "天齐锂业",
+     "ret_pct": -5.13
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260720",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "605179.SH",
+     "name": "一鸣食品",
+     "ret_pct": 4.06
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260721",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600930.SH",
+     "name": "华电新能",
+     "ret_pct": -2.39
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260722",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600869.SH",
+     "name": "远东股份",
+     "ret_pct": -2.05
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260723",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "601975.SH",
+     "name": "招商南油",
+     "ret_pct": 1.57
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260724",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000519.SZ",
+     "name": "中兵红箭",
+     "ret_pct": -0.96
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260727",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "600488.SH",
@@ -3383,92 +8977,170 @@
   {
    "date": "20260728",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002324.SZ",
+     "name": "普利特",
+     "ret_pct": 1.29
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260729",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002657.SZ",
+     "name": "中科金财",
+     "ret_pct": 2.32
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260730",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603290.SH",
+     "name": "斯达半导",
+     "ret_pct": 2.36
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260731",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603859.SH",
+     "name": "能科科技",
+     "ret_pct": 1.94
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260803",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "605088.SH",
+     "name": "冠盛股份",
+     "ret_pct": 5.81
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260804",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "001400.SZ",
+     "name": "江顺科技",
+     "ret_pct": 0.1
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260805",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600641.SH",
+     "name": "先导基电",
+     "ret_pct": 6.83
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260806",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002077.SZ",
+     "name": "大港股份",
+     "ret_pct": 4.22
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260807",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603262.SH",
+     "name": "技源集团",
+     "ret_pct": -1.64
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260810",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "001206.SZ",
+     "name": "依依股份",
+     "ret_pct": 4.85
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260811",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002047.SZ",
+     "name": "宝鹰股份",
+     "ret_pct": 14.21
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260812",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "000661.SZ",
+     "name": "长春高新",
+     "ret_pct": -1.0
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260813",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002803.SZ",
+     "name": "吉宏股份",
+     "ret_pct": 0.56
+    }
+   ],
    "skipped": []
   },
   {
@@ -3487,15 +9159,27 @@
   {
    "date": "20260817",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002190.SZ",
+     "name": "成飞集成",
+     "ret_pct": 0.5
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260818",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600418.SH",
+     "name": "江淮汽车",
+     "ret_pct": -3.79
+    }
+   ],
    "skipped": []
   },
   {
@@ -3527,8 +9211,14 @@
   {
    "date": "20260821",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002427.SZ",
+     "name": "尤夫股份",
+     "ret_pct": -0.97
+    }
+   ],
    "skipped": []
   },
   {
@@ -3547,43 +9237,79 @@
   {
    "date": "20260825",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002949.SZ",
+     "name": "华阳国际",
+     "ret_pct": 10.24
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260826",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603988.SH",
+     "name": "中电电机",
+     "ret_pct": -0.1
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260827",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "601388.SH",
+     "name": "怡球资源",
+     "ret_pct": 0.46
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260828",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600389.SH",
+     "name": "江山股份",
+     "ret_pct": 2.39
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260831",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002190.SZ",
+     "name": "成飞集成",
+     "ret_pct": 0.33
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260901",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "601058.SH",
+     "name": "赛轮轮胎",
+     "ret_pct": 1.94
+    }
+   ],
    "skipped": []
   },
   {
@@ -3615,36 +9341,66 @@
   {
    "date": "20260904",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "605299.SH",
+     "name": "舒华体育",
+     "ret_pct": -2.24
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260907",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002157.SZ",
+     "name": "正邦科技",
+     "ret_pct": 1.15
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260908",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603256.SH",
+     "name": "宏和科技",
+     "ret_pct": 4.53
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260909",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603127.SH",
+     "name": "昭衍新药",
+     "ret_pct": 0.83
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260910",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600744.SH",
+     "name": "华银电力",
+     "ret_pct": 13.54
+    }
+   ],
    "skipped": []
   },
   {
@@ -3663,7 +9419,7 @@
   {
    "date": "20260914",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "603113.SH",
@@ -3676,50 +9432,92 @@
   {
    "date": "20260915",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002268.SZ",
+     "name": "电科网安",
+     "ret_pct": -3.86
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260916",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002439.SZ",
+     "name": "启明星辰",
+     "ret_pct": -2.3
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260917",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600363.SH",
+     "name": "ST联光",
+     "ret_pct": 0.16
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260918",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "600516.SH",
+     "name": "方大炭素",
+     "ret_pct": 2.48
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260921",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600363.SH",
+     "name": "ST联光",
+     "ret_pct": 0.34
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260922",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000931.SZ",
+     "name": "中关村",
+     "ret_pct": 0.55
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260923",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "600679.SH",
+     "name": "上海凤凰",
+     "ret_pct": -1.75
+    }
+   ],
    "skipped": []
   },
   {
@@ -3738,14 +9536,20 @@
   {
    "date": "20260928",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "605366.SH",
+     "name": "宏柏新材",
+     "ret_pct": 4.38
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20260929",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "002201.SZ",
@@ -3758,35 +9562,59 @@
   {
    "date": "20260930",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600547.SH",
+     "name": "山东黄金",
+     "ret_pct": -0.47
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261008",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002833.SZ",
+     "name": "弘亚数控",
+     "ret_pct": 0.37
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261009",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002030.SZ",
+     "name": "达安基因",
+     "ret_pct": 0.58
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261012",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002104.SZ",
+     "name": "恒宝股份",
+     "ret_pct": -3.11
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261013",
    "trade_ok": false,
-   "alloc": 0.4,
+   "alloc": 1.0,
    "fills": [
     {
      "code": "603328.SH",
@@ -3799,155 +9627,287 @@
   {
    "date": "20261014",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603950.SH",
+     "name": "长源东谷",
+     "ret_pct": -2.62
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261015",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "600633.SH",
+     "name": "浙数文化",
+     "ret_pct": 1.31
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261016",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600382.SH",
+     "name": "广东明珠",
+     "ret_pct": -14.28
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261019",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000893.SZ",
+     "name": "亚钾国际",
+     "ret_pct": -1.11
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261020",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600498.SH",
+     "name": "烽火通信",
+     "ret_pct": 3.26
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261021",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002396.SZ",
+     "name": "星网锐捷",
+     "ret_pct": -1.1
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261022",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002201.SZ",
+     "name": "九鼎新材",
+     "ret_pct": 2.05
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261023",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "000528.SZ",
+     "name": "柳工",
+     "ret_pct": 5.73
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261026",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002169.SZ",
+     "name": "智光电气",
+     "ret_pct": -1.06
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261027",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603011.SH",
+     "name": "合锻智能",
+     "ret_pct": -7.28
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261028",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002379.SZ",
+     "name": "宏桥控股",
+     "ret_pct": -2.88
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261029",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603269.SH",
+     "name": "海鸥股份",
+     "ret_pct": -8.27
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261030",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000020.SZ",
+     "name": "深华发Ａ",
+     "ret_pct": 1.56
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261102",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "001210.SZ",
+     "name": "金房能源",
+     "ret_pct": 1.32
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261103",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "605162.SH",
+     "name": "新中港",
+     "ret_pct": -1.1
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261104",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000725.SZ",
+     "name": "京东方Ａ",
+     "ret_pct": 3.09
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261105",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603011.SH",
+     "name": "合锻智能",
+     "ret_pct": -0.93
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261106",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600478.SH",
+     "name": "科力远",
+     "ret_pct": 2.73
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261109",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000713.SZ",
+     "name": "国投丰乐",
+     "ret_pct": -0.28
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261110",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600758.SH",
+     "name": "辽宁能源",
+     "ret_pct": -0.41
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261111",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002279.SZ",
+     "name": "久其软件",
+     "ret_pct": -0.59
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261112",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002066.SZ",
+     "name": "瑞泰科技",
+     "ret_pct": -1.58
+    }
+   ],
    "skipped": []
   },
   {
@@ -3966,160 +9926,292 @@
   {
    "date": "20261116",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "000034.SZ",
+     "name": "神州数码",
+     "ret_pct": -0.33
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261117",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603683.SH",
+     "name": "晶华新材",
+     "ret_pct": -5.91
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261118",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "605196.SH",
+     "name": "华通线缆",
+     "ret_pct": -1.2
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261119",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600360.SH",
+     "name": "华微电子",
+     "ret_pct": -1.81
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261120",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002348.SZ",
+     "name": "高乐股份",
+     "ret_pct": 4.72
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261123",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002443.SZ",
+     "name": "金洲管道",
+     "ret_pct": 6.22
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261124",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002066.SZ",
+     "name": "瑞泰科技",
+     "ret_pct": -5.0
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261125",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600698.SH",
+     "name": "湖南天雁",
+     "ret_pct": -2.47
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261126",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600510.SH",
+     "name": "黑牡丹",
+     "ret_pct": -1.0
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261127",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "003004.SZ",
+     "name": "声迅股份",
+     "ret_pct": 5.83
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261130",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603616.SH",
+     "name": "韩建河山",
+     "ret_pct": 2.58
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261201",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "601811.SH",
+     "name": "新华文轩",
+     "ret_pct": -2.97
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261202",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "603036.SH",
+     "name": "如通股份",
+     "ret_pct": 0.61
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261203",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600671.SH",
+     "name": "天目药业",
+     "ret_pct": 1.09
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261204",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "000863.SZ",
+     "name": "三湘印象",
+     "ret_pct": -3.46
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261207",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.6,
+   "fills": [
+    {
+     "code": "002011.SZ",
+     "name": "盾安环境",
+     "ret_pct": 2.47
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261208",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "600732.SH",
+     "name": "爱旭股份",
+     "ret_pct": -0.46
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261209",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002695.SZ",
+     "name": "煌上煌",
+     "ret_pct": -3.49
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261210",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002765.SZ",
+     "name": "蓝黛科技",
+     "ret_pct": -3.21
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261211",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "002300.SZ",
+     "name": "太阳电缆",
+     "ret_pct": 1.84
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261214",
    "trade_ok": false,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603258.SH",
+     "name": "电魂网络",
+     "ret_pct": -4.06
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261215",
    "trade_ok": true,
-   "alloc": null,
-   "fills": [],
+   "alloc": 0.15,
+   "fills": [
+    {
+     "code": "603706.SH",
+     "name": "东方环宇",
+     "ret_pct": 1.92
+    }
+   ],
    "skipped": []
   },
   {
    "date": "20261216",
-   "trade_ok": null,
+   "trade_ok": true,
    "alloc": null,
    "fills": [],
    "skipped": []
@@ -4128,47 +10220,47 @@
  "monthly": [
   {
    "month": "202512",
-   "ret_pct": 0.25
+   "ret_pct": -1.42
   },
   {
    "month": "202601",
-   "ret_pct": 11.49
+   "ret_pct": 12.76
   },
   {
    "month": "202602",
-   "ret_pct": 5.41
+   "ret_pct": 11.61
   },
   {
    "month": "202603",
-   "ret_pct": -3.49
+   "ret_pct": -4.56
   },
   {
    "month": "202604",
-   "ret_pct": 2.01
+   "ret_pct": 3.54
   },
   {
    "month": "202605",
-   "ret_pct": 24.6
+   "ret_pct": 22.18
   },
   {
    "month": "202606",
-   "ret_pct": 1.24
+   "ret_pct": -7.82
   },
   {
    "month": "202607",
-   "ret_pct": 2.34
+   "ret_pct": 11.32
   },
   {
    "month": "202608",
-   "ret_pct": 8.7
+   "ret_pct": 20.26
   },
   {
    "month": "202609",
-   "ret_pct": -3.73
+   "ret_pct": -0.3
   },
   {
    "month": "202610",
-   "ret_pct": 5.48
+   "ret_pct": 12.77
   },
   {
    "month": "202611",
@@ -4176,10 +10268,10 @@
   },
   {
    "month": "202612",
-   "ret_pct": 0.07
+   "ret_pct": 0.36
   }
  ],
  "perf": {
-  "同期市场等权基准%": -11.09
+  "同期市场等权基准%": -11.92
  }
 }
