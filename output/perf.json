@@ -617,20 +617,6 @@
    "src": "replay"
   },
   {
-   "signal_date": "2026-12-14",
-   "buy_date": "2026-12-15",
-   "sell_date": "2026-12-16",
-   "code": "603706.SH",
-   "name": "东方环宇",
-   "buy_px": 18.82,
-   "sell_px": 19.2,
-   "ret_pct": 2.02,
-   "state": "已结算",
-   "sys_state": "void",
-   "sys_pos": 0.0,
-   "traded": false
-  },
-  {
    "signal_date": "2026-12-15",
    "buy_date": "2026-12-16",
    "sell_date": "2026-12-17",
@@ -654,9 +640,9 @@
    "sell_px": null,
    "ret_pct": null,
    "state": "待买入",
-   "sys_state": null,
+   "sys_state": "planned",
    "sys_pos": 40.0,
-   "traded": null
+   "traded": false
   }
  ]
 }

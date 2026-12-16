@@ -1,7 +1,7 @@
 {
- "update_time": "2026-12-16 17:49:04",
+ "update_time": "2026-12-16 18:27:13",
  "signal_date": "2026-12-16",
- "config_fp": "317dce134f12",
+ "config_fp": "0a93137e5cfe",
  "plan": {
   "buy_date": "2026-12-17",
   "buy_point": "开盘集合竞价(09:15-09:25挂单, 09:25成交)",
@@ -348,9 +348,9 @@
   }
  },
  "perf": {
-  "rule": "T+1 开盘满仓买入 → T+2 开盘卖出",
-  "compound_pct": 108.61,
-  "n": 45,
+  "rule": "T+1 开盘买入 → T+2 收盘卖出（项目规则）",
+  "compound_pct": 104.48,
+  "n": 44,
   "recent": [
    {
     "signal_date": "2026-12-16",
@@ -362,9 +362,9 @@
     "sell_px": null,
     "ret_pct": null,
     "state": "待买入",
-    "sys_state": null,
+    "sys_state": "planned",
     "sys_pos": 40.0,
-    "traded": null
+    "traded": false
    },
    {
     "signal_date": "2026-12-15",
@@ -378,20 +378,6 @@
     "state": "待结算",
     "sys_state": "void",
     "sys_pos": 60.0,
-    "traded": false
-   },
-   {
-    "signal_date": "2026-12-14",
-    "buy_date": "2026-12-15",
-    "sell_date": "2026-12-16",
-    "code": "603706.SH",
-    "name": "东方环宇",
-    "buy_px": 18.82,
-    "sell_px": 19.2,
-    "ret_pct": 2.02,
-    "state": "已结算",
-    "sys_state": "void",
-    "sys_pos": 0.0,
     "traded": false
    },
    {
@@ -631,17 +617,31 @@
     "sys_state": "closed",
     "sys_pos": 40.0,
     "src": "replay"
+   },
+   {
+    "signal_date": "2026-07-01",
+    "buy_date": "2026-07-02",
+    "sell_date": "2026-07-03",
+    "code": "002585.SZ",
+    "name": "双星新材",
+    "buy_px": 11.6,
+    "sell_px": 11.04,
+    "ret_pct": -4.92,
+    "state": "已结算",
+    "sys_state": "closed",
+    "sys_pos": 40.0,
+    "src": "replay"
    }
   ],
   "months": [
    {
     "month": "2026-12",
-    "n": 2,
-    "n_all": 4,
-    "avg": 3.39,
+    "n": 1,
+    "n_all": 3,
+    "avg": 4.77,
     "win": 100.0,
-    "sum": 6.79,
-    "comp": 6.89,
+    "sum": 4.77,
+    "comp": 4.77,
     "items": [
      {
       "signal_date": "2026-12-16",
@@ -660,15 +660,6 @@
       "sell_px": null,
       "ret_pct": null,
       "state": "待结算"
-     },
-     {
-      "signal_date": "2026-12-14",
-      "code": "603706.SH",
-      "name": "东方环宇",
-      "buy_px": 18.82,
-      "sell_px": 19.2,
-      "ret_pct": 2.02,
-      "state": "已结算"
      },
      {
       "signal_date": "2026-12-04",
