@@ -2455,7 +2455,7 @@ def main():
     elif regime_info.get("reenter_frac") is not None:
         regime_tag = f"超限复参与({regime_info['reenter_frac']:.0%})"
     else:
-        regime_tag = "触发空仓"
+        regime_tag = "风控中(降仓参与)"   # 【第三百一十六轮: 每天一只没有空仓日 —— 原写法"触发空仓"是311轮口径的遗留】
     line = (f"- {datetime.now(TZ_CN).strftime('%Y-%m-%d %H:%M')} 自动运行: 信号日 {_fmt(signal_date)}, "
             f"候选 {len(verified)} 只, {regime_tag}, "
             f"耗时 {time.time()-t0:.0f}s\n")
