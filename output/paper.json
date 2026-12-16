@@ -2,7 +2,7 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-16 11:36:05",
+  "updated": "2026-12-16 15:32:31",
   "n": 32
  },
  "records": [
@@ -886,26 +886,26 @@
      "score": 0.896
     }
    ],
-   "state": "planned",
+   "state": "void",
    "recorded_at": "2026-12-15 16:25:23",
    "buy_px": null,
    "sell_px": null,
-   "gap_pct": null,
+   "gap_pct": -0.763,
    "ret_gross_pct": null,
    "ret_net_pct": null,
    "weighted_pct": null,
    "exec": null,
-   "note": ""
+   "note": "风控未触发(缺口 -0.76% 未达 None%), 按规则空仓"
   }
  ],
  "stats": {
   "n_signal": 32,
   "n_closed": 1,
   "n_holding": 0,
-  "n_planned": 1,
-  "n_void": 30,
+  "n_planned": 0,
+  "n_void": 31,
   "void_reasons": {
-   "风控未触发": 29,
+   "风控未触发": 30,
    "信号日决策为不买": 1
   },
   "win_pct": 100.0,
