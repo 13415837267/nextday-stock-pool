@@ -424,6 +424,8 @@ selection:
     - {min: 41, mode: dip}
     - {min: 21, mode: momentum}
     - {min: 0,  mode: oversold}
+  prefer_mom5_shallow: true   # 【第三百一十七轮: 浅池日(池深<21) top5 内 5日动量<=-3% 优先 —— 特征分析日度IC mom5=-0.060 全史最稳之一; 待实跑确认】
+  prefer_mom5_th: -3.0
   # 历史"层层顺延"口径(第七十八~七十九轮, 默认关闭)留档于 README/CHANGELOG:
   # fallbacks 列表放开 + fallback_slot: false 即恢复"主力出票后仍用备用池顺延"。
   # ---- 通用 ----

@@ -873,6 +873,7 @@ def _select_one(
             "turnover_rate": round(float(r["turnover_rate"]), 2),
             "vol_ratio": round(float(r["vol_ratio"]), 2),
             "mom20": round(float(r["mom20"]), 1),
+            "mom5": (round(float(r["mom5"]), 2) if ("mom5" in r.index and pd.notna(r["mom5"])) else None),
             "score": round(float(r["score"]), 3),
             "_top2": _top2,
             "reasons": "、".join(reasons),
@@ -916,6 +917,21 @@ def select_stocks(
     # 于是: >=41 用主池(dip), 21~41 用 momentum, <21 用 oversold。
     # 切换只换"选哪只", 不取消任何一天 —— 当天若该池无票, 回退到主池/其它池, 保证有票。
     sw_tiers = sel_cfg.get("pool_switch_tiers") or []
+    # ---- 第三百一十七轮: 浅池日的 5 日动量条件(特征分析 → 复合因子的第一步) ----
+    #   全史 10.6 万条候选的日度横截面 IC: clv -0.067 / limit_up -0.064 / mom5 -0.060 ...
+    #   在"选中池 top5"里逐条验证: 浅池日( dip 池深<21 )的第 1 名若 mom5 > -3%(近 5 日没有
+    #   继续下跌), 换成 top5 里第一只 mom5 <= -3% 的; 若都没有则保留原第 1 名。
+    #   候选层模拟: 年均 38.0→41.7%(dd -31.9→-26.3), 1500 日 51.2→56.6% —— 待实跑确认。
+    _pref = bool(sel_cfg.get("prefer_mom5_shallow"))
+    _pref_th = float(sel_cfg.get("prefer_mom5_th", -3.0))
+
+    def _pref_reorder(pl: list[dict]) -> list[dict]:
+        for i, p in enumerate(pl):
+            mv = p.get("mom5")
+            if mv is not None and float(mv) <= _pref_th:
+                return ([p] + pl[:i] + pl[i + 1:]) if i else pl
+        return pl
+
     if sw_tiers and sel_cfg.get("mode") == "dip":
         _pn = int(stats.get("scored") or 0)
         _target = None
@@ -924,14 +940,17 @@ def select_stocks(
                 _target = str(_t.get("mode") or "dip")
                 break
         if _target and _target != "dip":
+            _shallow = bool(_pref and _pn < 21)
             for _m in (_target, "dip", "momentum", "oversold", "pullback"):
                 if _m == "dip":
                     _sub = cfg
                 else:
                     _sub = {**cfg, "selection": {**sel_cfg, "mode": _m, "fallbacks": [],
                                                  "pool_switch_tiers": []}}
-                _p2, _s2 = _select_one(date, day_df, _sub, names, 1, name_filter)
+                _p2, _s2 = _select_one(date, day_df, _sub, names, (5 if _shallow else 1), name_filter)
                 if _p2:
+                    if _shallow:
+                        _p2 = _pref_reorder(_p2)[:1]
                     for p in _p2:
                         p["pool"] = "main"
                     picks = _p2
