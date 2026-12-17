@@ -2,8 +2,8 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-17 14:22:26",
-  "n": 33
+  "updated": "2026-12-17 20:15:50",
+  "n": 34
  },
  "records": [
   {
@@ -923,8 +923,45 @@
      "score": 1.199
     }
    ],
-   "state": "planned",
+   "state": "void",
    "recorded_at": "2026-12-16 21:23:35",
+   "buy_px": null,
+   "sell_px": null,
+   "gap_pct": -1.494,
+   "ret_gross_pct": null,
+   "ret_net_pct": null,
+   "weighted_pct": null,
+   "exec": null,
+   "note": "风控未触发(缺口 -1.49% 未达 None%), 按规则空仓"
+  },
+  {
+   "signal_date": "20261217",
+   "buy_date": "20261218",
+   "sell_date": "20261221",
+   "code": "603629.SH",
+   "name": "利通电子",
+   "rank": 1,
+   "score": 0.0,
+   "strategy": "oversold",
+   "regime_ok": false,
+   "allow_buy": true,
+   "plan_pos_pct": 5.0,
+   "floor_pct": null,
+   "condition": "风控中(连续第10日): 按100%仓位参与, 开盘价直接买入(不设缺口门槛); 最终仓位 5%(池深分档×0.05)",
+   "fallbacks": [
+    {
+     "code": "600860.SH",
+     "name": "京城股份",
+     "score": 1.004
+    },
+    {
+     "code": "002026.SZ",
+     "name": "山东威达",
+     "score": 1.564
+    }
+   ],
+   "state": "planned",
+   "recorded_at": "2026-12-17 20:15:49",
    "buy_px": null,
    "sell_px": null,
    "gap_pct": null,
@@ -936,13 +973,13 @@
   }
  ],
  "stats": {
-  "n_signal": 33,
+  "n_signal": 34,
   "n_closed": 1,
   "n_holding": 0,
   "n_planned": 1,
-  "n_void": 31,
+  "n_void": 32,
   "void_reasons": {
-   "风控未触发": 30,
+   "风控未触发": 31,
    "信号日决策为不买": 1
   },
   "win_pct": 100.0,
