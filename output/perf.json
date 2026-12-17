@@ -11,7 +11,7 @@
    "ret_pct": -0.6,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -39,7 +39,7 @@
    "ret_pct": 1.52,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -179,7 +179,7 @@
    "ret_pct": 3.31,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -193,7 +193,7 @@
    "ret_pct": 12.63,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -235,7 +235,7 @@
    "ret_pct": -0.75,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -347,7 +347,7 @@
    "ret_pct": 10.35,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -389,7 +389,7 @@
    "ret_pct": -2.54,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -459,7 +459,7 @@
    "ret_pct": -1.79,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -529,7 +529,7 @@
    "ret_pct": -0.57,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -543,7 +543,7 @@
    "ret_pct": -1.59,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -557,7 +557,7 @@
    "ret_pct": -0.31,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -823,7 +823,7 @@
    "ret_pct": 3.17,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -893,7 +893,7 @@
    "ret_pct": 0.37,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -949,7 +949,7 @@
    "ret_pct": -36.46,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -963,7 +963,7 @@
    "ret_pct": -0.34,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -991,7 +991,7 @@
    "ret_pct": -1.34,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1033,7 +1033,7 @@
    "ret_pct": -1.87,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1131,7 +1131,7 @@
    "ret_pct": -2.7,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1159,7 +1159,7 @@
    "ret_pct": -5.04,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1215,7 +1215,7 @@
    "ret_pct": -2.65,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1313,7 +1313,7 @@
    "ret_pct": 0.87,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1355,7 +1355,7 @@
    "ret_pct": -0.64,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1369,7 +1369,7 @@
    "ret_pct": -0.58,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1411,7 +1411,7 @@
    "ret_pct": 3.39,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1439,7 +1439,7 @@
    "ret_pct": 2.57,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1453,7 +1453,7 @@
    "ret_pct": -1.57,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1467,7 +1467,7 @@
    "ret_pct": -1.77,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1509,7 +1509,7 @@
    "ret_pct": -3.91,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1523,7 +1523,7 @@
    "ret_pct": 0.81,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1565,7 +1565,7 @@
    "ret_pct": -5.6,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1635,7 +1635,7 @@
    "ret_pct": -0.63,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1789,7 +1789,7 @@
    "ret_pct": -5.13,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1929,7 +1929,7 @@
    "ret_pct": 1.94,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -1999,7 +1999,7 @@
    "ret_pct": -1.64,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -2181,7 +2181,7 @@
    "ret_pct": -3.7,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -2335,7 +2335,7 @@
    "ret_pct": 13.54,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -2615,7 +2615,7 @@
    "ret_pct": -14.28,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -2629,7 +2629,7 @@
    "ret_pct": -1.11,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -2727,7 +2727,7 @@
    "ret_pct": -2.88,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -2755,7 +2755,7 @@
    "ret_pct": 1.56,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -2797,7 +2797,7 @@
    "ret_pct": 3.09,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -2923,7 +2923,7 @@
    "ret_pct": -5.91,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -2937,7 +2937,7 @@
    "ret_pct": -1.2,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -2965,7 +2965,7 @@
    "ret_pct": 4.72,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -3105,7 +3105,7 @@
    "ret_pct": -3.46,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -3133,7 +3133,7 @@
    "ret_pct": -0.46,
    "state": "已结算",
    "sys_state": "closed",
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "src": "replay"
   },
   {
@@ -3247,7 +3247,7 @@
    "ret_pct": null,
    "state": "待买入",
    "sys_state": null,
-   "sys_pos": 5.0,
+   "sys_pos": 2.0,
    "traded": null
   }
  ]
