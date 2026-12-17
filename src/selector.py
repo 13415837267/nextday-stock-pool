@@ -117,6 +117,7 @@ def build_indicators(panel: pd.DataFrame) -> pd.DataFrame:
     panel["vol_ratio"] = panel["vol"] / panel["vol_ma5_prev"]
     put("mom3", ca.transform(lambda s: s.pct_change(3)) * 100)
     put("mom5", ca.transform(lambda s: s.pct_change(5)) * 100)   # 第二百九十九轮: 5日动量(优先条件用)
+    put("vol20", g["pct"].transform(lambda s: s.rolling(20).std()))   # 第三百一十九轮: 20日收益波动率(优先条件用)
     put("mom20", ca.transform(lambda s: s.pct_change(20)) * 100)
     put("mom60", ca.transform(lambda s: s.pct_change(60)) * 100)   # 中期动量(第一百五十四轮)
     panel["bias20"] = (panel["close_adj"] / panel["ma20"] - 1) * 100
@@ -874,6 +875,7 @@ def _select_one(
             "vol_ratio": round(float(r["vol_ratio"]), 2),
             "mom20": round(float(r["mom20"]), 1),
             "mom5": (round(float(r["mom5"]), 2) if ("mom5" in r.index and pd.notna(r["mom5"])) else None),
+            "vol20": (round(float(r["vol20"]), 2) if ("vol20" in r.index and pd.notna(r["vol20"])) else None),
             "score": round(float(r["score"]), 3),
             "_top2": _top2,
             "reasons": "、".join(reasons),
@@ -932,6 +934,20 @@ def select_stocks(
                 return ([p] + pl[:i] + pl[i + 1:]) if i else pl
         return pl
 
+    # ---- 第三百一十九轮: 21-41 池的波动率条件(新造的 17 个特征里 IC 最稳的一族) ----
+    #   日度横截面 IC: ma5_dev -0.056 / up_shadow +0.055 / body -0.044 / vol10 -0.029;
+    #   在 21-41 池 top5 内按 vol20 分档: 高波动档更优(A/B 同向), 规则:
+    #   top5 内优先取第一只 20日波动率 >= 2.5% 的。
+    _vp = bool(sel_cfg.get("prefer_vol20_mom21"))
+    _vp_th = float(sel_cfg.get("prefer_vol20_th", 2.5))
+
+    def _vol_reorder(pl: list[dict]) -> list[dict]:
+        for i, p in enumerate(pl):
+            vv = p.get("vol20")
+            if vv is not None and float(vv) >= _vp_th:
+                return ([p] + pl[:i] + pl[i + 1:]) if i else pl
+        return pl
+
     if sw_tiers and sel_cfg.get("mode") == "dip":
         _pn = int(stats.get("scored") or 0)
         _target = None
@@ -941,16 +957,22 @@ def select_stocks(
                 break
         if _target and _target != "dip":
             _shallow = bool(_pref and _pn < 21)
+            _mom21 = bool(_vp and 21 <= _pn < 41 and _target == "momentum")
+            _top5 = bool(_shallow or _mom21)
             for _m in (_target, "dip", "momentum", "oversold", "pullback"):
                 if _m == "dip":
                     _sub = cfg
                 else:
                     _sub = {**cfg, "selection": {**sel_cfg, "mode": _m, "fallbacks": [],
                                                  "pool_switch_tiers": []}}
-                _p2, _s2 = _select_one(date, day_df, _sub, names, (5 if _shallow else 1), name_filter)
+                _p2, _s2 = _select_one(date, day_df, _sub, names, (5 if _top5 else 1), name_filter)
                 if _p2:
                     if _shallow:
                         _p2 = _pref_reorder(_p2)[:1]
+                    elif _mom21 and _m == "momentum":
+                        _p2 = _vol_reorder(_p2)[:1]
+                    elif _top5:
+                        _p2 = _p2[:1]
                     for p in _p2:
                         p["pool"] = "main"
                     picks = _p2
