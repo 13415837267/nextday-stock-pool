@@ -1,31 +1,31 @@
 {
- "update_time": "2026-12-17 14:12:24",
- "signal_date": "2026-12-16",
- "config_fp": "83b669f848b8",
+ "update_time": "2026-12-17 20:06:29",
+ "signal_date": "2026-12-17",
+ "config_fp": "f8188a40d7bc",
  "plan": {
-  "buy_date": "2026-12-17",
+  "buy_date": "2026-12-18",
   "buy_point": "开盘集合竞价(09:15-09:25挂单, 09:25成交)",
-  "sell_date": "2026-12-18",
+  "sell_date": "2026-12-21",
   "sell_point": "T+2 开盘集合竞价卖出；若开盘跌停，改为当日收盘卖出",
   "position": "若开仓: 买入评分第1名 1 只, 最高 100% 总资产仓位; 平日不设缺口门槛, T+1 开盘价直接成交(仅停牌/一字涨停买不到); 池深分档: 当日达标票 ≥41只→100%/≥21只→60%/≥11只→5%/≥0只→15%(达标≠买入只数, 恒买评分第1名; 标了不做的, 深低开仍可由下面的 gap_floor 回满仓); 出场: T+2 开盘集合竞价卖出；若开盘跌停，改为当日收盘卖出(遵守A股T+1制度, 无当日卖出)"
  },
  "strategy": "次日开盘买入 · T+2开盘卖出（趋势内缩量回调+次日开盘价成交＋备选补位:隔夜动量/深跌阳线反转/趋势回踩5日线）",
  "regime": {
   "ok": false,
-  "breadth": 0.704,
+  "breadth": 0.686,
   "mkt_above_ma": false,
   "block_days": 10,
   "max_block_days": 0,
   "reenter_frac": null,
   "stress": {
-   "dn": 37,
-   "up": 35,
-   "dn_ratio": 0.664,
+   "dn": 25,
+   "up": 50,
+   "dn_ratio": 0.448,
    "band": {
-    "n": 87,
-    "mean": 2.543,
-    "win": 65.5,
-    "note": "深度恐慌档: 历史单笔 +2.54% / 胜率 66%"
+    "n": 546,
+    "mean": 1.26,
+    "win": 59.0,
+    "note": "常态档: 历史单笔 +1.26% / 胜率 59%"
    }
   },
   "note": "大盘风控触发(连续第10日): 次日建议空仓观望"
@@ -33,70 +33,138 @@
  "stats": {
   "universe": 5582,
   "mode": "dip",
-  "non_st_board": 3052,
-  "liquidity": 780,
-  "price_action": 87,
-  "trend_ok": 22,
-  "scored": 22,
-  "switch_mode": "momentum",
+  "non_st_board": 3053,
+  "liquidity": 686,
+  "price_action": 28,
+  "trend_ok": 12,
+  "scored": 12,
+  "switch_mode": "oversold",
   "switch_from": "dip",
   "fallback_counts": {
-   "fb2": 1,
+   "fb1": 1,
    "fb3": 1
   }
  },
  "picks": [
   {
+   "code": "603629.SH",
+   "name": "利通电子",
+   "close": 54.87,
+   "pct": 1.76,
+   "amount_yi": 16.58,
+   "turnover_rate": 8.41,
+   "vol_ratio": 1.3,
+   "mom20": -13.5,
+   "mom5": -13.21,
+   "vol20": 5.09,
+   "score": 0.0,
+   "_top2": null,
+   "reasons": "回调1.8%、量比1.30(缩量)、20日动量-13%、乖离-12.2%、换手8.4%、次日竞价深低开承接",
+   "strategy": "oversold",
+   "strategy_cn": "深跌阳线反转",
+   "pa": {
+    "structure": "前波段低点 55.56（现价低 1.2%）",
+    "effort": "涨日量/跌日量 0.94（跌日更放量，供给占优）",
+    "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+    "retain": "收盘在 20 日区间 8% 处",
+    "relative": "20日相对强弱 -14.9pp（弱于市场中位）",
+    "falsify": "T+1 收盘跌破 53.20（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 55.56",
+    "falsify_price": 53.2,
+    "structure_price": 55.56,
+    "ud_vol20": 0.94,
+    "reject10": 0,
+    "accept10": 0,
+    "rng_pos20": 0.083,
+    "rs20": -14.88
+   },
+   "pool": "main",
+   "pool_n": 12
+  },
+  {
+   "code": "600860.SH",
+   "name": "京城股份",
+   "close": 7.71,
+   "pct": 6.2,
+   "amount_yi": 1.74,
+   "turnover_rate": 5.11,
+   "vol_ratio": 4.96,
+   "mom20": 7.7,
+   "mom5": 8.59,
+   "vol20": 3.5,
+   "score": 1.004,
+   "_top2": 0.908,
+   "reasons": "涨幅6.2%、量比5.0、均线多头、换手5.1%、20日动量8%｜备用1·隔夜动量",
+   "strategy": "momentum",
+   "strategy_cn": "隔夜动量",
+   "pa": {
+    "structure": "前波段低点 6.24（现价高 23.6%）",
+    "effort": "涨日量/跌日量 1.54（需求占优）",
+    "auction": "近10日冲高回落 0 次 / 收上前高 1 次",
+    "retain": "收盘在 20 日区间 84% 处",
+    "relative": "20日相对强弱 6.3pp（强于市场中位）",
+    "falsify": "T+1 收盘跌破 7.25（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 6.24",
+    "falsify_price": 7.25,
+    "structure_price": 6.24,
+    "ud_vol20": 1.54,
+    "reject10": 0,
+    "accept10": 1,
+    "rng_pos20": 0.845,
+    "rs20": 6.28
+   },
+   "pool": "fb1",
+   "pool_n": 0
+  },
+  {
    "code": "002026.SZ",
    "name": "山东威达",
-   "close": 13.26,
-   "pct": -2.0,
-   "amount_yi": 2.71,
-   "turnover_rate": 4.65,
-   "vol_ratio": 0.58,
-   "mom20": 22.4,
-   "mom5": -4.94,
-   "vol20": 5.42,
-   "score": 1.199,
-   "_top2": 0.459,
-   "reasons": "回踩-2.0%、距5日线-1.9%、量比0.58(缩量)、20日动量22%、20日线向上｜备用3·趋势回踩5日线",
+   "close": 13.29,
+   "pct": 0.23,
+   "amount_yi": 2.38,
+   "turnover_rate": 4.07,
+   "vol_ratio": 0.57,
+   "mom20": 28.2,
+   "mom5": -1.85,
+   "vol20": 5.27,
+   "score": 1.564,
+   "_top2": 0.75,
+   "reasons": "回踩0.2%、距5日线-1.3%、量比0.57(缩量)、20日动量28%、20日线向上｜备用3·趋势回踩5日线",
    "strategy": "pullback",
    "strategy_cn": "趋势回踩5日线",
    "pa": {
-    "structure": "前波段低点 9.68（现价高 36.9%）",
-    "effort": "涨日量/跌日量 1.27（需求占优）",
-    "auction": "近10日冲高回落 0 次 / 收上前高 2 次（突破被接受）",
+    "structure": "前波段低点 9.68（现价高 37.2%）",
+    "effort": "涨日量/跌日量 1.37（需求占优）",
+    "auction": "近10日冲高回落 0 次 / 收上前高 1 次",
     "retain": "收盘在 20 日区间 57% 处",
-    "relative": "20日相对强弱 23.6pp（强于市场中位）",
+    "relative": "20日相对强弱 26.8pp（强于市场中位）",
     "falsify": "T+1 收盘跌破 12.98（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 9.68",
     "falsify_price": 12.98,
     "structure_price": 9.68,
-    "ud_vol20": 1.27,
+    "ud_vol20": 1.37,
     "reject10": 0,
-    "accept10": 2,
-    "rng_pos20": 0.567,
-    "rs20": 23.62
+    "accept10": 1,
+    "rng_pos20": 0.572,
+    "rs20": 26.77
    },
    "pool": "fb3",
    "pool_n": 0
   }
  ],
  "review": {
-  "publish_date": "2026-12-15",
-  "buy_date": "2026-12-16",
-  "bought": false,
-  "sys_state": "void",
-  "gap_pct": -0.763,
+  "publish_date": "2026-12-16",
+  "buy_date": "2026-12-17",
+  "bought": true,
+  "sys_state": "planned",
+  "gap_pct": null,
   "floor_pct": null,
   "planned_pos_pct": 60.0,
   "items": [
    {
-    "code": "601799.SH",
-    "name": "星宇股份",
-    "close": 65.32,
-    "pct": -0.27,
-    "high_ref": 66.88,
-    "low_ref": 60.95,
+    "code": "002026.SZ",
+    "name": "山东威达",
+    "close": 13.29,
+    "pct": 0.23,
+    "high_ref": 13.54,
+    "low_ref": 12.98,
     "state": "neutral"
    }
   ],
@@ -104,9 +172,9 @@
   "n_break": 0
  },
  "capacity": {
-  "code": "002026.SZ",
-  "amt_yi": 2.71,
-  "cap_open_wan": 37.6,
+  "code": "603629.SH",
+  "amt_yi": 16.58,
+  "cap_open_wan": 230.5,
   "ladder": [
    {
     "wan": 10,
@@ -118,14 +186,14 @@
    },
    {
     "wan": 100,
-    "wait": 5
+    "wait": 1
    },
    {
     "wan": 300,
-    "wait": 30
+    "wait": 3
    }
   ],
-  "sell_open_wan": 39.5,
+  "sell_open_wan": 242.1,
   "sell_ladder": [
    {
     "wan": 10,
@@ -133,85 +201,86 @@
    },
    {
     "wan": 30,
-    "wait": 5
+    "wait": 1
    },
    {
     "wan": 100,
-    "wait": 15
+    "wait": 3
    },
    {
     "wan": 300,
-    "wait": 120
+    "wait": 15
    }
   ]
  },
  "fillin": null,
  "plans": {
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "main": {
    "strategy": "dip",
    "strategy_cn": "主方案 · 抄底(缩量阴线回调)",
-   "code": "002026.SZ",
-   "name": "山东威达",
-   "close": 13.26,
-   "pct": -2.0,
-   "score": 1.199,
+   "code": "603629.SH",
+   "name": "利通电子",
+   "close": 54.87,
+   "pct": 1.76,
+   "score": 0.0,
    "score_kind": "横截面 z 分(当日同池比较, 非 0~100)",
    "score_band": {
-    "band": "1 ~ 1.2",
-    "n15": 48,
-    "m15": 0.983,
-    "w15": 50.0,
-    "nall": 120,
-    "mall": 1.398,
-    "wall": 50.0
+    "band": "< 1.0（低于质量门槛）",
+    "n15": 0,
+    "m15": null,
+    "w15": null,
+    "nall": 0,
+    "mall": null,
+    "wall": null,
+    "below_gate": true
    },
-   "signal": "回踩-2.0%、距5日线-1.9%、量比0.58(缩量)、20日动量22%、20日线向上｜备用3·趋势回踩5日线",
+   "signal": "回调1.8%、量比1.30(缩量)、20日动量-13%、乖离-12.2%、换手8.4%、次日竞价深低开承接",
    "observe": [
-    "系统口径: 可按 60% 仓位参与",
+    "系统口径: 可按 5% 仓位参与",
     "开盘涨幅 < 10% 且非一字/非停牌才买得到 [回测口径]",
-    "价格行为·前波段低点 9.68（现价高 36.9%）",
-    "价格行为·涨日量/跌日量 1.27（需求占优）",
-    "价格行为·近10日冲高回落 0 次 / 收上前高 2 次（突破被接受）",
-    "价格行为·收盘在 20 日区间 57% 处",
-    "价格行为·20日相对强弱 23.6pp（强于市场中位）"
+    "价格行为·前波段低点 55.56（现价低 1.2%）",
+    "价格行为·涨日量/跌日量 0.94（跌日更放量，供给占优）",
+    "价格行为·近10日冲高回落 0 次 / 收上前高 0 次",
+    "价格行为·收盘在 20 日区间 8% 处",
+    "价格行为·20日相对强弱 -14.9pp（弱于市场中位）"
    ],
    "abort": [
     "开盘涨幅 >= 10%(一字/接近涨停) [回测口径]",
     "停牌或全天无成交 [回测口径]",
     "开盘跌幅 <= -5%: 深破位, 修复概率显著下降 [未回测, 经验规则]",
-    "价格行为反证: T+1 收盘跌破 12.98（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 9.68"
+    "价格行为反证: T+1 收盘跌破 53.20（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 55.56"
    ],
    "pa": {
-    "structure": "前波段低点 9.68（现价高 36.9%）",
-    "effort": "涨日量/跌日量 1.27（需求占优）",
-    "auction": "近10日冲高回落 0 次 / 收上前高 2 次（突破被接受）",
-    "retain": "收盘在 20 日区间 57% 处",
-    "relative": "20日相对强弱 23.6pp（强于市场中位）",
-    "falsify": "T+1 收盘跌破 12.98（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 9.68",
-    "falsify_price": 12.98,
-    "structure_price": 9.68,
-    "ud_vol20": 1.27,
+    "structure": "前波段低点 55.56（现价低 1.2%）",
+    "effort": "涨日量/跌日量 0.94（跌日更放量，供给占优）",
+    "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+    "retain": "收盘在 20 日区间 8% 处",
+    "relative": "20日相对强弱 -14.9pp（弱于市场中位）",
+    "falsify": "T+1 收盘跌破 53.20（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 55.56",
+    "falsify_price": 53.2,
+    "structure_price": 55.56,
+    "ud_vol20": 0.94,
     "reject10": 0,
-    "accept10": 2,
-    "rng_pos20": 0.567,
-    "rs20": 23.62
+    "accept10": 0,
+    "rng_pos20": 0.083,
+    "rs20": -14.88
    },
    "exit": "T+2 当日 15:00 收盘集合竞价卖出(持满整个 T+2 交易日)",
    "dates": {
-    "signal": "2026-12-16",
-    "buy": "2026-12-17",
-    "exit": "2026-12-18",
+    "signal": "2026-12-17",
+    "buy": "2026-12-18",
+    "exit": "2026-12-21",
     "hold_trading_days": 1,
     "exact": true,
     "note": "T 日收盘出信号 → T+1 开盘买入 → T+2 收盘卖出, 占用 2 个交易日"
    },
    "system_ok": true,
-   "position_pct": 60.0,
+   "position_pct": 5.0,
    "limit_order": {
     "place_by": "09:24",
-    "price": 13.26,
-    "deep_gap_price": 12.93,
+    "price": 54.87,
+    "deep_gap_price": 53.5,
     "deep_gap_frac": 1.0,
     "fill_rule": "集合竞价撮合价 <= 挂单价才成交; 成交价即开盘价, 无滑点",
     "sell_rule": "T+2 日 14:57 后挂跌停价卖出; 收盘集合竞价统一结算价为当日收盘价, 无滑点",
@@ -273,22 +342,22 @@
  },
  "t1_decision": {
   "allow_buy": true,
-  "buy_note": "风控中(连续第10日): 按100%仓位参与, 开盘价直接买入(不设缺口门槛); 最终仓位 60%(池深分档×0.6)",
+  "buy_note": "风控中(连续第10日): 按100%仓位参与, 开盘价直接买入(不设缺口门槛); 最终仓位 5%(池深分档×0.05)",
   "panic_day": false,
   "floor_pct": null,
-  "position_pct": 60.0,
+  "position_pct": 5.0,
   "month_gain_pct": 0.0,
   "month_cap_active": false,
   "cap_note": "",
   "score_gate": 0.0,
-  "top_score": 1.199,
+  "top_score": 0.0,
   "gate_blocked": false,
   "score_tier_mult": null,
   "score_tier_note": null,
-  "pool_n": 22,
-  "pool_tier_mult": 0.6,
-  "pool_tier_note": "达标22只→60%仓(仅买评分第1名)",
-  "mkt_ret_pct": -0.84,
+  "pool_n": 12,
+  "pool_tier_mult": 0.05,
+  "pool_tier_note": "达标12只→5%仓(仅买评分第1名)",
+  "mkt_ret_pct": 0.0,
   "knife_mult": null,
   "knife_note": null,
   "mkt_floor_note": null,
@@ -296,16 +365,44 @@
   "steps": [
    {
     "rank": 1,
+    "code": "603629.SH",
+    "name": "利通电子",
+    "score": 0.0,
+    "close": 54.87,
+    "pct": 1.76,
+    "pool": "main",
+    "strategy": "oversold",
+    "strategy_cn": "深跌阳线反转",
+    "pool_n": 12,
+    "rule": "9:25集合竞价按开盘价直接买入(不设缺口门槛; 涨幅 < 10%、未停牌未一字) → 按5%仓位买入",
+    "fallback": "不达标 → 顺延第2名"
+   },
+   {
+    "rank": 2,
+    "code": "600860.SH",
+    "name": "京城股份",
+    "score": 1.004,
+    "close": 7.71,
+    "pct": 6.2,
+    "pool": "fb1",
+    "strategy": "momentum",
+    "strategy_cn": "隔夜动量",
+    "pool_n": 0,
+    "rule": "9:25集合竞价按开盘价直接买入(不设缺口门槛; 涨幅 < 10%、未停牌未一字) → 按5%仓位买入",
+    "fallback": "不达标 → 顺延第3名"
+   },
+   {
+    "rank": 3,
     "code": "002026.SZ",
     "name": "山东威达",
-    "score": 1.199,
-    "close": 13.26,
-    "pct": -2.0,
+    "score": 1.564,
+    "close": 13.29,
+    "pct": 0.23,
     "pool": "fb3",
     "strategy": "pullback",
     "strategy_cn": "趋势回踩5日线",
     "pool_n": 0,
-    "rule": "9:25集合竞价按开盘价直接买入(不设缺口门槛; 涨幅 < 10%、未停牌未一字) → 按60%仓位买入",
+    "rule": "9:25集合竞价按开盘价直接买入(不设缺口门槛; 涨幅 < 10%、未停牌未一字) → 按5%仓位买入",
     "fallback": ""
    }
   ],
@@ -313,20 +410,20 @@
   "empty_funnel": null,
   "verdict": {
    "action": "buy",
-   "label": "今日买入 60% 仓",
+   "label": "今日买入 5% 仓",
    "why": "开盘直接买，不设缺口门槛",
    "factors": []
   }
  },
  "monitor": {
   "level": "样本不足",
-  "n": 6,
+  "n": 7,
   "window": 20,
-  "mean_pct": 2.6,
-  "win_pct": 50.0,
-  "note": "已结算6/20笔, 随实盘积累自动生效(期间维持现有风控纪律)",
+  "mean_pct": 2.25,
+  "win_pct": 57.1,
+  "note": "已结算7/20笔, 随实盘积累自动生效(期间维持现有风控纪律)",
   "benchmark_mean_pct": 1.075,
-  "drift_pct": 1.53,
+  "drift_pct": 1.18,
   "thresholds": {
    "watch_mean_pct": 1.0,
    "warn_mean_pct": 0.0,
@@ -342,7 +439,7 @@
  },
  "wait": {
   "last_fill": "2026-12-07",
-  "days": 9,
+  "days": 10,
   "pct_rank": 75.0,
   "n30": 1,
   "hist30": 6.3,
@@ -357,19 +454,33 @@
  },
  "perf": {
   "rule": "T+1 开盘满仓买入 → T+2 开盘卖出",
-  "compound_pct": 104.69,
-  "n": 229,
+  "compound_pct": 87.78,
+  "n": 230,
   "recent": [
+   {
+    "signal_date": "2026-12-17",
+    "buy_date": "2026-12-18",
+    "sell_date": "2026-12-21",
+    "code": "603629.SH",
+    "name": "利通电子",
+    "buy_px": null,
+    "sell_px": null,
+    "ret_pct": null,
+    "state": "待买入",
+    "sys_state": null,
+    "sys_pos": 5.0,
+    "traded": null
+   },
    {
     "signal_date": "2026-12-16",
     "buy_date": "2026-12-17",
     "sell_date": "2026-12-18",
     "code": "002026.SZ",
     "name": "山东威达",
-    "buy_px": null,
+    "buy_px": 13.26,
     "sell_px": null,
     "ret_pct": null,
-    "state": "待买入",
+    "state": "待结算",
     "sys_state": "planned",
     "sys_pos": 60.0,
     "traded": false
@@ -381,12 +492,13 @@
     "code": "601799.SH",
     "name": "星宇股份",
     "buy_px": 65.0,
-    "sell_px": null,
-    "ret_pct": null,
-    "state": "待结算",
-    "sys_state": "void",
+    "sell_px": 65.32,
+    "ret_pct": 0.49,
+    "state": "已结算",
+    "sys_state": "closed",
     "sys_pos": 60.0,
-    "traded": false
+    "traded": true,
+    "src": "replay"
    },
    {
     "signal_date": "2026-12-14",
@@ -626,49 +738,44 @@
     "sys_state": "closed",
     "sys_pos": 15.0,
     "src": "replay"
-   },
-   {
-    "signal_date": "2026-11-19",
-    "buy_date": "2026-11-20",
-    "sell_date": "2026-11-23",
-    "code": "002348.SZ",
-    "name": "高乐股份",
-    "buy_px": 7.04,
-    "sell_px": 7.38,
-    "ret_pct": 4.72,
-    "state": "已结算",
-    "sys_state": "closed",
-    "sys_pos": 5.0,
-    "src": "replay"
    }
   ],
   "months": [
    {
     "month": "2026-12",
-    "n": 10,
-    "n_all": 12,
-    "avg": 0.89,
-    "win": 50.0,
-    "sum": 8.9,
-    "comp": 7.49,
+    "n": 11,
+    "n_all": 13,
+    "avg": 0.85,
+    "win": 54.5,
+    "sum": 9.39,
+    "comp": 8.02,
     "items": [
      {
-      "signal_date": "2026-12-16",
-      "code": "002026.SZ",
-      "name": "山东威达",
+      "signal_date": "2026-12-17",
+      "code": "603629.SH",
+      "name": "利通电子",
       "buy_px": null,
       "sell_px": null,
       "ret_pct": null,
       "state": "待买入"
      },
      {
+      "signal_date": "2026-12-16",
+      "code": "002026.SZ",
+      "name": "山东威达",
+      "buy_px": 13.26,
+      "sell_px": null,
+      "ret_pct": null,
+      "state": "待结算"
+     },
+     {
       "signal_date": "2026-12-15",
       "code": "601799.SH",
       "name": "星宇股份",
       "buy_px": 65.0,
-      "sell_px": null,
-      "ret_pct": null,
-      "state": "待结算"
+      "sell_px": 65.32,
+      "ret_pct": 0.49,
+      "state": "已结算"
      },
      {
       "signal_date": "2026-12-14",
@@ -1130,10 +1237,10 @@
     "month": "2026-09",
     "n": 21,
     "n_all": 21,
-    "avg": 0.7,
-    "win": 61.9,
-    "sum": 14.76,
-    "comp": 13.82,
+    "avg": 1.24,
+    "win": 66.7,
+    "sum": 25.99,
+    "comp": 27.53,
     "items": [
      {
       "signal_date": "2026-09-30",
@@ -1245,20 +1352,20 @@
      },
      {
       "signal_date": "2026-09-11",
-      "code": "603113.SH",
-      "name": "金能科技",
-      "buy_px": 5.09,
-      "sell_px": 5.03,
-      "ret_pct": -1.28,
+      "code": "002949.SZ",
+      "name": "华阳国际",
+      "buy_px": 11.9,
+      "sell_px": 12.39,
+      "ret_pct": 4.01,
       "state": "已结算"
      },
      {
       "signal_date": "2026-09-10",
-      "code": "002515.SZ",
-      "name": "金字火腿",
-      "buy_px": 7.58,
-      "sell_px": 7.1,
-      "ret_pct": -6.43,
+      "code": "603757.SH",
+      "name": "大元泵业",
+      "buy_px": 63.35,
+      "sell_px": 63.1,
+      "ret_pct": -0.49,
       "state": "已结算"
      },
      {
@@ -1330,10 +1437,10 @@
     "month": "2026-08",
     "n": 21,
     "n_all": 21,
-    "avg": 1.16,
+    "avg": 1.19,
     "win": 61.9,
-    "sum": 24.3,
-    "comp": 24.19,
+    "sum": 25.04,
+    "comp": 25.13,
     "items": [
      {
       "signal_date": "2026-08-31",
@@ -1409,11 +1516,11 @@
      },
      {
       "signal_date": "2026-08-19",
-      "code": "002498.SZ",
-      "name": "汉缆股份",
-      "buy_px": 6.38,
-      "sell_px": 6.22,
-      "ret_pct": -2.61,
+      "code": "002300.SZ",
+      "name": "太阳电缆",
+      "buy_px": 6.78,
+      "sell_px": 6.66,
+      "ret_pct": -1.87,
       "state": "已结算"
      },
      {
@@ -1530,10 +1637,10 @@
     "month": "2026-07",
     "n": 23,
     "n_all": 23,
-    "avg": 0.88,
+    "avg": 0.59,
     "win": 56.5,
-    "sum": 20.2,
-    "comp": 19.93,
+    "sum": 13.52,
+    "comp": 11.8,
     "items": [
      {
       "signal_date": "2026-07-31",
@@ -1672,11 +1779,11 @@
      },
      {
       "signal_date": "2026-07-10",
-      "code": "600961.SH",
-      "name": "株冶集团",
-      "buy_px": 25.8,
-      "sell_px": 25.45,
-      "ret_pct": -1.46,
+      "code": "603324.SH",
+      "name": "盛剑科技",
+      "buy_px": 40.24,
+      "sell_px": 37.0,
+      "ret_pct": -8.14,
       "state": "已结算"
      },
      {
@@ -1948,10 +2055,10 @@
     "month": "2026-05",
     "n": 18,
     "n_all": 18,
-    "avg": 0.75,
-    "win": 55.6,
-    "sum": 13.55,
-    "comp": 12.36,
+    "avg": 0.59,
+    "win": 50.0,
+    "sum": 10.54,
+    "comp": 9.01,
     "items": [
      {
       "signal_date": "2026-05-29",
@@ -2018,11 +2125,11 @@
      },
      {
       "signal_date": "2026-05-20",
-      "code": "603788.SH",
-      "name": "宁波高发",
-      "buy_px": 16.83,
-      "sell_px": 16.98,
-      "ret_pct": 0.79,
+      "code": "002475.SZ",
+      "name": "立讯精密",
+      "buy_px": 71.01,
+      "sell_px": 69.5,
+      "ret_pct": -2.22,
       "state": "已结算"
      },
      {
@@ -2121,10 +2228,10 @@
     "month": "2026-04",
     "n": 21,
     "n_all": 21,
-    "avg": -1.5,
+    "avg": -1.57,
     "win": 47.6,
-    "sum": -31.46,
-    "comp": -32.89,
+    "sum": -32.95,
+    "comp": -34.38,
     "items": [
      {
       "signal_date": "2026-04-30",
@@ -2164,20 +2271,20 @@
      },
      {
       "signal_date": "2026-04-24",
-      "code": "002038.SZ",
-      "name": "双鹭药业",
-      "buy_px": 6.9,
-      "sell_px": 6.85,
-      "ret_pct": -0.82,
+      "code": "600654.SH",
+      "name": "中安科",
+      "buy_px": 3.76,
+      "sell_px": 3.73,
+      "ret_pct": -0.9,
       "state": "已结算"
      },
      {
       "signal_date": "2026-04-23",
-      "code": "002370.SZ",
-      "name": "亚太药业",
-      "buy_px": 6.8,
-      "sell_px": 6.85,
-      "ret_pct": 0.63,
+      "code": "600382.SH",
+      "name": "广东明珠",
+      "buy_px": 8.78,
+      "sell_px": 8.84,
+      "ret_pct": 0.58,
       "state": "已结算"
      },
      {
@@ -2212,8 +2319,8 @@
       "code": "002227.SZ",
       "name": "*ST特迅",
       "buy_px": 8.05,
-      "sell_px": 5.23,
-      "ret_pct": -35.1,
+      "sell_px": 5.12,
+      "ret_pct": -36.46,
       "state": "已结算"
      },
      {
@@ -2321,10 +2428,10 @@
     "month": "2026-03",
     "n": 22,
     "n_all": 22,
-    "avg": 1.15,
-    "win": 40.9,
-    "sum": 25.35,
-    "comp": 24.88,
+    "avg": 1.02,
+    "win": 36.4,
+    "sum": 22.39,
+    "comp": 21.32,
     "items": [
      {
       "signal_date": "2026-03-31",
@@ -2391,11 +2498,11 @@
      },
      {
       "signal_date": "2026-03-20",
-      "code": "002843.SZ",
-      "name": "泰嘉股份",
-      "buy_px": 22.0,
-      "sell_px": 22.55,
-      "ret_pct": 2.4,
+      "code": "002348.SZ",
+      "name": "高乐股份",
+      "buy_px": 7.42,
+      "sell_px": 7.22,
+      "ret_pct": -2.79,
       "state": "已结算"
      },
      {
@@ -2427,11 +2534,11 @@
      },
      {
       "signal_date": "2026-03-16",
-      "code": "603191.SH",
-      "name": "望变电气",
-      "buy_px": 23.99,
-      "sell_px": 22.91,
-      "ret_pct": -4.6,
+      "code": "002546.SZ",
+      "name": "新联电子",
+      "buy_px": 10.1,
+      "sell_px": 9.87,
+      "ret_pct": -2.37,
       "state": "已结算"
      },
      {
@@ -2530,10 +2637,10 @@
     "month": "2026-02",
     "n": 14,
     "n_all": 14,
-    "avg": 1.18,
-    "win": 57.1,
-    "sum": 16.53,
-    "comp": 16.82,
+    "avg": 0.75,
+    "win": 50.0,
+    "sum": 10.49,
+    "comp": 10.06,
     "items": [
      {
       "signal_date": "2026-02-27",
@@ -2573,11 +2680,11 @@
      },
      {
       "signal_date": "2026-02-13",
-      "code": "000603.SZ",
-      "name": "盛达资源",
-      "buy_px": 47.87,
-      "sell_px": 50.0,
-      "ret_pct": 4.35,
+      "code": "603396.SH",
+      "name": "金辰股份",
+      "buy_px": 42.0,
+      "sell_px": 41.33,
+      "ret_pct": -1.69,
       "state": "已结算"
      },
      {
@@ -2667,10 +2774,10 @@
     "month": "2026-01",
     "n": 20,
     "n_all": 20,
-    "avg": 1.89,
+    "avg": 1.88,
     "win": 60.0,
-    "sum": 37.72,
-    "comp": 43.25,
+    "sum": 37.63,
+    "comp": 43.12,
     "items": [
      {
       "signal_date": "2026-01-30",
@@ -2692,11 +2799,11 @@
      },
      {
       "signal_date": "2026-01-28",
-      "code": "002465.SZ",
-      "name": "海格通信",
-      "buy_px": 17.16,
-      "sell_px": 17.36,
-      "ret_pct": 1.06,
+      "code": "603798.SH",
+      "name": "康普顿",
+      "buy_px": 15.79,
+      "sell_px": 16.44,
+      "ret_pct": 4.01,
       "state": "已结算"
      },
      {
@@ -2746,11 +2853,11 @@
      },
      {
       "signal_date": "2026-01-20",
-      "code": "002759.SZ",
-      "name": "ST天际",
-      "buy_px": 40.0,
-      "sell_px": 41.5,
-      "ret_pct": 3.65,
+      "code": "002383.SZ",
+      "name": "合众思壮",
+      "buy_px": 11.42,
+      "sell_px": 11.46,
+      "ret_pct": 0.25,
       "state": "已结算"
      },
      {
@@ -2773,11 +2880,11 @@
      },
      {
       "signal_date": "2026-01-15",
-      "code": "002228.SZ",
-      "name": "合兴包装",
-      "buy_px": 4.56,
-      "sell_px": 4.44,
-      "ret_pct": -2.73,
+      "code": "002163.SZ",
+      "name": "海南发展",
+      "buy_px": 17.61,
+      "sell_px": 17.21,
+      "ret_pct": -2.37,
       "state": "已结算"
      },
      {
@@ -2856,19 +2963,28 @@
    }
   ],
   "book": {
-   "n": 229,
-   "replay_n": 229,
-   "compound_pct": 104.69,
+   "n": 230,
+   "replay_n": 230,
+   "compound_pct": 87.78,
    "months": [
     {
      "month": "2026-12",
-     "n": 10,
-     "n_all": 10,
-     "avg": 0.89,
-     "win": 50.0,
-     "sum": 8.9,
-     "comp": 7.49,
+     "n": 11,
+     "n_all": 11,
+     "avg": 0.85,
+     "win": 54.5,
+     "sum": 9.39,
+     "comp": 8.02,
      "items": [
+      {
+       "signal_date": "2026-12-15",
+       "code": "601799.SH",
+       "name": "星宇股份",
+       "buy_px": 65.0,
+       "sell_px": 65.32,
+       "ret_pct": 0.49,
+       "state": "已结算"
+      },
       {
        "signal_date": "2026-12-14",
        "code": "603706.SH",
@@ -3329,10 +3445,10 @@
      "month": "2026-09",
      "n": 21,
      "n_all": 21,
-     "avg": 0.7,
-     "win": 61.9,
-     "sum": 14.76,
-     "comp": 13.82,
+     "avg": 1.24,
+     "win": 66.7,
+     "sum": 25.99,
+     "comp": 27.53,
      "items": [
       {
        "signal_date": "2026-09-30",
@@ -3444,20 +3560,20 @@
       },
       {
        "signal_date": "2026-09-11",
-       "code": "603113.SH",
-       "name": "金能科技",
-       "buy_px": 5.09,
-       "sell_px": 5.03,
-       "ret_pct": -1.28,
+       "code": "002949.SZ",
+       "name": "华阳国际",
+       "buy_px": 11.9,
+       "sell_px": 12.39,
+       "ret_pct": 4.01,
        "state": "已结算"
       },
       {
        "signal_date": "2026-09-10",
-       "code": "002515.SZ",
-       "name": "金字火腿",
-       "buy_px": 7.58,
-       "sell_px": 7.1,
-       "ret_pct": -6.43,
+       "code": "603757.SH",
+       "name": "大元泵业",
+       "buy_px": 63.35,
+       "sell_px": 63.1,
+       "ret_pct": -0.49,
        "state": "已结算"
       },
       {
@@ -3529,10 +3645,10 @@
      "month": "2026-08",
      "n": 21,
      "n_all": 21,
-     "avg": 1.16,
+     "avg": 1.19,
      "win": 61.9,
-     "sum": 24.3,
-     "comp": 24.19,
+     "sum": 25.04,
+     "comp": 25.13,
      "items": [
       {
        "signal_date": "2026-08-31",
@@ -3608,11 +3724,11 @@
       },
       {
        "signal_date": "2026-08-19",
-       "code": "002498.SZ",
-       "name": "汉缆股份",
-       "buy_px": 6.38,
-       "sell_px": 6.22,
-       "ret_pct": -2.61,
+       "code": "002300.SZ",
+       "name": "太阳电缆",
+       "buy_px": 6.78,
+       "sell_px": 6.66,
+       "ret_pct": -1.87,
        "state": "已结算"
       },
       {
@@ -3729,10 +3845,10 @@
      "month": "2026-07",
      "n": 23,
      "n_all": 23,
-     "avg": 0.88,
+     "avg": 0.59,
      "win": 56.5,
-     "sum": 20.2,
-     "comp": 19.93,
+     "sum": 13.52,
+     "comp": 11.8,
      "items": [
       {
        "signal_date": "2026-07-31",
@@ -3871,11 +3987,11 @@
       },
       {
        "signal_date": "2026-07-10",
-       "code": "600961.SH",
-       "name": "株冶集团",
-       "buy_px": 25.8,
-       "sell_px": 25.45,
-       "ret_pct": -1.46,
+       "code": "603324.SH",
+       "name": "盛剑科技",
+       "buy_px": 40.24,
+       "sell_px": 37.0,
+       "ret_pct": -8.14,
        "state": "已结算"
       },
       {
@@ -4147,10 +4263,10 @@
      "month": "2026-05",
      "n": 18,
      "n_all": 18,
-     "avg": 0.75,
-     "win": 55.6,
-     "sum": 13.55,
-     "comp": 12.36,
+     "avg": 0.59,
+     "win": 50.0,
+     "sum": 10.54,
+     "comp": 9.01,
      "items": [
       {
        "signal_date": "2026-05-29",
@@ -4217,11 +4333,11 @@
       },
       {
        "signal_date": "2026-05-20",
-       "code": "603788.SH",
-       "name": "宁波高发",
-       "buy_px": 16.83,
-       "sell_px": 16.98,
-       "ret_pct": 0.79,
+       "code": "002475.SZ",
+       "name": "立讯精密",
+       "buy_px": 71.01,
+       "sell_px": 69.5,
+       "ret_pct": -2.22,
        "state": "已结算"
       },
       {
@@ -4320,10 +4436,10 @@
      "month": "2026-04",
      "n": 21,
      "n_all": 21,
-     "avg": -1.5,
+     "avg": -1.57,
      "win": 47.6,
-     "sum": -31.46,
-     "comp": -32.89,
+     "sum": -32.95,
+     "comp": -34.38,
      "items": [
       {
        "signal_date": "2026-04-30",
@@ -4363,20 +4479,20 @@
       },
       {
        "signal_date": "2026-04-24",
-       "code": "002038.SZ",
-       "name": "双鹭药业",
-       "buy_px": 6.9,
-       "sell_px": 6.85,
-       "ret_pct": -0.82,
+       "code": "600654.SH",
+       "name": "中安科",
+       "buy_px": 3.76,
+       "sell_px": 3.73,
+       "ret_pct": -0.9,
        "state": "已结算"
       },
       {
        "signal_date": "2026-04-23",
-       "code": "002370.SZ",
-       "name": "亚太药业",
-       "buy_px": 6.8,
-       "sell_px": 6.85,
-       "ret_pct": 0.63,
+       "code": "600382.SH",
+       "name": "广东明珠",
+       "buy_px": 8.78,
+       "sell_px": 8.84,
+       "ret_pct": 0.58,
        "state": "已结算"
       },
       {
@@ -4411,8 +4527,8 @@
        "code": "002227.SZ",
        "name": "*ST特迅",
        "buy_px": 8.05,
-       "sell_px": 5.23,
-       "ret_pct": -35.1,
+       "sell_px": 5.12,
+       "ret_pct": -36.46,
        "state": "已结算"
       },
       {
@@ -4520,10 +4636,10 @@
      "month": "2026-03",
      "n": 22,
      "n_all": 22,
-     "avg": 1.15,
-     "win": 40.9,
-     "sum": 25.35,
-     "comp": 24.88,
+     "avg": 1.02,
+     "win": 36.4,
+     "sum": 22.39,
+     "comp": 21.32,
      "items": [
       {
        "signal_date": "2026-03-31",
@@ -4590,11 +4706,11 @@
       },
       {
        "signal_date": "2026-03-20",
-       "code": "002843.SZ",
-       "name": "泰嘉股份",
-       "buy_px": 22.0,
-       "sell_px": 22.55,
-       "ret_pct": 2.4,
+       "code": "002348.SZ",
+       "name": "高乐股份",
+       "buy_px": 7.42,
+       "sell_px": 7.22,
+       "ret_pct": -2.79,
        "state": "已结算"
       },
       {
@@ -4626,11 +4742,11 @@
       },
       {
        "signal_date": "2026-03-16",
-       "code": "603191.SH",
-       "name": "望变电气",
-       "buy_px": 23.99,
-       "sell_px": 22.91,
-       "ret_pct": -4.6,
+       "code": "002546.SZ",
+       "name": "新联电子",
+       "buy_px": 10.1,
+       "sell_px": 9.87,
+       "ret_pct": -2.37,
        "state": "已结算"
       },
       {
@@ -4729,10 +4845,10 @@
      "month": "2026-02",
      "n": 14,
      "n_all": 14,
-     "avg": 1.18,
-     "win": 57.1,
-     "sum": 16.53,
-     "comp": 16.82,
+     "avg": 0.75,
+     "win": 50.0,
+     "sum": 10.49,
+     "comp": 10.06,
      "items": [
       {
        "signal_date": "2026-02-27",
@@ -4772,11 +4888,11 @@
       },
       {
        "signal_date": "2026-02-13",
-       "code": "000603.SZ",
-       "name": "盛达资源",
-       "buy_px": 47.87,
-       "sell_px": 50.0,
-       "ret_pct": 4.35,
+       "code": "603396.SH",
+       "name": "金辰股份",
+       "buy_px": 42.0,
+       "sell_px": 41.33,
+       "ret_pct": -1.69,
        "state": "已结算"
       },
       {
@@ -4866,10 +4982,10 @@
      "month": "2026-01",
      "n": 20,
      "n_all": 20,
-     "avg": 1.89,
+     "avg": 1.88,
      "win": 60.0,
-     "sum": 37.72,
-     "comp": 43.25,
+     "sum": 37.63,
+     "comp": 43.12,
      "items": [
       {
        "signal_date": "2026-01-30",
@@ -4891,11 +5007,11 @@
       },
       {
        "signal_date": "2026-01-28",
-       "code": "002465.SZ",
-       "name": "海格通信",
-       "buy_px": 17.16,
-       "sell_px": 17.36,
-       "ret_pct": 1.06,
+       "code": "603798.SH",
+       "name": "康普顿",
+       "buy_px": 15.79,
+       "sell_px": 16.44,
+       "ret_pct": 4.01,
        "state": "已结算"
       },
       {
@@ -4945,11 +5061,11 @@
       },
       {
        "signal_date": "2026-01-20",
-       "code": "002759.SZ",
-       "name": "ST天际",
-       "buy_px": 40.0,
-       "sell_px": 41.5,
-       "ret_pct": 3.65,
+       "code": "002383.SZ",
+       "name": "合众思壮",
+       "buy_px": 11.42,
+       "sell_px": 11.46,
+       "ret_pct": 0.25,
        "state": "已结算"
       },
       {
@@ -4972,11 +5088,11 @@
       },
       {
        "signal_date": "2026-01-15",
-       "code": "002228.SZ",
-       "name": "合兴包装",
-       "buy_px": 4.56,
-       "sell_px": 4.44,
-       "ret_pct": -2.73,
+       "code": "002163.SZ",
+       "name": "海南发展",
+       "buy_px": 17.61,
+       "sell_px": 17.21,
+       "ret_pct": -2.37,
        "state": "已结算"
       },
       {
@@ -5054,38 +5170,37 @@
      ]
     }
    ],
-   "avg": 0.45,
-   "win": 50.7
+   "avg": 0.41,
+   "win": 50.0
   }
  },
  "window": {
   "src": "backtest_3200.json",
   "span": [
    "2013-10-24",
-   "2026-12-16"
+   "2026-12-17"
   ],
   "n_years": 13.1,
   "y1": {
-   "worst": -27.2,
-   "p10": 2.9,
-   "median": 35.1,
-   "neg": 8.6
+   "worst": -20.6,
+   "p10": 5.0,
+   "median": 38.9,
+   "neg": 7.1
   },
   "y3": {
-   "worst": 9.2,
-   "median": 116.9
+   "worst": 13.3,
+   "median": 160.5
   },
   "dd1": {
-   "median": -17.1,
-   "worst": -25.9
+   "median": -15.8,
+   "worst": -23.1
   },
   "flat": {
-   "n": 3,
+   "n": 2,
    "total": 14,
    "years": [
     "2013 +5.7%",
-    "2019 +8.3%",
-    "2020 -6.2%"
+    "2020 +0.5%"
    ]
   }
  },

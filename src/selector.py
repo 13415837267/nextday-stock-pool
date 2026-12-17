@@ -903,6 +903,18 @@ def select_stocks(
     实现"没有票就切换另一个策略"。备用池按 selection.fallbacks 配置, 缺省为空(单策略)。
     """
     picks, stats = _select_one(date, day_df, cfg, names, top_n, name_filter)
+    # ---- 第三百二十轮: dip 深池日(pn>=41)的 5 日动量条件 ----
+    #   dip 池 top5 按 mom5 五分档: 最低档(-11.7% 以下) +1.01% vs 最高档 +0.25%(A/B 同向);
+    #   规则: top5 内优先取第一只 mom5 <= -12% 的, 若都没有保留第 1 名。只换票不动流程。
+    if (bool(cfg["selection"].get("prefer_mom5_dip")) and int(stats.get("scored") or 0) >= 41
+            and len(picks) > 1):
+        _dth = float(cfg["selection"].get("prefer_mom5_dip_th", -12.0))
+        for _i, _p in enumerate(picks[:5]):
+            _mv = _p.get("mom5")
+            if _mv is not None and float(_mv) <= _dth:
+                if _i:
+                    picks = [picks[_i]] + picks[:_i] + picks[_i + 1:]
+                break
     for p in picks:
         p["pool"] = "main"
     if stats.get("weekday_skip"):        # 非出池日: 备用池同样不出票
