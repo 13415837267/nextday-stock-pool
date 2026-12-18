@@ -945,9 +945,9 @@
    "strategy": "oversold",
    "regime_ok": false,
    "allow_buy": true,
-   "plan_pos_pct": 5.0,
+   "plan_pos_pct": 2.0,
    "floor_pct": null,
-   "condition": "风控中(连续第10日): 按100%仓位参与, 开盘价直接买入(不设缺口门槛); 最终仓位 5%(池深分档×0.05)",
+   "condition": "风控中(连续第10日): 按100%仓位参与, 开盘价直接买入(不设缺口门槛); 最终仓位 2%(池深分档×0.02)",
    "fallbacks": [
     {
      "code": "600860.SH",

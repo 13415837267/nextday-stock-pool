@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 58,          # 292: 页面口径升级为策略口径 —— 卡 3 只连乘"真的买到"的成交单
+        "plan_ver": 59,          # 322: 恐慌日加仓(mkt_boost_tiers)接入计划卡与台账, 仓位封顶同回测
                                 #      (perf.book), 未买入的票不再污染总复利; 池深闸门改无条件传值
                                 #      (备用池为空时不再误判为满仓)。结构变了必须重算一次。
         "unused_ver_note": 44,  # 278: latest.json 新增 review(昨日买入票接受/破位复核)
@@ -1285,6 +1285,9 @@ def main():
             _base = bfrac * _cf
             _pos = round(max(_base * _sm * _gm * _pm * _km * _bm, _base * _fl, _base * _mf)
                          * ex.get("alloc_frac_pct", 100.0), 1)
+            _pcap = float(ex.get("pos_frac_cap", 0) or 0)   # 322: 与回测 pos_frac_cap 同口径封顶
+            if _pcap > 0:
+                _pos = min(_pos, round(_pcap * ex.get("alloc_frac_pct", 100.0), 1))
             if _fl and _pm < _fl:
                 _pt = (f"{_pt}·{_ft}" if _pt else _ft)
             return {
@@ -1406,6 +1409,9 @@ def main():
             _base = bfrac * _cf
             _pos_final = round(max(_base * _sm * _gm * _pm * _km * _bm, _base * _fl, _base * _mf)
                                * ex.get("alloc_frac_pct", 100.0), 1)
+            _pcap = float(ex.get("pos_frac_cap", 0) or 0)   # 322: 与回测 pos_frac_cap 同口径封顶
+            if _pcap > 0:
+                _pos_final = min(_pos_final, round(_pcap * ex.get("alloc_frac_pct", 100.0), 1))
             if _fl and _pm < _fl:
                 _pt = (f"{_pt}·{_ft}" if _pt else _ft)
             executed = {
@@ -1712,7 +1718,16 @@ def main():
         _t0 = _gft[0]
         buy_note += (f"; 若竞价缺口 ≤{float(_t0['below']):g}% 且达标≥{int(_t0.get('min_pool', 0))}只"
                      f" → 撤销池深折价、回{float(_t0.get('floor', 1.0)):.0%}仓")
-    _pos_frac = plan_frac * _tier_mult * _pool_mult
+    # 第三百二十二轮: 恐慌日加仓(mkt_boost_tiers)接入计划卡 —— 与回测 do_buy 同口径:
+    #   池深档位 × 恐慌乘数, 再受 execution.pos_frac_cap 封顶(缺省 0 = 不封顶, 与旧口径一致)。
+    _mkt_ret = _market_median_pct(by_date, signal_date)
+    _boost_m, _boost_txt = _boost_mult(_pn_today, _mkt_ret, ex)
+    _pos_frac = plan_frac * _tier_mult * _pool_mult * _boost_m
+    _pcap_plan = float(ex.get("pos_frac_cap", 0) or 0)
+    if _pcap_plan > 0:
+        _pos_frac = min(_pos_frac, _pcap_plan)
+    if allow_buy and _boost_m != 1.0:
+        buy_note += f"; {_boost_txt}" + (f"(单笔上限{_pcap_plan:.0%})" if _pcap_plan > 0 else "")
     if allow_buy and _pos_frac < 0.999:
         # 风控档说"按 100% 参与"、池深档再乘到 15% —— 两个数都要让人看见, 否则
         # 页面写"按100%仓位参与"、参考仓位却是 15%, 读起来又是自相矛盾。
@@ -1723,7 +1738,6 @@ def main():
     #   (b) 恐慌日回满仓: 全市场跌到 mkt_below 以下 → 系统性错杀, 次日修复有全市场共振,
     #       撤销评分/池深折价回满仓(仍以 plan_frac 为上限, 不越过风控降仓)。
     # 两个输入都是 T 日收盘后的横截面统计, 盘后即知, 无未来函数。
-    _mkt_ret = _market_median_pct(by_date, signal_date)
     _knife_mult, _knife_txt, _mf_frac, _mkt_floor_txt = _mkt_context(
         (verified[0].get("pct") if verified else None), _mkt_ret, ex)
     if allow_buy:
