@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 59,          # 322: 恐慌日加仓(mkt_boost_tiers)接入计划卡与台账, 仓位封顶同回测
+        "plan_ver": 60,          # 323: 平静带降仓(pool_below)+<11档20% 进计划卡; 322: 恐慌日加仓接入
                                 #      (perf.book), 未买入的票不再污染总复利; 池深闸门改无条件传值
                                 #      (备用池为空时不再误判为满仓)。结构变了必须重算一次。
         "unused_ver_note": 44,  # 278: latest.json 新增 review(昨日买入票接受/破位复核)
@@ -219,12 +219,16 @@ def _boost_mult(pool_n, mkt_ret: float, ex: dict) -> tuple[float, str]:
                 continue
             if _lo is not None and _m < float(_lo):
                 continue
+            _pb = t.get("pool_below")     # 第三百二十三轮: 仅浅池日(pool_n < pool_below)生效
+            if _pb is not None and int(pool_n or 0) >= int(_pb):
+                continue
             _k = float(t.get("mult", 1.0))
         except (TypeError, ValueError):
             continue
         if _k != 1.0:
             mult *= _k
-            notes.append(f"全市场{_m:+.1f}%错杀→{_k:.0%}仓")
+            # 第三百二十三轮: 乘数>1(恐慌错杀加仓) 与 <1(平静带降仓) 用不同措辞
+            notes.append(f"全市场{_m:+.1f}%{'错杀→' if _k > 1 else '平静→'}{_k:.0%}仓")
         break
     for t in (ex.get("pool_n_boost_tiers") or []):
         try:
@@ -360,13 +364,20 @@ def _position_note(ex: dict) -> str:
         pos += (f"; 恐慌日回满仓: 全市场涨跌中位数 ≤{float(_t['mkt_below']):g}% → 撤销评分/池深折价回"
                 f"{float(_t.get('floor', 1.0)):.0%}仓")
         break
+    _mb_txt = []
     for _t in (ex.get("mkt_boost_tiers") or []):
         _hi, _lo = _t.get("mkt_below"), _t.get("mkt_above")
         _rng = (f"[{float(_lo):g}%, {float(_hi):g}%]" if _lo is not None
                 else f"≤{float(_hi):g}%" if _hi is not None else "全区间")
-        pos += (f"; 恐慌加仓: 信号日全市场涨跌中位数落在 {_rng} → 仓位×{float(_t.get('mult', 1.0)):g}"
-                f"(超过100%的部分按融资利率计息)")
-        break
+        _pb = _t.get("pool_below")
+        _s = f"{_rng} → 仓位×{float(_t.get('mult', 1.0)):g}"
+        if _pb is not None:
+            _s += f"(仅达标<{int(_pb)}只)"
+        if float(_t.get("mult", 1.0)) > 1:
+            _s += "(超过100%的部分按融资利率计息)"
+        _mb_txt.append(_s)
+    if _mb_txt:
+        pos += "; 市场状态仓位: 信号日全市场中位涨跌 " + "; ".join(_mb_txt)
     for _t in (ex.get("pool_n_boost_tiers") or []):
         pos += (f"; 池深加仓: 当日达标票 ≥{int(_t.get('min', 0))} 只 → 仓位×"
                 f"{float(_t.get('mult', 1.0)):g}(池越深=越多票同步被错杀)")

@@ -1060,6 +1060,11 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
             if mkt_boost_tiers:
                 _mr = mkt_ret_map.get(p["signal_date"])
                 for _t in mkt_boost_tiers:
+                    # 第三百二十三轮: pool_below —— 该档只在"浅池日"(pool_n < pool_below)生效,
+                    # 深池日(>=41, 已满仓)不参与; 缺省 None = 对所有池生效(旧口径逐位等价)。
+                    _pb = _t.get("pool_below")
+                    if _pb is not None and int(p.get("_pool_n") or 0) >= int(_pb):
+                        continue
                     if "rank_below" in _t or "rank_above" in _t:
                         _rk = mkt_rank_map.get(p["signal_date"])
                         if _rk is None:
