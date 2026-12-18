@@ -1,26 +1,26 @@
 {
- "update_time": "2026-12-18 13:13:20",
- "signal_date": "2026-12-17",
- "config_fp": "7a93bcdeece6",
+ "update_time": "2026-12-18 17:19:02",
+ "signal_date": "2026-12-18",
+ "config_fp": "1133adedb78a",
  "plan": {
-  "buy_date": "2026-12-18",
+  "buy_date": "2026-12-21",
   "buy_point": "开盘集合竞价(09:15-09:25挂单, 09:25成交)",
-  "sell_date": "2026-12-21",
+  "sell_date": "2026-12-22",
   "sell_point": "T+2 开盘集合竞价卖出；若开盘跌停，改为当日收盘卖出",
-  "position": "若开仓: 买入评分第1名 1 只, 最高 100% 总资产仓位; 平日不设缺口门槛, T+1 开盘价直接成交(仅停牌/一字涨停买不到); 池深分档: 当日达标票 ≥41只→100%/≥21只→60%/≥11只→2%/≥0只→15%(达标≠买入只数, 恒买评分第1名; 标了不做的, 深低开仍可由下面的 gap_floor 回满仓); 恐慌加仓: 信号日全市场涨跌中位数落在 ≤-2% → 仓位×2(超过100%的部分按融资利率计息); 出场: T+2 开盘集合竞价卖出；若开盘跌停，改为当日收盘卖出(遵守A股T+1制度, 无当日卖出)"
+  "position": "若开仓: 买入评分第1名 1 只, 最高 100% 总资产仓位; 平日不设缺口门槛, T+1 开盘价直接成交(仅停牌/一字涨停买不到); 池深分档: 当日达标票 ≥41只→100%/≥21只→60%/≥11只→2%/≥0只→20%(达标≠买入只数, 恒买评分第1名; 标了不做的, 深低开仍可由下面的 gap_floor 回满仓); 市场状态仓位: 信号日全市场中位涨跌 ≤-2% → 仓位×2(超过100%的部分按融资利率计息); [-0.5%, 0.5%] → 仓位×0.5(仅达标<41只); 出场: T+2 开盘集合竞价卖出；若开盘跌停，改为当日收盘卖出(遵守A股T+1制度, 无当日卖出)"
  },
  "strategy": "次日开盘买入 · T+2开盘卖出（趋势内缩量回调+次日开盘价成交＋备选补位:隔夜动量/深跌阳线反转/趋势回踩5日线）",
  "regime": {
   "ok": false,
-  "breadth": 0.686,
+  "breadth": 0.622,
   "mkt_above_ma": false,
   "block_days": 10,
   "max_block_days": 0,
   "reenter_frac": null,
   "stress": {
-   "dn": 25,
-   "up": 50,
-   "dn_ratio": 0.448,
+   "dn": 22,
+   "up": 57,
+   "dn_ratio": 0.394,
    "band": {
     "n": 546,
     "mean": 1.26,
@@ -31,15 +31,13 @@
   "note": "大盘风控触发(连续第10日): 次日建议空仓观望"
  },
  "stats": {
-  "universe": 5582,
+  "universe": 5583,
   "mode": "dip",
   "non_st_board": 3053,
-  "liquidity": 686,
-  "price_action": 28,
-  "trend_ok": 12,
-  "scored": 12,
-  "switch_mode": "oversold",
-  "switch_from": "dip",
+  "liquidity": 772,
+  "price_action": 96,
+  "trend_ok": 59,
+  "scored": 59,
   "fallback_counts": {
    "fb1": 1,
    "fb3": 1
@@ -47,69 +45,69 @@
  },
  "picks": [
   {
-   "code": "603629.SH",
-   "name": "利通电子",
-   "close": 54.87,
-   "pct": 1.76,
-   "amount_yi": 16.58,
-   "turnover_rate": 8.41,
-   "vol_ratio": 1.3,
-   "mom20": -13.5,
-   "mom5": -13.21,
-   "vol20": 5.09,
-   "score": 0.0,
-   "_top2": null,
-   "reasons": "回调1.8%、量比1.30(缩量)、20日动量-13%、乖离-12.2%、换手8.4%、次日竞价深低开承接",
-   "strategy": "oversold",
-   "strategy_cn": "深跌阳线反转",
+   "code": "600839.SH",
+   "name": "四川长虹",
+   "close": 6.43,
+   "pct": -4.6,
+   "amount_yi": 24.79,
+   "turnover_rate": 8.21,
+   "vol_ratio": 0.69,
+   "mom20": 21.6,
+   "mom5": -18.4,
+   "vol20": 6.92,
+   "score": 2.26,
+   "_top2": 1.361,
+   "reasons": "回调-4.6%、量比0.69(缩量)、20日动量22%、乖离-11.2%、换手8.2%、次日竞价深低开承接",
+   "strategy": "dip",
+   "strategy_cn": "主力·趋势缩量回调",
    "pa": {
-    "structure": "前波段低点 55.56（现价低 1.2%）",
-    "effort": "涨日量/跌日量 0.94（跌日更放量，供给占优）",
-    "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
-    "retain": "收盘在 20 日区间 8% 处",
-    "relative": "20日相对强弱 -14.9pp（弱于市场中位）",
-    "falsify": "T+1 收盘跌破 53.20（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 55.56",
-    "falsify_price": 53.2,
-    "structure_price": 55.56,
-    "ud_vol20": 0.94,
-    "reject10": 0,
-    "accept10": 0,
-    "rng_pos20": 0.083,
-    "rs20": -14.88
+    "structure": "前波段低点 5.03（现价高 27.8%）",
+    "effort": "涨日量/跌日量 1.78（需求占优）",
+    "auction": "近10日冲高回落 1 次 / 收上前高 1 次",
+    "retain": "收盘在 20 日区间 31% 处",
+    "relative": "20日相对强弱 15.4pp（强于市场中位）",
+    "falsify": "T+1 收盘跌破 6.41（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 5.03",
+    "falsify_price": 6.41,
+    "structure_price": 5.03,
+    "ud_vol20": 1.78,
+    "reject10": 1,
+    "accept10": 1,
+    "rng_pos20": 0.314,
+    "rs20": 15.41
    },
    "pool": "main",
-   "pool_n": 12
+   "pool_n": 59
   },
   {
-   "code": "600860.SH",
-   "name": "京城股份",
-   "close": 7.71,
-   "pct": 6.2,
-   "amount_yi": 1.74,
-   "turnover_rate": 5.11,
-   "vol_ratio": 4.96,
-   "mom20": 7.7,
-   "mom5": 8.59,
-   "vol20": 3.5,
-   "score": 1.004,
-   "_top2": 0.908,
-   "reasons": "涨幅6.2%、量比5.0、均线多头、换手5.1%、20日动量8%｜备用1·隔夜动量",
+   "code": "605189.SH",
+   "name": "富春染织",
+   "close": 15.65,
+   "pct": 3.64,
+   "amount_yi": 3.06,
+   "turnover_rate": 8.05,
+   "vol_ratio": 2.75,
+   "mom20": 22.7,
+   "mom5": 8.15,
+   "vol20": 3.3,
+   "score": 0.885,
+   "_top2": 0.732,
+   "reasons": "涨幅3.6%、量比2.7、均线多头、换手8.1%、20日动量23%｜备用1·隔夜动量",
    "strategy": "momentum",
    "strategy_cn": "隔夜动量",
    "pa": {
-    "structure": "前波段低点 6.24（现价高 23.6%）",
-    "effort": "涨日量/跌日量 1.54（需求占优）",
-    "auction": "近10日冲高回落 0 次 / 收上前高 1 次",
-    "retain": "收盘在 20 日区间 84% 处",
-    "relative": "20日相对强弱 6.3pp（强于市场中位）",
-    "falsify": "T+1 收盘跌破 7.25（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 6.24",
-    "falsify_price": 7.25,
-    "structure_price": 6.24,
-    "ud_vol20": 1.54,
-    "reject10": 0,
-    "accept10": 1,
-    "rng_pos20": 0.845,
-    "rs20": 6.28
+    "structure": "前波段低点 12.50（现价高 25.2%）",
+    "effort": "涨日量/跌日量 2.66（需求占优）",
+    "auction": "近10日冲高回落 1 次 / 收上前高 0 次",
+    "retain": "收盘在 20 日区间 81% 处",
+    "relative": "20日相对强弱 16.6pp（强于市场中位）",
+    "falsify": "T+1 收盘跌破 15.30（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 12.50",
+    "falsify_price": 15.3,
+    "structure_price": 12.5,
+    "ud_vol20": 2.66,
+    "reject10": 1,
+    "accept10": 0,
+    "rng_pos20": 0.808,
+    "rs20": 16.61
    },
    "pool": "fb1",
    "pool_n": 0
@@ -117,64 +115,64 @@
   {
    "code": "002026.SZ",
    "name": "山东威达",
-   "close": 13.29,
-   "pct": 0.23,
-   "amount_yi": 2.38,
-   "turnover_rate": 4.07,
-   "vol_ratio": 0.57,
-   "mom20": 28.2,
-   "mom5": -1.85,
-   "vol20": 5.27,
-   "score": 1.564,
-   "_top2": 0.75,
-   "reasons": "回踩0.2%、距5日线-1.3%、量比0.57(缩量)、20日动量28%、20日线向上｜备用3·趋势回踩5日线",
+   "close": 13.19,
+   "pct": -0.75,
+   "amount_yi": 1.72,
+   "turnover_rate": 2.95,
+   "vol_ratio": 0.56,
+   "mom20": 33.7,
+   "mom5": -4.56,
+   "vol20": 5.09,
+   "score": 1.514,
+   "_top2": 1.28,
+   "reasons": "回踩-0.8%、距5日线-1.2%、量比0.56(缩量)、20日动量34%、20日线向上｜备用3·趋势回踩5日线",
    "strategy": "pullback",
    "strategy_cn": "趋势回踩5日线",
    "pa": {
-    "structure": "前波段低点 9.68（现价高 37.2%）",
-    "effort": "涨日量/跌日量 1.37（需求占优）",
-    "auction": "近10日冲高回落 0 次 / 收上前高 1 次",
-    "retain": "收盘在 20 日区间 57% 处",
-    "relative": "20日相对强弱 26.8pp（强于市场中位）",
-    "falsify": "T+1 收盘跌破 12.98（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 9.68",
-    "falsify_price": 12.98,
+    "structure": "前波段低点 9.68（现价高 36.2%）",
+    "effort": "涨日量/跌日量 1.35（需求占优）",
+    "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+    "retain": "收盘在 20 日区间 56% 处",
+    "relative": "20日相对强弱 27.6pp（强于市场中位）",
+    "falsify": "T+1 收盘跌破 13.07（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 9.68",
+    "falsify_price": 13.07,
     "structure_price": 9.68,
-    "ud_vol20": 1.37,
+    "ud_vol20": 1.35,
     "reject10": 0,
-    "accept10": 1,
-    "rng_pos20": 0.572,
-    "rs20": 26.77
+    "accept10": 0,
+    "rng_pos20": 0.556,
+    "rs20": 27.6
    },
    "pool": "fb3",
    "pool_n": 0
   }
  ],
  "review": {
-  "publish_date": "2026-12-16",
-  "buy_date": "2026-12-17",
-  "bought": false,
-  "sys_state": "void",
-  "gap_pct": -1.494,
+  "publish_date": "2026-12-17",
+  "buy_date": "2026-12-18",
+  "bought": true,
+  "sys_state": "planned",
+  "gap_pct": null,
   "floor_pct": null,
-  "planned_pos_pct": 60.0,
+  "planned_pos_pct": 2.0,
   "items": [
    {
-    "code": "002026.SZ",
-    "name": "山东威达",
-    "close": 13.29,
-    "pct": 0.23,
-    "high_ref": 13.54,
-    "low_ref": 12.98,
-    "state": "neutral"
+    "code": "603629.SH",
+    "name": "利通电子",
+    "close": 53.15,
+    "pct": -3.13,
+    "high_ref": 55.56,
+    "low_ref": 53.2,
+    "state": "break"
    }
   ],
   "n_accept": 0,
-  "n_break": 0
+  "n_break": 1
  },
  "capacity": {
-  "code": "603629.SH",
-  "amt_yi": 16.58,
-  "cap_open_wan": 230.5,
+  "code": "600839.SH",
+  "amt_yi": 24.79,
+  "cap_open_wan": 344.6,
   "ladder": [
    {
     "wan": 10,
@@ -190,10 +188,10 @@
    },
    {
     "wan": 300,
-    "wait": 3
+    "wait": 1
    }
   ],
-  "sell_open_wan": 242.1,
+  "sell_open_wan": 362.0,
   "sell_ladder": [
    {
     "wan": 10,
@@ -205,82 +203,81 @@
    },
    {
     "wan": 100,
-    "wait": 3
+    "wait": 1
    },
    {
     "wan": 300,
-    "wait": 15
+    "wait": 5
    }
   ]
  },
  "fillin": null,
  "plans": {
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-18",
   "main": {
    "strategy": "dip",
    "strategy_cn": "主方案 · 抄底(缩量阴线回调)",
-   "code": "603629.SH",
-   "name": "利通电子",
-   "close": 54.87,
-   "pct": 1.76,
-   "score": 0.0,
+   "code": "600839.SH",
+   "name": "四川长虹",
+   "close": 6.43,
+   "pct": -4.6,
+   "score": 2.26,
    "score_kind": "横截面 z 分(当日同池比较, 非 0~100)",
    "score_band": {
-    "band": "< 1.0（低于质量门槛）",
-    "n15": 0,
-    "m15": null,
-    "w15": null,
-    "nall": 0,
-    "mall": null,
-    "wall": null,
-    "below_gate": true
+    "band": "≥ 1.8",
+    "n15": 94,
+    "m15": 1.49,
+    "w15": 59.6,
+    "nall": 163,
+    "mall": 1.063,
+    "wall": 57.1
    },
-   "signal": "回调1.8%、量比1.30(缩量)、20日动量-13%、乖离-12.2%、换手8.4%、次日竞价深低开承接",
+   "signal": "回调-4.6%、量比0.69(缩量)、20日动量22%、乖离-11.2%、换手8.2%、次日竞价深低开承接",
    "observe": [
-    "系统口径: 可按 2% 仓位参与",
+    "系统口径: 可按 100% 仓位参与",
     "开盘涨幅 < 10% 且非一字/非停牌才买得到 [回测口径]",
-    "价格行为·前波段低点 55.56（现价低 1.2%）",
-    "价格行为·涨日量/跌日量 0.94（跌日更放量，供给占优）",
-    "价格行为·近10日冲高回落 0 次 / 收上前高 0 次",
-    "价格行为·收盘在 20 日区间 8% 处",
-    "价格行为·20日相对强弱 -14.9pp（弱于市场中位）"
+    "价格行为·前波段低点 5.03（现价高 27.8%）",
+    "价格行为·涨日量/跌日量 1.78（需求占优）",
+    "价格行为·近10日冲高回落 1 次 / 收上前高 1 次",
+    "价格行为·收盘在 20 日区间 31% 处",
+    "价格行为·20日相对强弱 15.4pp（强于市场中位）"
    ],
    "abort": [
     "开盘涨幅 >= 10%(一字/接近涨停) [回测口径]",
     "停牌或全天无成交 [回测口径]",
     "开盘跌幅 <= -5%: 深破位, 修复概率显著下降 [未回测, 经验规则]",
-    "价格行为反证: T+1 收盘跌破 53.20（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 55.56"
+    "价格行为反证: T+1 收盘跌破 6.41（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 5.03"
    ],
    "pa": {
-    "structure": "前波段低点 55.56（现价低 1.2%）",
-    "effort": "涨日量/跌日量 0.94（跌日更放量，供给占优）",
-    "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
-    "retain": "收盘在 20 日区间 8% 处",
-    "relative": "20日相对强弱 -14.9pp（弱于市场中位）",
-    "falsify": "T+1 收盘跌破 53.20（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 55.56",
-    "falsify_price": 53.2,
-    "structure_price": 55.56,
-    "ud_vol20": 0.94,
-    "reject10": 0,
-    "accept10": 0,
-    "rng_pos20": 0.083,
-    "rs20": -14.88
+    "structure": "前波段低点 5.03（现价高 27.8%）",
+    "effort": "涨日量/跌日量 1.78（需求占优）",
+    "auction": "近10日冲高回落 1 次 / 收上前高 1 次",
+    "retain": "收盘在 20 日区间 31% 处",
+    "relative": "20日相对强弱 15.4pp（强于市场中位）",
+    "falsify": "T+1 收盘跌破 6.41（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 5.03",
+    "falsify_price": 6.41,
+    "structure_price": 5.03,
+    "ud_vol20": 1.78,
+    "reject10": 1,
+    "accept10": 1,
+    "rng_pos20": 0.314,
+    "rs20": 15.41
    },
    "exit": "T+2 当日 15:00 收盘集合竞价卖出(持满整个 T+2 交易日)",
    "dates": {
-    "signal": "2026-12-17",
-    "buy": "2026-12-18",
-    "exit": "2026-12-21",
+    "signal": "2026-12-18",
+    "buy": "2026-12-21",
+    "exit": "2026-12-22",
     "hold_trading_days": 1,
     "exact": true,
     "note": "T 日收盘出信号 → T+1 开盘买入 → T+2 收盘卖出, 占用 2 个交易日"
    },
    "system_ok": true,
-   "position_pct": 2.0,
+   "position_pct": 100.0,
    "limit_order": {
     "place_by": "09:24",
-    "price": 54.87,
-    "deep_gap_price": 53.5,
+    "price": 6.43,
+    "deep_gap_price": 6.27,
     "deep_gap_frac": 1.0,
     "fill_rule": "集合竞价撮合价 <= 挂单价才成交; 成交价即开盘价, 无滑点",
     "sell_rule": "T+2 日 14:57 后挂跌停价卖出; 收盘集合竞价统一结算价为当日收盘价, 无滑点",
@@ -342,22 +339,22 @@
  },
  "t1_decision": {
   "allow_buy": true,
-  "buy_note": "风控中(连续第10日): 按100%仓位参与, 开盘价直接买入(不设缺口门槛); 最终仓位 2%(池深分档×0.02)",
+  "buy_note": "风控中(连续第10日): 按100%仓位参与, 开盘价直接买入(不设缺口门槛)",
   "panic_day": false,
   "floor_pct": null,
-  "position_pct": 2.0,
+  "position_pct": 100.0,
   "month_gain_pct": 0.0,
   "month_cap_active": false,
   "cap_note": "",
   "score_gate": 0.0,
-  "top_score": 0.0,
+  "top_score": 2.26,
   "gate_blocked": false,
   "score_tier_mult": null,
   "score_tier_note": null,
-  "pool_n": 12,
-  "pool_tier_mult": 0.02,
-  "pool_tier_note": "达标12只→2%仓(仅买评分第1名)",
-  "mkt_ret_pct": 0.0,
+  "pool_n": 59,
+  "pool_tier_mult": 1.0,
+  "pool_tier_note": null,
+  "mkt_ret_pct": -0.66,
   "knife_mult": null,
   "knife_note": null,
   "mkt_floor_note": null,
@@ -365,44 +362,44 @@
   "steps": [
    {
     "rank": 1,
-    "code": "603629.SH",
-    "name": "利通电子",
-    "score": 0.0,
-    "close": 54.87,
-    "pct": 1.76,
+    "code": "600839.SH",
+    "name": "四川长虹",
+    "score": 2.26,
+    "close": 6.43,
+    "pct": -4.6,
     "pool": "main",
-    "strategy": "oversold",
-    "strategy_cn": "深跌阳线反转",
-    "pool_n": 12,
-    "rule": "9:25集合竞价按开盘价直接买入(不设缺口门槛; 涨幅 < 10%、未停牌未一字) → 按2%仓位买入",
+    "strategy": "dip",
+    "strategy_cn": "主力·趋势缩量回调",
+    "pool_n": 59,
+    "rule": "9:25集合竞价按开盘价直接买入(不设缺口门槛; 涨幅 < 10%、未停牌未一字) → 按100%仓位买入",
     "fallback": "不达标 → 顺延第2名"
    },
    {
     "rank": 2,
-    "code": "600860.SH",
-    "name": "京城股份",
-    "score": 1.004,
-    "close": 7.71,
-    "pct": 6.2,
+    "code": "605189.SH",
+    "name": "富春染织",
+    "score": 0.885,
+    "close": 15.65,
+    "pct": 3.64,
     "pool": "fb1",
     "strategy": "momentum",
     "strategy_cn": "隔夜动量",
     "pool_n": 0,
-    "rule": "9:25集合竞价按开盘价直接买入(不设缺口门槛; 涨幅 < 10%、未停牌未一字) → 按2%仓位买入",
+    "rule": "9:25集合竞价按开盘价直接买入(不设缺口门槛; 涨幅 < 10%、未停牌未一字) → 按100%仓位买入",
     "fallback": "不达标 → 顺延第3名"
    },
    {
     "rank": 3,
     "code": "002026.SZ",
     "name": "山东威达",
-    "score": 1.564,
-    "close": 13.29,
-    "pct": 0.23,
+    "score": 1.514,
+    "close": 13.19,
+    "pct": -0.75,
     "pool": "fb3",
     "strategy": "pullback",
     "strategy_cn": "趋势回踩5日线",
     "pool_n": 0,
-    "rule": "9:25集合竞价按开盘价直接买入(不设缺口门槛; 涨幅 < 10%、未停牌未一字) → 按2%仓位买入",
+    "rule": "9:25集合竞价按开盘价直接买入(不设缺口门槛; 涨幅 < 10%、未停牌未一字) → 按100%仓位买入",
     "fallback": ""
    }
   ],
@@ -410,20 +407,20 @@
   "empty_funnel": null,
   "verdict": {
    "action": "buy",
-   "label": "今日买入 2% 仓",
+   "label": "今日买入 100% 仓",
    "why": "开盘直接买，不设缺口门槛",
    "factors": []
   }
  },
  "monitor": {
   "level": "样本不足",
-  "n": 7,
+  "n": 8,
   "window": 20,
-  "mean_pct": 2.25,
-  "win_pct": 57.1,
-  "note": "已结算7/20笔, 随实盘积累自动生效(期间维持现有风控纪律)",
+  "mean_pct": 2.09,
+  "win_pct": 62.5,
+  "note": "已结算8/20笔, 随实盘积累自动生效(期间维持现有风控纪律)",
   "benchmark_mean_pct": 1.075,
-  "drift_pct": 1.18,
+  "drift_pct": 1.01,
   "thresholds": {
    "watch_mean_pct": 1.0,
    "warn_mean_pct": 0.0,
@@ -439,7 +436,7 @@
  },
  "wait": {
   "last_fill": "2026-12-07",
-  "days": 10,
+  "days": 11,
   "pct_rank": 75.0,
   "n30": 1,
   "hist30": 6.3,
@@ -454,19 +451,33 @@
  },
  "perf": {
   "rule": "T+1 开盘满仓买入 → T+2 开盘卖出",
-  "compound_pct": 87.78,
-  "n": 230,
+  "compound_pct": 90.19,
+  "n": 231,
   "recent": [
+   {
+    "signal_date": "2026-12-18",
+    "buy_date": "2026-12-21",
+    "sell_date": "2026-12-22",
+    "code": "600839.SH",
+    "name": "四川长虹",
+    "buy_px": null,
+    "sell_px": null,
+    "ret_pct": null,
+    "state": "待买入",
+    "sys_state": null,
+    "sys_pos": 100.0,
+    "traded": null
+   },
    {
     "signal_date": "2026-12-17",
     "buy_date": "2026-12-18",
     "sell_date": "2026-12-21",
     "code": "603629.SH",
     "name": "利通电子",
-    "buy_px": null,
+    "buy_px": 55.79,
     "sell_px": null,
     "ret_pct": null,
-    "state": "待买入",
+    "state": "待结算",
     "sys_state": "planned",
     "sys_pos": 2.0,
     "traded": false
@@ -478,9 +489,9 @@
     "code": "002026.SZ",
     "name": "山东威达",
     "buy_px": 13.26,
-    "sell_px": null,
-    "ret_pct": null,
-    "state": "待结算",
+    "sell_px": 13.43,
+    "ret_pct": 1.28,
+    "state": "已结算",
     "sys_state": "void",
     "sys_pos": 60.0,
     "traded": false
@@ -724,49 +735,44 @@
     "sys_state": "closed",
     "sys_pos": 15.0,
     "src": "replay"
-   },
-   {
-    "signal_date": "2026-11-20",
-    "buy_date": "2026-11-23",
-    "sell_date": "2026-11-24",
-    "code": "002443.SZ",
-    "name": "金洲管道",
-    "buy_px": 8.7,
-    "sell_px": 9.25,
-    "ret_pct": 6.22,
-    "state": "已结算",
-    "sys_state": "closed",
-    "sys_pos": 15.0,
-    "src": "replay"
    }
   ],
   "months": [
    {
     "month": "2026-12",
-    "n": 11,
-    "n_all": 13,
-    "avg": 0.85,
-    "win": 54.5,
-    "sum": 9.39,
-    "comp": 8.02,
+    "n": 12,
+    "n_all": 14,
+    "avg": 0.89,
+    "win": 58.3,
+    "sum": 10.67,
+    "comp": 9.4,
     "items": [
      {
-      "signal_date": "2026-12-17",
-      "code": "603629.SH",
-      "name": "利通电子",
+      "signal_date": "2026-12-18",
+      "code": "600839.SH",
+      "name": "四川长虹",
       "buy_px": null,
       "sell_px": null,
       "ret_pct": null,
       "state": "待买入"
      },
      {
+      "signal_date": "2026-12-17",
+      "code": "603629.SH",
+      "name": "利通电子",
+      "buy_px": 55.79,
+      "sell_px": null,
+      "ret_pct": null,
+      "state": "待结算"
+     },
+     {
       "signal_date": "2026-12-16",
       "code": "002026.SZ",
       "name": "山东威达",
       "buy_px": 13.26,
-      "sell_px": null,
-      "ret_pct": null,
-      "state": "待结算"
+      "sell_px": 13.43,
+      "ret_pct": 1.28,
+      "state": "已结算"
      },
      {
       "signal_date": "2026-12-15",
@@ -5182,25 +5188,25 @@
   ],
   "n_years": 13.1,
   "y1": {
-   "worst": -18.4,
-   "p10": 7.3,
-   "median": 44.3,
-   "neg": 5.1
+   "worst": -13.2,
+   "p10": 10.6,
+   "median": 48.8,
+   "neg": 4.0
   },
   "y3": {
-   "worst": 22.0,
-   "median": 170.2
+   "worst": 35.7,
+   "median": 193.8
   },
   "dd1": {
-   "median": -15.8,
-   "worst": -23.3
+   "median": -13.8,
+   "worst": -19.5
   },
   "flat": {
    "n": 2,
    "total": 14,
    "years": [
-    "2013 +6.7%",
-    "2020 +3.1%"
+    "2013 +9.3%",
+    "2020 +3.4%"
    ]
   }
  },
@@ -5360,9 +5366,12 @@
   }
  },
  "data_quality": {
-  "anomalies": [],
+  "anomalies": [
+   "新股上市首日1只(920097.BJ等, pct脏值已在指标层置NaN, 正常)",
+   "疑似除权: pct与收盘昨收不一致共3条(600132.SH, 600519.SH, 603508.SH等, 除权日属正常)"
+  ],
   "errors": [],
-  "rows": 5582
+  "rows": 5583
  },
  "disclaimer": "本候选池为量化模型自动生成, 仅供研究参考, 不构成任何投资建议。股市有风险, 入市需谨慎。"
 }
