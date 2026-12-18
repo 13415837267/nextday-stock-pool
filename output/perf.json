@@ -3246,7 +3246,7 @@
    "sell_px": null,
    "ret_pct": null,
    "state": "待结算",
-   "sys_state": "planned",
+   "sys_state": "void",
    "sys_pos": 2.0,
    "traded": false
   },
@@ -3260,9 +3260,9 @@
    "sell_px": null,
    "ret_pct": null,
    "state": "待买入",
-   "sys_state": null,
+   "sys_state": "planned",
    "sys_pos": 100.0,
-   "traded": null
+   "traded": false
   }
  ]
 }

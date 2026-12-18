@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 60,          # 323: 平静带降仓(pool_below)+<11档20% 进计划卡; 322: 恐慌日加仓接入
+        "plan_ver": 61,          # 324: 执行期"买入日全市场开盘缺口≤-1%→×2"入计划卡; 323: 平静带; 322: 恐慌日
                                 #      (perf.book), 未买入的票不再污染总复利; 池深闸门改无条件传值
                                 #      (备用池为空时不再误判为满仓)。结构变了必须重算一次。
         "unused_ver_note": 44,  # 278: latest.json 新增 review(昨日买入票接受/破位复核)
@@ -212,6 +212,10 @@ def _boost_mult(pool_n, mkt_ret: float, ex: dict) -> tuple[float, str]:
     except (TypeError, ValueError):
         _m = 0.0
     for t in (ex.get("mkt_boost_tiers") or []):
+        # 第三百二十四轮: open_below/open_above 是买入日 9:25 才可见的执行期条件,
+        # 盘后出计划时无法求值 -> 跳过(由计划卡文案注明"若…则…", 回测在 do_buy 求值)。
+        if "open_below" in t or "open_above" in t:
+            continue
         try:
             _hi = t.get("mkt_below")
             _lo = t.get("mkt_above")
@@ -365,7 +369,18 @@ def _position_note(ex: dict) -> str:
                 f"{float(_t.get('floor', 1.0)):.0%}仓")
         break
     _mb_txt = []
+    _og_txt = []
     for _t in (ex.get("mkt_boost_tiers") or []):
+        if "open_below" in _t or "open_above" in _t:
+            # 第三百二十四轮: 买入日(T+1)9:25 集合竞价可见的全市场开盘缺口条件
+            _ob, _oa = _t.get("open_below"), _t.get("open_above")
+            _rg = (f"≤{float(_ob):g}%" if _ob is not None else
+                   f"≥{float(_oa):g}%" if _oa is not None else "全区间")
+            _s2 = f"T+1开盘全市场中位缺口{_rg} → 仓位×{float(_t.get('mult', 1.0)):g}"
+            if _t.get("pool_below") is not None:
+                _s2 += f"(仅达标<{int(_t['pool_below'])}只)"
+            _og_txt.append(_s2)
+            continue
         _hi, _lo = _t.get("mkt_below"), _t.get("mkt_above")
         _rng = (f"[{float(_lo):g}%, {float(_hi):g}%]" if _lo is not None
                 else f"≤{float(_hi):g}%" if _hi is not None else "全区间")
@@ -378,6 +393,19 @@ def _position_note(ex: dict) -> str:
         _mb_txt.append(_s)
     if _mb_txt:
         pos += "; 市场状态仓位: 信号日全市场中位涨跌 " + "; ".join(_mb_txt)
+    for _t in (ex.get("mkt_open_boost_tiers") or []):
+        _ob, _oa = _t.get("open_below"), _t.get("open_above")
+        _rg2 = (f"≤{float(_ob):g}%" if _ob is not None else
+                f"≥{float(_oa):g}%" if _oa is not None else "全区间")
+        _s3 = f"T+1开盘全市场中位缺口{_rg2}"
+        if _t.get("mkt_below") is not None:
+            _s3 += f"且信号日全市场中位涨跌≤{float(_t['mkt_below']):g}%"
+        if _t.get("mkt_above") is not None:
+            _s3 += f"且信号日全市场中位涨跌≥{float(_t['mkt_above']):g}%"
+        _s3 += f" → 仓位×{float(_t.get('mult', 1.0)):g}"
+        _og_txt.append(_s3)
+    if _og_txt:
+        pos += "; 执行期仓位: " + "; ".join(_og_txt) + "(开盘集合竞价可见, 与盘后仓位叠乘)"
     for _t in (ex.get("pool_n_boost_tiers") or []):
         pos += (f"; 池深加仓: 当日达标票 ≥{int(_t.get('min', 0))} 只 → 仓位×"
                 f"{float(_t.get('mult', 1.0)):g}(池越深=越多票同步被错杀)")

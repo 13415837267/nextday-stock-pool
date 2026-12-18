@@ -402,6 +402,8 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
     knife_tiers = ex.get("knife_tiers") or []           # 阴跌刀口保护(第一百零三轮): [{mkt_above, res_below, mult}]
     mkt_floor_tiers = ex.get("mkt_floor_tiers") or []   # 全市场恐慌日回满仓: [{mkt_below, floor}]
     mkt_boost_tiers = ex.get("mkt_boost_tiers") or []   # 第一百七十三轮: 恐慌日超配 [{mkt_below, mult}]
+    # 第三百二十四轮: 买入日(T+1)开盘全市场缺口加仓（9:25 集合竞价可见的执行期信息; 独立叠乘）。
+    mkt_open_boost_tiers = ex.get("mkt_open_boost_tiers") or []
     # 第一百七十五轮: 波动率状态加仓 [{vol_above, vol_below, mult}]。
     # 与 mkt_boost_tiers 的区别是**维度**: 后者看单日跌幅(事件), 前者看 20 日波动率(状态)。
     # 状态与事件不重合 —— 一段持续阴跌里每天都跌 0.3%, 单日跌幅够不上 -1%, 但波动率已抬到高位。
@@ -461,6 +463,29 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                           index=list(main_dates), dtype="float64")
         _vol = _vseq.rolling(_vol_win, min_periods=max(10, _vol_win // 2)).std()
         mkt_vol_map = {str(k): float(v) for k, v in _vol.items() if np.isfinite(v)}
+    # 第三百二十四轮: 买入日(T+1)集合竞价开盘时可见的"全市场开盘缺口中位数" ——
+    # 把 T+1 每天每只票 open/pre_close-1 取中位数(%); 9:25 集合竞价结束即知,
+    # 属于执行时点信息(与信号日收盘的 mkt_ret_map 是两个时点)。仅在配置了
+    # open_below/open_above 档时才计算, 缺省空 -> 与旧口径逐位等价。
+    mkt_open_gap_map: dict[str, float] = {}
+    _need_og = bool(mkt_open_boost_tiers) or any(
+        ("open_below" in _t or "open_above" in _t) for _t in mkt_boost_tiers)
+    if _need_og:
+        for _d in main_dates:
+            _dd = by_date.get(_d)
+            if _dd is None or not len(_dd):
+                continue
+            if "open" not in _dd.columns or "pre_close" not in _dd.columns:
+                continue
+            _o = _dd["open"].to_numpy(dtype="float64")
+            _pc = _dd["pre_close"].to_numpy(dtype="float64")
+            _m0 = np.isfinite(_o) & np.isfinite(_pc) & (_o > 0) & (_pc > 0)
+            if "is_paused" in _dd.columns:
+                _m0 &= (_dd["is_paused"].to_numpy() == 0)
+            _gg = (_o[_m0] / _pc[_m0] - 1.0) * 100.0
+            _gg = _gg[np.abs(_gg) < 30.0]
+            if len(_gg):
+                mkt_open_gap_map[_d] = float(np.median(_gg))
     _env_ms = os.environ.get("BT_MIN_SCORE")   # 第一百七十八轮: 评分绝对门槛实验开关
     min_top1_score = float(_env_ms) if _env_ms else ex.get("min_top1_score")     # 可选: 当日top1评分低于该值则放弃买入(质量门槛)
     gate_scale = bool(ex.get("score_gate_pool_scale", False))   # 第一百轮: 门槛按池内z分理论上限缩放
@@ -831,6 +856,7 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                     continue
             qualified.append({**p, "_row": row, "_gap": gap, "_lim_px": _lim_px,
                               "_pct_sig": _pct_sig,
+                              "_mg": mkt_open_gap_map.get(d),   # 第三百二十四轮: 买入日全市场开盘缺口中位(%)
                               # 第二百七十八轮: T 日最高, 供"接受"判定(T+1 收盘站上它)
                               "_sig_high": (float(sig_row.loc[
                                   sig_row["ts_code"] == p["code"], "high"].iloc[0])
@@ -1065,6 +1091,20 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                     _pb = _t.get("pool_below")
                     if _pb is not None and int(p.get("_pool_n") or 0) >= int(_pb):
                         continue
+                    # 第三百二十四轮: 买入日开盘缺口档（T+1 9:25 集合竞价后可见）。
+                    # open_below/open_above 与 mkt_below/mkt_above 互斥; 同一列表按顺序首条命中即止。
+                    if "open_below" in _t or "open_above" in _t:
+                        _og = p.get("_mg")
+                        if _og is None:
+                            continue
+                        _ob = _t.get("open_below")
+                        if _ob is not None and _og > float(_ob):
+                            continue
+                        _oa = _t.get("open_above")
+                        if _oa is not None and _og < float(_oa):
+                            continue
+                        pick_frac *= float(_t.get("mult", 1.0))
+                        break
                     if "rank_below" in _t or "rank_above" in _t:
                         _rk = mkt_rank_map.get(p["signal_date"])
                         if _rk is None:
@@ -1087,6 +1127,31 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                     pick_frac *= float(_t.get("mult", 1.0))
                     break
 
+            # 第三百二十四轮: 买入日(T+1)开盘全市场缺口加仓 —— 执行期信息(9:25 集合竞价后可见),
+            # 与信号日收盘口径的 mkt_boost_tiers 独立叠乘(同一日可叠乘);
+            # 可选 mkt_below/mkt_above 追加"信号日全市场中位涨跌"前置条件(复合条件)。
+            if mkt_open_boost_tiers:
+                _og = p.get("_mg")
+                if _og is not None:
+                    _mr2 = mkt_ret_map.get(p["signal_date"])
+                    for _t in mkt_open_boost_tiers:
+                        _ob = _t.get("open_below")
+                        if _ob is not None and _og > float(_ob):
+                            continue
+                        _oa = _t.get("open_above")
+                        if _oa is not None and _og < float(_oa):
+                            continue
+                        _hi = _t.get("mkt_below")
+                        if _hi is not None and (_mr2 is None or _mr2 > float(_hi)):
+                            continue
+                        _lo = _t.get("mkt_above")
+                        if _lo is not None and (_mr2 is None or _mr2 < float(_lo)):
+                            continue
+                        _pb = _t.get("pool_below")
+                        if _pb is not None and int(p.get("_pool_n") or 0) >= int(_pb):
+                            continue
+                        pick_frac *= float(_t.get("mult", 1.0))
+                        break
             # 第一百七十五轮: 波动率状态加仓(与上面的事件加仓独立叠乘)。
             if vol_boost_tiers:
                 _mv = mkt_vol_map.get(p["signal_date"])
