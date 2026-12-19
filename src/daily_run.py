@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 63,          # 326: 平静档执行期豁免(skip_if_open_below); 325: 档位再平衡; 324: 开盘缺口×2
+        "plan_ver": 64,          # 327: 11-21档 2%→0.5%(唯一负期望档压到最低); 326: 平静档豁免; 325: 再平衡
                                 #      (perf.book), 未买入的票不再污染总复利; 池深闸门改无条件传值
                                 #      (备用池为空时不再误判为满仓)。结构变了必须重算一次。
         "unused_ver_note": 44,  # 278: latest.json 新增 review(昨日买入票接受/破位复核)
@@ -350,7 +350,9 @@ def _position_note(ex: dict) -> str:
             else:
                 _merged.append((t["min"], _m))
         seg = "/".join(
-            (f"≥{int(mn)}只→不做" if m <= 0 else f"≥{int(mn)}只→{m:.0%}")
+            (f"≥{int(mn)}只→不做" if m <= 0 else
+             f"≥{int(mn)}只→{m * 100:.1f}%" if m < 0.01 else
+             f"≥{int(mn)}只→{m:.0%}")
             for mn, m in _merged)
         pos += (f"; 池深分档: 当日达标票 {seg}"
                 f"(达标≠买入只数, 恒买评分第1名; 标了不做的, 深低开仍可由下面的 gap_floor 回满仓)")
