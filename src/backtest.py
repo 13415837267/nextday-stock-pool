@@ -1091,6 +1091,13 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                     _pb = _t.get("pool_below")
                     if _pb is not None and int(p.get("_pool_n") or 0) >= int(_pb):
                         continue
+                    # 第三百二十六轮: skip_if_open_below —— 买入日(T+1 9:25)全市场中位缺口
+                    # <= 该值时本档不生效(平稳档不再给已被缺口档确认的恐慌晨打折); 缺省 None 等价旧口径。
+                    _sib = _t.get("skip_if_open_below")
+                    if _sib is not None:
+                        _ogv = p.get("_mg")
+                        if _ogv is not None and _ogv <= float(_sib):
+                            continue
                     # 第三百二十四轮: 买入日开盘缺口档（T+1 9:25 集合竞价后可见）。
                     # open_below/open_above 与 mkt_below/mkt_above 互斥; 同一列表按顺序首条命中即止。
                     if "open_below" in _t or "open_above" in _t:

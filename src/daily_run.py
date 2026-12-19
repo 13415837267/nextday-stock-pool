@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 62,          # 325: 档位再平衡(21-41 50%, <11 25%); 324: 执行期开盘缺口×2; 323: 平静带
+        "plan_ver": 63,          # 326: 平静档执行期豁免(skip_if_open_below); 325: 档位再平衡; 324: 开盘缺口×2
                                 #      (perf.book), 未买入的票不再污染总复利; 池深闸门改无条件传值
                                 #      (备用池为空时不再误判为满仓)。结构变了必须重算一次。
         "unused_ver_note": 44,  # 278: latest.json 新增 review(昨日买入票接受/破位复核)
@@ -388,6 +388,9 @@ def _position_note(ex: dict) -> str:
         _s = f"{_rng} → 仓位×{float(_t.get('mult', 1.0)):g}"
         if _pb is not None:
             _s += f"(仅达标<{int(_pb)}只)"
+        if _t.get("skip_if_open_below") is not None:
+            # 第三百二十六轮: 执行期豁免 —— T+1 开盘全市场中位缺口≤该值时本档不生效
+            _s += f"(若T+1开盘全市场中位缺口≤{float(_t['skip_if_open_below']):g}%则本档不生效)"
         if float(_t.get("mult", 1.0)) > 1:
             _s += "(超过100%的部分按融资利率计息)"
         _mb_txt.append(_s)
