@@ -1,7 +1,18 @@
-generated: '2026-12-18'
-count: 0
-scanned_tiers: 2
-proposals: []
+generated: '2026-12-20'
+count: 1
+scanned_tiers: 4
+proposals:
+- id: abl_mkt_open_boost_tiers
+  kind: structure
+  patch:
+    execution.mkt_open_boost_tiers: []
+  reason_tag: ablation
+  direction: boost
+  question: '`execution.mkt_open_boost_tiers` 这套加仓档，是真 alpha 还是拟合？'
+  rationale: '当前 1 档：[{"open_below": -1.0, "mult": 2.0}]，最高系数 2 > 1，方向是**放大敞口**。清空后若全史收益/卡玛显著下降，说明它吃到的是真实错杀修复；若无差异，说明上一轮看到的效果来自窗口运气；若收益降但回撤也降，它只是杠杆的变形，应改回纯杠杆。 这是存在性审计，不产生任何新数值。'
+  base_patch:
+  - open_below: -1.0
+    mult: 2.0
 orphans: []
 shadows: []
 complete: true
