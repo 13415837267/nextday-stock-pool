@@ -404,6 +404,8 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
     mkt_boost_tiers = ex.get("mkt_boost_tiers") or []   # 第一百七十三轮: 恐慌日超配 [{mkt_below, mult}]
     # 第三百二十四轮: 买入日(T+1)开盘全市场缺口加仓（9:25 集合竞价可见的执行期信息; 独立叠乘）。
     mkt_open_boost_tiers = ex.get("mkt_open_boost_tiers") or []
+    # 第三百二十八轮: 执行期结构位加仓 —— 买入日开盘价相对信号日最低价(浅破位/站上低点等)。
+    open_structure_tiers = ex.get("open_structure_tiers") or []
     # 第一百七十五轮: 波动率状态加仓 [{vol_above, vol_below, mult}]。
     # 与 mkt_boost_tiers 的区别是**维度**: 后者看单日跌幅(事件), 前者看 20 日波动率(状态)。
     # 状态与事件不重合 —— 一段持续阴跌里每天都跌 0.3%, 单日跌幅够不上 -1%, 但波动率已抬到高位。
@@ -854,8 +856,18 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                         1 - float(_pen.get("tol_pct", 0.0)) / 100):
                     trades.append(_trade(p, "skip", d, note="开盘已在结构位下方(破位不接)"))
                     continue
+            # 第三百二十八轮: 买入日开盘相对信号日最低价的位置 —— 用 T 日 low/close 与
+            # 复权 gap 构造(scale-invariant, 免除权日失真): (1+gap)/(low_T/close_T) - 1
+            _rel_low = None
+            _sr_low = sig_row.loc[sig_row["ts_code"] == p["code"], "low"]
+            _sr_cls = sig_row.loc[sig_row["ts_code"] == p["code"], "close"]
+            if len(_sr_low) and len(_sr_cls) and float(_sr_cls.iloc[0]) > 0:
+                _lc = float(_sr_low.iloc[0]) / float(_sr_cls.iloc[0])
+                if _lc > 0:
+                    _rel_low = (1.0 + float(gap)) / _lc - 1.0
             qualified.append({**p, "_row": row, "_gap": gap, "_lim_px": _lim_px,
                               "_pct_sig": _pct_sig,
+                              "_rel_low": _rel_low,
                               "_mg": mkt_open_gap_map.get(d),   # 第三百二十四轮: 买入日全市场开盘缺口中位(%)
                               # 第二百七十八轮: T 日最高, 供"接受"判定(T+1 收盘站上它)
                               "_sig_high": (float(sig_row.loc[
@@ -1153,6 +1165,27 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                             continue
                         _lo = _t.get("mkt_above")
                         if _lo is not None and (_mr2 is None or _mr2 < float(_lo)):
+                            continue
+                        _pb = _t.get("pool_below")
+                        if _pb is not None and int(p.get("_pool_n") or 0) >= int(_pb):
+                            continue
+                        pick_frac *= float(_t.get("mult", 1.0))
+                        break
+            # 第三百二十八轮: 执行期结构位加仓(独立叠乘, 受 pos_frac_cap 封顶)。
+            #   open_below_low: 买入日开盘 < 信号日最低价(破位); gap_above/gap_below 约束自身缺口%区间;
+            #   pool_below 限制适用池深。缺省 [] = 与旧口径逐位等价。
+            if open_structure_tiers:
+                _rl = p.get("_rel_low")
+                if _rl is not None:
+                    _g100s = float(p["_gap"]) * 100.0 if p.get("_gap") is not None else None
+                    for _t in open_structure_tiers:
+                        if _t.get("open_below_low") and not (_rl < 0.0):
+                            continue
+                        _ga = _t.get("gap_above")
+                        if _ga is not None and (_g100s is None or _g100s <= float(_ga)):
+                            continue
+                        _gb = _t.get("gap_below")
+                        if _gb is not None and (_g100s is None or _g100s > float(_gb)):
                             continue
                         _pb = _t.get("pool_below")
                         if _pb is not None and int(p.get("_pool_n") or 0) >= int(_pb):

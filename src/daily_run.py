@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 64,          # 327: 11-21档 2%→0.5%(唯一负期望档压到最低); 326: 平静档豁免; 325: 再平衡
+        "plan_ver": 65,          # 328: 执行期结构位(开盘浅破T日低点×2); 327: 11-21 0.5%; 326: 平静档豁免
                                 #      (perf.book), 未买入的票不再污染总复利; 池深闸门改无条件传值
                                 #      (备用池为空时不再误判为满仓)。结构变了必须重算一次。
         "unused_ver_note": 44,  # 278: latest.json 新增 review(昨日买入票接受/破位复核)
@@ -398,6 +398,21 @@ def _position_note(ex: dict) -> str:
         _mb_txt.append(_s)
     if _mb_txt:
         pos += "; 市场状态仓位: 信号日全市场中位涨跌 " + "; ".join(_mb_txt)
+    _os_txt = []
+    for _t in (ex.get("open_structure_tiers") or []):
+        _cs = []
+        if _t.get("open_below_low"):
+            _cs.append("开盘跌破T日最低价")
+        if _t.get("gap_above") is not None:
+            _cs.append(f"自身缺口>{float(_t['gap_above']):g}%")
+        if _t.get("gap_below") is not None:
+            _cs.append(f"自身缺口≤{float(_t['gap_below']):g}%")
+        _s5 = "且".join(_cs) + f" → 仓位×{float(_t.get('mult', 1.0)):g}"
+        if _t.get("pool_below") is not None:
+            _s5 += f"(仅达标<{int(_t['pool_below'])}只)"
+        _os_txt.append(_s5)
+    if _os_txt:
+        pos += "; 执行期结构位: " + "; ".join(_os_txt) + "(T+1开盘价 vs 信号日最低价, 与上面叠乘)"
     for _t in (ex.get("mkt_open_boost_tiers") or []):
         _ob, _oa = _t.get("open_below"), _t.get("open_above")
         _rg2 = (f"≤{float(_ob):g}%" if _ob is not None else
