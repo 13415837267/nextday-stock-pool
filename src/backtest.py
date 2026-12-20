@@ -859,15 +859,23 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
             # 第三百二十八轮: 买入日开盘相对信号日最低价的位置 —— 用 T 日 low/close 与
             # 复权 gap 构造(scale-invariant, 免除权日失真): (1+gap)/(low_T/close_T) - 1
             _rel_low = None
+            _vs_vwap = None   # 第三百二十九轮: 开盘价相对信号日VWAP(成交均价=amount/vol)的位置
             _sr_low = sig_row.loc[sig_row["ts_code"] == p["code"], "low"]
             _sr_cls = sig_row.loc[sig_row["ts_code"] == p["code"], "close"]
             if len(_sr_low) and len(_sr_cls) and float(_sr_cls.iloc[0]) > 0:
                 _lc = float(_sr_low.iloc[0]) / float(_sr_cls.iloc[0])
                 if _lc > 0:
                     _rel_low = (1.0 + float(gap)) / _lc - 1.0
+                _sr_amt = sig_row.loc[sig_row["ts_code"] == p["code"], "amount"]
+                _sr_vol = sig_row.loc[sig_row["ts_code"] == p["code"], "vol"]
+                if len(_sr_amt) and len(_sr_vol) and float(_sr_vol.iloc[0]) > 0:
+                    _vwap_t = float(_sr_amt.iloc[0]) / float(_sr_vol.iloc[0])
+                    if _vwap_t > 0:
+                        _vs_vwap = (1.0 + float(gap)) * float(_sr_cls.iloc[0]) / _vwap_t - 1.0
             qualified.append({**p, "_row": row, "_gap": gap, "_lim_px": _lim_px,
                               "_pct_sig": _pct_sig,
                               "_rel_low": _rel_low,
+                              "_vs_vwap": _vs_vwap,
                               "_mg": mkt_open_gap_map.get(d),   # 第三百二十四轮: 买入日全市场开盘缺口中位(%)
                               # 第二百七十八轮: T 日最高, 供"接受"判定(T+1 收盘站上它)
                               "_sig_high": (float(sig_row.loc[
@@ -1176,10 +1184,27 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
             #   pool_below 限制适用池深。缺省 [] = 与旧口径逐位等价。
             if open_structure_tiers:
                 _rl = p.get("_rel_low")
-                if _rl is not None:
+                _vs = p.get("_vs_vwap")
+                if _rl is not None or _vs is not None:
                     _g100s = float(p["_gap"]) * 100.0 if p.get("_gap") is not None else None
+                    _rl100 = _rl * 100.0 if _rl is not None else None
+                    _vs100 = _vs * 100.0 if _vs is not None else None
                     for _t in open_structure_tiers:
-                        if _t.get("open_below_low") and not (_rl < 0.0):
+                        if _t.get("open_below_low") and not (_rl is not None and _rl < 0.0):
+                            continue
+                        # 第三百二十九轮: T日VWAP基准(vwap_below: 开盘≤VWAP×(1+x%); vwap_above: ≥)
+                        #   与相对T日最低价区间(low_above/low_below, 单位%), 均为 9:25 执行期可见。
+                        _vb = _t.get("vwap_below")
+                        if _vb is not None and (_vs100 is None or _vs100 > float(_vb)):
+                            continue
+                        _va = _t.get("vwap_above")
+                        if _va is not None and (_vs100 is None or _vs100 < float(_va)):
+                            continue
+                        _la = _t.get("low_above")
+                        if _la is not None and (_rl100 is None or _rl100 <= float(_la)):
+                            continue
+                        _lb = _t.get("low_below")
+                        if _lb is not None and (_rl100 is None or _rl100 > float(_lb)):
                             continue
                         _ga = _t.get("gap_above")
                         if _ga is not None and (_g100s is None or _g100s <= float(_ga)):
