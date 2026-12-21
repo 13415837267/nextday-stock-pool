@@ -438,8 +438,11 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
     # 第三百三十四轮候选: 弱势市场日复合折扣 [{breadth_max: 0.3, vwap_above: 0.0, mult: 0.5}]
     # 333 的镜像: 宽度弱且开盘>=VWAP 的相对强势在弱市里均值回归向下。
     weak_breadth_tiers = ex.get("weak_breadth_tiers") or []
+    # 第三百三十五轮候选: 强市特异大跌折扣 [{breadth_min: 0.65, idio_below: -3.0, mult: 0.5}]
+    # 强市里个股相对市场中位数特异跌幅深 = 利空而非错杀。
+    strong_idio_tiers = ex.get("strong_idio_tiers") or []
     breadth_map: dict[str, float] = {}
-    if strong_breadth_tiers or weak_breadth_tiers:
+    if strong_breadth_tiers or weak_breadth_tiers or strong_idio_tiers:
         for _d in main_dates:
             _dd = by_date.get(_d)
             if _dd is None:
@@ -451,7 +454,7 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
     # 信号日"市场典型个股涨跌"(全市场 pct 中位数): 只用 T 日收盘后的横截面, 无未来函数。
     # 用于把"大盘一起跌"(系统性错杀, 次日修复有共振)与"大盘平稳而个股独跌"(个股有事)分开。
     mkt_ret_map: dict[str, float] = {}
-    if knife_tiers or mkt_floor_tiers or mkt_boost_tiers or vol_boost_tiers:
+    if knife_tiers or mkt_floor_tiers or mkt_boost_tiers or vol_boost_tiers or strong_idio_tiers:
         for _d in main_dates:
             _dd = by_date.get(_d)
             if _dd is None:
@@ -1284,6 +1287,19 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                         if _bd > float(_t.get("breadth_max", 1.0)):
                             continue
                         if _vs2 * 100.0 < float(_t.get("vwap_above", 0.0)):
+                            continue
+                        pick_frac *= float(_t.get("mult", 1.0))
+                        break
+            # 第三百三十五轮候选: 强市特异大跌折扣(独立叠乘)
+            if strong_idio_tiers and p.get("_pct_sig") is not None:
+                _bd = breadth_map.get(p["signal_date"])
+                _mr = mkt_ret_map.get(p["signal_date"])
+                if _bd is not None and _mr is not None:
+                    _idio = float(p["_pct_sig"]) - _mr
+                    for _t in strong_idio_tiers:
+                        if _bd < float(_t.get("breadth_min", 0)):
+                            continue
+                        if _idio > float(_t.get("idio_below", -3.0)):
                             continue
                         pick_frac *= float(_t.get("mult", 1.0))
                         break
