@@ -422,6 +422,29 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
     # "今天有多少票同时被打成缩量阴线"的直接度量, 是策略自己看到的恐慌强度,
     # 与全市场涨跌幅(mkt_boost)测的是不同东西: 普跌时池深大但幅度可能只有 -0.8%。
     pool_n_boost_tiers = ex.get("pool_n_boost_tiers") or []
+    # 第三百三十轮: 候选池扩张加仓 [{chg_min: 15, mult: 1.5}] —— 池深水平之外再看
+    # "池深较昨日扩张多少": 突然扩池 = 一批同风格票同日被打进候选池(共振形成中),
+    # 与"池子已经深了几天"(存量)不是同一状态。chg 在信号日收盘即知, 无未来函数。
+    pool_expand_tiers = ex.get("pool_expand_tiers") or []
+    # 第三百三十二轮候选(真引擎验证中, 缺省 [] = 逐位等价): 流通市值大票折扣
+    # [{mv_min_yi: 300, mult: 0.5}]。流通市值(亿)=信号日 amount/turnover_rate/1e6
+    # (交易所恒等式反推, T 日收盘即知)。语义: 对**封顶后最终仓位**打折 ——
+    # 与逐笔筛选口径(pos_frac x mult)一致, 不被扩池/VWAP 等加仓倍数在封顶前抵消。
+    circ_mv_tiers = ex.get("circ_mv_tiers") or []
+    # 第三百三十三轮候选: 强势市场日复合加仓 [{breadth_min: 0.7, vwap_above: 0.0, mult: 1.5}]
+    # 信号日全市场上涨家数占比>=breadth_min 且 T+1开盘>=T日VWAP -> 独立叠乘。
+    # 单条件(宽度强/vsVWAP>=0)各自证伪, 复合才有效; 缺省 [] = 逐位等价。
+    strong_breadth_tiers = ex.get("strong_breadth_tiers") or []
+    breadth_map: dict[str, float] = {}
+    if strong_breadth_tiers:
+        for _d in main_dates:
+            _dd = by_date.get(_d)
+            if _dd is None:
+                continue
+            _v = _dd["pct"].to_numpy(dtype="float64")
+            _v = _v[~np.isnan(_v)]
+            if len(_v):
+                breadth_map[_d] = float((_v > 0).mean())
     # 信号日"市场典型个股涨跌"(全市场 pct 中位数): 只用 T 日收盘后的横截面, 无未来函数。
     # 用于把"大盘一起跌"(系统性错杀, 次日修复有共振)与"大盘平稳而个股独跌"(个股有事)分开。
     mkt_ret_map: dict[str, float] = {}
@@ -553,6 +576,7 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
     _ml = (cfg.get("risk") or {}).get("month_loss_cap") or {}
     ml_cap, ml_cut = float(_ml.get("loss_pct", 0) or 0), float(_ml.get("cut_frac", 1.0) or 1.0)
     month_key, month_start_nav = None, None
+    prev_pool_n: int | None = None   # 第三百三十轮: 上一信号日候选池深度(算扩池幅度)
 
     # ------------------------------------------------------------------
     # 第二百四十八轮: 破位/深低开补位腿（fillin.enabled=false 时全段不生效）
@@ -872,8 +896,15 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                     _vwap_t = float(_sr_amt.iloc[0]) / float(_sr_vol.iloc[0])
                     if _vwap_t > 0:
                         _vs_vwap = (1.0 + float(gap)) * float(_sr_cls.iloc[0]) / _vwap_t - 1.0
+            # 第三百三十二轮候选: 信号日流通市值(亿), amount/turnover_rate/1e6 反推
+            _circ_mv_yi = None
+            _sr_tr = sig_row.loc[sig_row["ts_code"] == p["code"], "turnover_rate"]
+            _sr_amt2 = sig_row.loc[sig_row["ts_code"] == p["code"], "amount"]
+            if len(_sr_tr) and len(_sr_amt2) and float(_sr_tr.iloc[0]) > 0:
+                _circ_mv_yi = float(_sr_amt2.iloc[0]) / float(_sr_tr.iloc[0]) / 1e6
             qualified.append({**p, "_row": row, "_gap": gap, "_lim_px": _lim_px,
                               "_pct_sig": _pct_sig,
+                              "_circ_mv_yi": _circ_mv_yi,
                               "_rel_low": _rel_low,
                               "_vs_vwap": _vs_vwap,
                               "_mg": mkt_open_gap_map.get(d),   # 第三百二十四轮: 买入日全市场开盘缺口中位(%)
@@ -1091,6 +1122,18 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                     pick_frac *= float(_t.get("mult", 1.0))
                     break
 
+            # 第三百三十轮: 候选池扩张加仓(独立叠乘, 受 pos_frac_cap 封顶)。
+            # _pool_chg = 今日池深 - 昨日池深, 信号日收盘即知; 缺省 [] 逐位等价。
+            if pool_expand_tiers and p.get("_pool_chg") is not None:
+                for _t in pool_expand_tiers:
+                    if int(p["_pool_chg"]) < int(_t.get("chg_min", 0)):
+                        continue
+                    _pb = _t.get("pool_below")
+                    if _pb is not None and int(p.get("_pool_n") or 0) >= int(_pb):
+                        continue
+                    pick_frac *= float(_t.get("mult", 1.0))
+                    break
+
             # 缺口深度加仓: 与 market 维度正交(个股 vs 全市场), 独立叠乘。
             if gap_boost_tiers and p.get("_gap") is not None:
                 _g = float(p["_gap"]) * 100.0
@@ -1217,6 +1260,18 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                             continue
                         pick_frac *= float(_t.get("mult", 1.0))
                         break
+            # 第三百三十三轮候选: 强势市场日复合加仓(独立叠乘, 受 pos_frac_cap 封顶)
+            if strong_breadth_tiers:
+                _bd = breadth_map.get(p["signal_date"])
+                _vs2 = p.get("_vs_vwap")
+                if _bd is not None and _vs2 is not None:
+                    for _t in strong_breadth_tiers:
+                        if _bd < float(_t.get("breadth_min", 0)):
+                            continue
+                        if _vs2 * 100.0 < float(_t.get("vwap_above", 0.0)):
+                            continue
+                        pick_frac *= float(_t.get("mult", 1.0))
+                        break
             # 第一百七十五轮: 波动率状态加仓(与上面的事件加仓独立叠乘)。
             if vol_boost_tiers:
                 _mv = mkt_vol_map.get(p["signal_date"])
@@ -1252,6 +1307,12 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
             _pcap = float(ex.get("pos_frac_cap", 0) or 0)
             if _pcap > 0:
                 pick_frac = min(pick_frac, _pcap)
+            # 第三百三十二轮候选: 流通市值大票对最终仓位打折(封顶后, 见 circ_mv_tiers 注释)
+            if circ_mv_tiers and p.get("_circ_mv_yi") is not None:
+                for _t in circ_mv_tiers:
+                    if float(p["_circ_mv_yi"]) >= float(_t.get("mv_min_yi", 0)):
+                        pick_frac *= float(_t.get("mult", 1.0))
+                        break
             # 融资可用额度按"本笔目标仓位"重算: pick_frac>1 时杠杆额度须同步放大,
             # 否则 min(pick_frac*equity*lev, cash+margin_avail) 会被 (lev-1)*equity 卡死,
             # 超配永远不生效。pick_frac<=1 时 _lev_eff==lev, 与旧口径逐位一致。
@@ -1510,6 +1571,9 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                 "score": h.get("score"),
                 "gap_pct": (round(float(h["_gap"]) * 100, 2) if h.get("_gap") is not None else None),
                 "pool_n": h.get("_pool_n"),
+                "pool_chg": h.get("_pool_chg"),
+                "circ_mv_yi": (round(float(h["_circ_mv_yi"]), 1)
+                               if h.get("_circ_mv_yi") is not None else None),
                 "univ": h.get("_univ"),
                 # 第二百三十轮: top1 领先第2名的幅度(评分差), 与本笔收益一起落盘,
                 # 供"选择置信度是否与收益相关"的诊断使用。
@@ -1610,6 +1674,7 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
         if blocked or paused:
             risk_empty_days += 1
             pending_buy = (d, [])
+            prev_pool_n = None   # 当日未选股, 池深未知, 次日扩池幅度不计算
             # 注: 大盘风控触发仅限制次一交易日不买入; 持仓(含当日买入票)
             #     均按既定 T+2(或之后)开盘卖出, 遵守T+1制度, 无任何当日卖出。
         else:
@@ -1625,7 +1690,10 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
             # 第254轮: _univ = 当日面板行数(可交易只数), 与 select_stocks 的入参同一个表,
             # 盘后即知, 无未来函数。只给相对口径的池深分档用。
             _univ = len(by_date[d])
-            pending_buy = (d, [{**p, "signal_date": d, "_pool_n": _pn, "_univ": _univ}
+            _pool_chg = (_pn - prev_pool_n) if prev_pool_n is not None else None
+            prev_pool_n = _pn
+            pending_buy = (d, [{**p, "signal_date": d, "_pool_n": _pn, "_univ": _univ,
+                                "_pool_chg": _pool_chg}
                                for p in picks])
         # ---- 248 补位: 两条分支都要走 ----
         #   破位日几乎必然落在主策略的风控/空仓分支里（指数在 MA20 下方且跌 -3.5%以上），

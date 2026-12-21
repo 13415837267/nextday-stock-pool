@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 66,          # 329: 结构位改以T日VWAP为基准(≤-2%×2, VWAP上方略高1-5%×0.4); 328: 浅破低点×2
+        "plan_ver": 68,          # 333: 强势市场日复合加仓(宽度>=65%且开盘>=VWAP x1.5); 330: 候选池扩张加仓(扩池>=15只×1.5)+计划卡卖出/regime文案口径统一; 329: VWAP结构位
                                 #      (perf.book), 未买入的票不再污染总复利; 池深闸门改无条件传值
                                 #      (备用池为空时不再误判为满仓)。结构变了必须重算一次。
         "unused_ver_note": 44,  # 278: latest.json 新增 review(昨日买入票接受/破位复核)
@@ -250,6 +250,35 @@ def _boost_mult(pool_n, mkt_ret: float, ex: dict) -> tuple[float, str]:
             notes.append(f"达标{_n}只(池深)→{_k:.0%}仓")
         break
     return mult, "·".join(notes)
+
+
+def _pool_expand_mult(pool_n, prev_pool_n, ex: dict) -> tuple[float, str, int | None]:
+    """候选池扩张加仓(第三百三十轮, 与回测 pool_expand_tiers 同口径)。
+
+    chg = 今日池深 - 昨日池深(昨日取 history 最近一条更早记录的 pool_n)。
+    突然扩池 = 一批同风格票同日被打进候选池, 共振正在形成; 与池深水平档
+    (存量)独立叠乘, 受 pos_frac_cap 封顶。昨日池深未知时不启用。
+    """
+    if prev_pool_n is None:
+        return 1.0, "", None
+    try:
+        chg = int(pool_n or 0) - int(prev_pool_n)
+    except (TypeError, ValueError):
+        return 1.0, "", None
+    for t in (ex.get("pool_expand_tiers") or []):
+        try:
+            if chg < int(t.get("chg_min", 0)):
+                continue
+            _pb = t.get("pool_below")
+            if _pb is not None and int(pool_n or 0) >= int(_pb):
+                continue
+            _k = float(t.get("mult", 1.0))
+        except (TypeError, ValueError):
+            continue
+        if _k != 1.0:
+            return _k, f"候选池扩张{chg:+d}只({int(prev_pool_n)}→{int(pool_n or 0)})→仓位×{_k:g}", chg
+        break
+    return 1.0, "", chg
 
 
 def _market_median_pct(by_date: dict, date: str) -> float:
@@ -438,6 +467,16 @@ def _position_note(ex: dict) -> str:
     for _t in (ex.get("pool_n_boost_tiers") or []):
         pos += (f"; 池深加仓: 当日达标票 ≥{int(_t.get('min', 0))} 只 → 仓位×"
                 f"{float(_t.get('mult', 1.0)):g}(池越深=越多票同步被错杀)")
+    for _t in (ex.get("pool_expand_tiers") or []):
+        # 第三百三十轮: 扩池是"变化"维度, 与池深水平档独立叠乘, 封顶 100%
+        pos += (f"; 候选池扩张: 当日达标票较昨日增加 ≥{int(_t.get('chg_min', 0))} 只 → 仓位×"
+                f"{float(_t.get('mult', 1.0)):g}(一批同风格票同日进池=共振形成中, 与池深档叠乘封顶100%)")
+        break
+    for _t in (ex.get("strong_breadth_tiers") or []):
+        # 第三百三十三轮: 强势市场日复合加仓(执行期求值: 开盘 vs T日VWAP)
+        pos += (f"; 强势市场日: 信号日上涨家数占比 ≥{float(_t.get('breadth_min', 0)):.0%} "
+                f"且 T+1 开盘 ≥ T日VWAP → 仓位×{float(_t.get('mult', 1.0)):g}"
+                f"(强势日池浅仓位被压低, 这批票被系统性低配, 叠乘封顶100%)")
         break
     if float(ex.get("blocked_frac", 0) or 0) > 0 and ex.get("block_gap_below"):
         pos += (f"; 风控日: 只在竞价缺口 ≤{float(ex['block_gap_below']):g}% 时按"
@@ -650,14 +689,28 @@ def _build_plans(cfg: dict, day, signal_date: str, verified: list, ranked: list,
             return None
         block = float((_ex or {}).get("block_gap_below", -2.5) or -2.5)
         frac = float((_ex or {}).get("blocked_frac", 0.4) or 0.4)
+        # 第三百三十轮: 卖出挂单文案跟随 sell_open_frac —— 此前写死 T+2 收盘卖,
+        # 与现行 sell_open_frac=1.0(T+2 开盘卖)及 t1_decision 自相矛盾, 会误导执行。
+        _sf = float((_ex or {}).get("sell_open_frac", 1.0) or 0.0)
+        if _sf >= 1.0:
+            _sell_rule = ("T+2 日 09:15-09:24 挂跌停价卖单, 集合竞价成交价即开盘价, 无滑点; "
+                          "若开盘跌停无法成交, 改当日收盘卖出")
+            _sell_at = "09:24"
+        elif _sf <= 0.0:
+            _sell_rule = "T+2 日 14:57 后挂跌停价卖出; 收盘集合竞价统一结算价为当日收盘价, 无滑点"
+            _sell_at = "14:57"
+        else:
+            _sell_rule = (f"T+2 开盘卖 {_sf:.0%}(09:24 前挂跌停价卖单), "
+                          f"当日收盘卖 {1 - _sf:.0%}(14:57 后挂跌停价卖单)")
+            _sell_at = "09:24/14:57"
         return {
             "place_by": "09:24",
             "price": round(px, 2),
             "deep_gap_price": round(px * (1 + block / 100.0), 2),
             "deep_gap_frac": frac,
             "fill_rule": "集合竞价撮合价 <= 挂单价才成交; 成交价即开盘价, 无滑点",
-            "sell_rule": "T+2 日 14:57 后挂跌停价卖出; 收盘集合竞价统一结算价为当日收盘价, 无滑点",
-            "sell_place_at": "14:57",
+            "sell_rule": _sell_rule,
+            "sell_place_at": _sell_at,
             "value_pp": 20.9,
             "note": "两端滑点均已计入 0: 1500日 +20.87pp / 2500日 +14.60pp。"
                     "前提是买入 9:24 前挂前收价、卖出 14:57 后挂跌停价; 任一端改为盘中市价, 该端增益消失",
@@ -669,7 +722,7 @@ def _build_plans(cfg: dict, day, signal_date: str, verified: list, ranked: list,
                      "09:15-09:25 看集合竞价: 缺口落在卡片区间内才挂单, 超出即放弃",
                      "09:25 成交价 = 开盘价; 高开触发降仓档时按卡片仓位执行, 不追单",
                      "09:30-09:35 只看不动: 若分时跌破开盘价 1% 且无量反抽, 可放弃(标[未回测])",
-                     "T+2 收盘集合竞价(15:00)清仓; 副方案按持有天数/移动止损离场",
+                     sell_rule_text(ex) + "; 副方案按持有天数/移动止损离场",
                  ],
                  "caveat": "分时确认与盘口承接两条无日线数据可回测, 属执行建议, 不计入任何统计结论。",
              }}
@@ -735,7 +788,7 @@ def _build_plans(cfg: dict, day, signal_date: str, verified: list, ranked: list,
                 "开盘跌幅 <= -5%: 深破位, 修复概率显著下降 [未回测, 经验规则]",
             ] + ([f"价格行为反证: {_pa['falsify']}"] if _pa.get("falsify") else []),
             "pa": _pa,
-            "exit": "T+2 当日 15:00 收盘集合竞价卖出(持满整个 T+2 交易日)",
+            "exit": sell_rule_text(ex),   # 第三百三十轮: 不再写死收盘卖, 跟随 sell_open_frac
             # 第一百八十三轮: 具体日期(信号日 / 买入日 / 卖出日), 页面画时间轴用。
             "dates": {
                 "signal": _d(0)[0],
@@ -743,7 +796,7 @@ def _build_plans(cfg: dict, day, signal_date: str, verified: list, ranked: list,
                 "exit": _d(2)[0],
                 "hold_trading_days": 1,
                 "exact": bool(_d(2)[1]),
-                "note": ("T 日收盘出信号 → T+1 开盘买入 → T+2 收盘卖出, 占用 2 个交易日"
+                "note": (f"T 日收盘出信号 → T+1 开盘买入 → {sell_rule_text(ex, short=True)}, 占用 2 个交易日"
                          + ("" if _d(2)[1] else "（日历未发布, 日期按工作日推算, 遇节假日顺延）")),
             },
             "system_ok": bool(t1.get("allow_buy")),
@@ -1674,7 +1727,12 @@ def main():
                       ((f"大盘风控触发(连续第{consec}日): 次日只在竞价缺口 ≤{float(ex.get('block_gap_below') or 0):g}% "
                         f"时按{_risk_frac:.0%}仓位接恐慌深跌, 否则空仓")
                        if (_risk_frac > 0 and ex.get("block_gap_below")) else
-                       (f"大盘风控触发(连续第{consec}日): 次日建议空仓观望" if reg_row is not None else ""))),
+                       # 第三百三十轮: blocked_frac>0 且无缺口门槛时实际照常参与
+                       # (无空仓口径), 旧文案却写"建议空仓观望", 与 t1_decision 打架。
+                       (f"大盘风控触发(连续第{consec}日): 无空仓口径下次日照常参与"
+                        f"(风控系数{_risk_frac:.0%}, 不设缺口门槛), 实际仓位由池深与复合条件决定"
+                        if (_risk_frac > 0 and reg_row is not None) else
+                        (f"大盘风控触发(连续第{consec}日): 次日建议空仓观望" if reg_row is not None else "")))),
     }
     buy_d = cal[pos + 1] if pos + 1 < len(cal) else None
     sell_d = cal[pos + 2] if pos + 2 < len(cal) else None
@@ -1790,12 +1848,29 @@ def main():
     #   池深档位 × 恐慌乘数, 再受 execution.pos_frac_cap 封顶(缺省 0 = 不封顶, 与旧口径一致)。
     _mkt_ret = _market_median_pct(by_date, signal_date)
     _boost_m, _boost_txt = _boost_mult(_pn_today, _mkt_ret, ex)
-    _pos_frac = plan_frac * _tier_mult * _pool_mult * _boost_m
+    # 第三百三十轮: 候选池扩张(昨日池深取 history 最近一条更早记录)
+    _prev_pool_n = next((r.get("pool_n") for r in history
+                         if str(r.get("publish_date", "")).replace("-", "") < str(signal_date)
+                         and r.get("pool_n") is not None), None)
+    _expand_m, _expand_txt, _pool_chg = _pool_expand_mult(_pn_today, _prev_pool_n, ex)
+    _pos_frac = plan_frac * _tier_mult * _pool_mult * _boost_m * _expand_m
     _pcap_plan = float(ex.get("pos_frac_cap", 0) or 0)
     if _pcap_plan > 0:
         _pos_frac = min(_pos_frac, _pcap_plan)
     if allow_buy and _boost_m != 1.0:
         buy_note += f"; {_boost_txt}" + (f"(单笔上限{_pcap_plan:.0%})" if _pcap_plan > 0 else "")
+    if allow_buy and _expand_m != 1.0:
+        buy_note += f"; {_expand_txt}" + (f"(单笔上限{_pcap_plan:.0%})" if _pcap_plan > 0 else "")
+    # 第三百三十三轮: 强势市场日复合加仓 —— 宽度盘后即知, vsVWAP 明日开盘求值
+    _sbt = ex.get("strong_breadth_tiers") or []
+    if allow_buy and _sbt:
+        _day_df = by_date.get(signal_date)
+        if _day_df is not None and len(_day_df):
+            _breadth = float((_day_df["pct"] > 0).mean())
+            _t0 = _sbt[0]
+            if _breadth >= float(_t0.get("breadth_min", 0)):
+                buy_note += (f"; 信号日上涨家数占比{_breadth:.0%}≥{float(_t0['breadth_min']):.0%}, "
+                             f"若明日开盘≥今日VWAP则仓位×{float(_t0.get('mult', 1.0)):g}(封顶100%)")
     if allow_buy and _pos_frac < 0.999:
         # 风控档说"按 100% 参与"、池深档再乘到 15% —— 两个数都要让人看见, 否则
         # 页面写"按100%仓位参与"、参考仓位却是 15%, 读起来又是自相矛盾。
@@ -1877,6 +1952,9 @@ def main():
         "pool_n": _pn_today,                       # 第九十九轮: 当日候选池深度
         "pool_tier_mult": (round(_pool_mult, 3) if (ex.get("pool_n_tiers") or []) else None),
         "pool_tier_note": (_pool_txt or None),
+        "pool_chg": _pool_chg,                    # 第三百三十轮: 池深较昨日变化(只)
+        "pool_expand_mult": (round(_expand_m, 3) if (ex.get("pool_expand_tiers") or []) else None),
+        "pool_expand_note": (_expand_txt or None),
         # 第一百零三轮: 市场语境(信号日全市场中位数涨跌)与两条仓位修正
         "mkt_ret_pct": round(_mkt_ret, 2),
         "knife_mult": (round(_knife_mult, 3) if (ex.get("knife_tiers") or []) else None),
