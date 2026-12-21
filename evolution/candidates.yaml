@@ -181,3 +181,15 @@
     当前 3 档：[{"min": 41, "mode": "dip"}, {"min": 21, "mode": "momentum"}, {"min": 0, "mode": "oversold"}]，全部动作系数都等于 1.0，即在任何分支上都不改变仓位。若清空后回测**逐位不变**，它就是纯死配置，应当删除以缩小可误解空间；若有差异，说明它通过分支顺序间接影响了别的规则，需要查明是哪一条。 这是存在性审计，不产生任何新数值。
   mined: true
   source: ablation
+
+- id: abl_weak_breadth_tiers
+  kind: structure
+  since: "2026-12-22"
+  expires: "2027-06-20"
+  patch:
+    execution.weak_breadth_tiers: []
+  question: "`execution.weak_breadth_tiers` 这套减仓折扣，是纪律还是自我设限？"
+  rationale: >
+    当前 1 档：[{"breadth_max": 0.3, "vwap_above": 0.0, "mult": 0.5}]，最低系数 0.5 < 1，方向是**减仓**。清空后若全史收益/卡玛不降，说明它在替市场交学费（第一百一十九轮对另外几组减仓档给过同样的否）；若明显变差，说明它在过滤真风险，应当保留。 这是存在性审计，不产生任何新数值。
+  mined: true
+  source: ablation

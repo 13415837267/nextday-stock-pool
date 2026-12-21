@@ -1,6 +1,6 @@
-generated: '2026-12-21'
-count: 2
-scanned_tiers: 5
+generated: '2026-12-22'
+count: 4
+scanned_tiers: 8
 proposals:
 - id: abl_mkt_open_boost_tiers
   kind: structure
@@ -31,6 +31,30 @@ proposals:
     low_above: 1.0
     low_below: 5.0
     mult: 0.4
+  first_seen: '2026-12-22'
+- id: abl_pool_expand_tiers
+  kind: structure
+  patch:
+    execution.pool_expand_tiers: []
+  reason_tag: ablation
+  direction: boost
+  question: '`execution.pool_expand_tiers` 这套加仓档，是真 alpha 还是拟合？'
+  rationale: '当前 1 档：[{"chg_min": 15, "mult": 1.5}]，最高系数 1.5 > 1，方向是**放大敞口**。清空后若全史收益/卡玛显著下降，说明它吃到的是真实错杀修复；若无差异，说明上一轮看到的效果来自窗口运气；若收益降但回撤也降，它只是杠杆的变形，应改回纯杠杆。 这是存在性审计，不产生任何新数值。'
+  base_patch:
+  - chg_min: 15
+    mult: 1.5
+- id: abl_strong_breadth_tiers
+  kind: structure
+  patch:
+    execution.strong_breadth_tiers: []
+  reason_tag: ablation
+  direction: boost
+  question: '`execution.strong_breadth_tiers` 这套加仓档，是真 alpha 还是拟合？'
+  rationale: '当前 1 档：[{"breadth_min": 0.65, "vwap_above": 0.0, "mult": 1.5}]，最高系数 1.5 > 1，方向是**放大敞口**。清空后若全史收益/卡玛显著下降，说明它吃到的是真实错杀修复；若无差异，说明上一轮看到的效果来自窗口运气；若收益降但回撤也降，它只是杠杆的变形，应改回纯杠杆。 这是存在性审计，不产生任何新数值。'
+  base_patch:
+  - breadth_min: 0.65
+    vwap_above: 0.0
+    mult: 1.5
 orphans: []
 shadows: []
 complete: true
@@ -53,4 +77,7 @@ accepted:
   auto: false
 - id: abl_pool_switch_tiers
   date: '2026-12-15'
+  auto: true
+- id: abl_weak_breadth_tiers
+  date: '2026-12-22'
   auto: true
