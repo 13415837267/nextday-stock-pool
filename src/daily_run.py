@@ -119,7 +119,7 @@ def _config_fp(cfg: dict) -> str:
         # 27: 273 新增 track（候选跟踪卡，每日首选信号日→最新涨跌）—— latest 多一个字段必须重算。
         # 28: 275 track 排序改为新到旧（latest 顺序变，必须重算）。
         # 29: 277 主计划卡新增 pa(价格行为判读)与价格行为反证 —— latest 多字段必须重算。
-        "plan_ver": 68,          # 333: 强势市场日复合加仓(宽度>=65%且开盘>=VWAP x1.5); 330: 候选池扩张加仓(扩池>=15只×1.5)+计划卡卖出/regime文案口径统一; 329: VWAP结构位
+        "plan_ver": 69,          # 334: 弱势市场日复合折扣(宽度<=30%且开盘>=VWAP x0.5); 333: 强势市场日复合加仓(宽度>=65%且开盘>=VWAP x1.5); 330: 候选池扩张加仓(扩池>=15只×1.5)+计划卡卖出/regime文案口径统一; 329: VWAP结构位
                                 #      (perf.book), 未买入的票不再污染总复利; 池深闸门改无条件传值
                                 #      (备用池为空时不再误判为满仓)。结构变了必须重算一次。
         "unused_ver_note": 44,  # 278: latest.json 新增 review(昨日买入票接受/破位复核)
@@ -477,6 +477,12 @@ def _position_note(ex: dict) -> str:
         pos += (f"; 强势市场日: 信号日上涨家数占比 ≥{float(_t.get('breadth_min', 0)):.0%} "
                 f"且 T+1 开盘 ≥ T日VWAP → 仓位×{float(_t.get('mult', 1.0)):g}"
                 f"(强势日池浅仓位被压低, 这批票被系统性低配, 叠乘封顶100%)")
+        break
+    for _t in (ex.get("weak_breadth_tiers") or []):
+        # 第三百三十四轮: 弱势市场日复合折扣(333 镜像)
+        pos += (f"; 弱势市场日: 信号日上涨家数占比 ≤{float(_t.get('breadth_max', 0)):.0%} "
+                f"且 T+1 开盘 ≥ T日VWAP → 仓位×{float(_t.get('mult', 1.0)):g}"
+                f"(弱市逆势冲高均值回归向下, 折扣防回撤)")
         break
     if float(ex.get("blocked_frac", 0) or 0) > 0 and ex.get("block_gap_below"):
         pos += (f"; 风控日: 只在竞价缺口 ≤{float(ex['block_gap_below']):g}% 时按"
@@ -1871,6 +1877,10 @@ def main():
             if _breadth >= float(_t0.get("breadth_min", 0)):
                 buy_note += (f"; 信号日上涨家数占比{_breadth:.0%}≥{float(_t0['breadth_min']):.0%}, "
                              f"若明日开盘≥今日VWAP则仓位×{float(_t0.get('mult', 1.0)):g}(封顶100%)")
+            _wbt = ex.get("weak_breadth_tiers") or []
+            if _wbt and _breadth <= float(_wbt[0].get("breadth_max", 1.0)):
+                buy_note += (f"; 信号日上涨家数占比{_breadth:.0%}≤{float(_wbt[0]['breadth_max']):.0%}, "
+                             f"若明日开盘≥今日VWAP则仓位×{float(_wbt[0].get('mult', 1.0)):g}(弱市折扣)")
     if allow_buy and _pos_frac < 0.999:
         # 风控档说"按 100% 参与"、池深档再乘到 15% —— 两个数都要让人看见, 否则
         # 页面写"按100%仓位参与"、参考仓位却是 15%, 读起来又是自相矛盾。

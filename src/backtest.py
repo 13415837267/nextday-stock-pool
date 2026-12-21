@@ -435,8 +435,11 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
     # 信号日全市场上涨家数占比>=breadth_min 且 T+1开盘>=T日VWAP -> 独立叠乘。
     # 单条件(宽度强/vsVWAP>=0)各自证伪, 复合才有效; 缺省 [] = 逐位等价。
     strong_breadth_tiers = ex.get("strong_breadth_tiers") or []
+    # 第三百三十四轮候选: 弱势市场日复合折扣 [{breadth_max: 0.3, vwap_above: 0.0, mult: 0.5}]
+    # 333 的镜像: 宽度弱且开盘>=VWAP 的相对强势在弱市里均值回归向下。
+    weak_breadth_tiers = ex.get("weak_breadth_tiers") or []
     breadth_map: dict[str, float] = {}
-    if strong_breadth_tiers:
+    if strong_breadth_tiers or weak_breadth_tiers:
         for _d in main_dates:
             _dd = by_date.get(_d)
             if _dd is None:
@@ -1267,6 +1270,18 @@ def run_backtest(cfg: dict, days: int | None = None, ctx: dict | None = None) ->
                 if _bd is not None and _vs2 is not None:
                     for _t in strong_breadth_tiers:
                         if _bd < float(_t.get("breadth_min", 0)):
+                            continue
+                        if _vs2 * 100.0 < float(_t.get("vwap_above", 0.0)):
+                            continue
+                        pick_frac *= float(_t.get("mult", 1.0))
+                        break
+            # 第三百三十四轮候选: 弱势市场日复合折扣(独立叠乘)
+            if weak_breadth_tiers:
+                _bd = breadth_map.get(p["signal_date"])
+                _vs2 = p.get("_vs_vwap")
+                if _bd is not None and _vs2 is not None:
+                    for _t in weak_breadth_tiers:
+                        if _bd > float(_t.get("breadth_max", 1.0)):
                             continue
                         if _vs2 * 100.0 < float(_t.get("vwap_above", 0.0)):
                             continue
