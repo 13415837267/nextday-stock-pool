@@ -3243,9 +3243,9 @@
    "code": "603629.SH",
    "name": "利通电子",
    "buy_px": 55.79,
-   "sell_px": null,
-   "ret_pct": null,
-   "state": "待结算",
+   "sell_px": 53.16,
+   "ret_pct": -4.71,
+   "state": "已结算",
    "sys_state": "void",
    "sys_pos": 2.0,
    "traded": false
@@ -3256,13 +3256,27 @@
    "sell_date": "2026-12-22",
    "code": "600839.SH",
    "name": "四川长虹",
+   "buy_px": 6.46,
+   "sell_px": null,
+   "ret_pct": null,
+   "state": "待结算",
+   "sys_state": "planned",
+   "sys_pos": 100.0,
+   "traded": false
+  },
+  {
+   "signal_date": "2026-12-21",
+   "buy_date": "2026-12-22",
+   "sell_date": "2026-12-23",
+   "code": "600825.SH",
+   "name": "新华传媒",
    "buy_px": null,
    "sell_px": null,
    "ret_pct": null,
    "state": "待买入",
-   "sys_state": "planned",
-   "sys_pos": 100.0,
-   "traded": false
+   "sys_state": null,
+   "sys_pos": 25.0,
+   "traded": null
   }
  ]
 }

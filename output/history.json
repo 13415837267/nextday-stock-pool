@@ -6,6 +6,91 @@
  },
  "records": [
   {
+   "publish_date": "2026-12-21",
+   "buy_date": "2026-12-22",
+   "sell_date": "2026-12-23",
+   "regime_ok": false,
+   "allow_buy": true,
+   "position_pct": 25.0,
+   "pool_n": 3,
+   "picks": [
+    {
+     "code": "600825.SH",
+     "name": "新华传媒",
+     "close": 9.7,
+     "pct": 3.97,
+     "reasons": "回调4.0%、量比1.25(缩量)、20日动量-18%、乖离-8.2%、换手7.8%、次日竞价深低开承接",
+     "pa": {
+      "structure": "前波段低点 9.04（现价高 7.3%）",
+      "effort": "涨日量/跌日量 0.69（跌日更放量，供给占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 14% 处",
+      "relative": "20日相对强弱 -23.2pp（弱于市场中位）",
+      "falsify": "T+1 收盘跌破 9.10（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 9.04",
+      "falsify_price": 9.1,
+      "structure_price": 9.04,
+      "ud_vol20": 0.69,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.145,
+      "rs20": -23.2
+     },
+     "pool": "main",
+     "strategy_cn": "深跌阳线反转"
+    },
+    {
+     "code": "002320.SZ",
+     "name": "海峡股份",
+     "close": 5.78,
+     "pct": 1.58,
+     "reasons": "涨幅1.6%、量比4.1、均线多头、换手3.9%、20日动量13%｜备用1·隔夜动量",
+     "pa": {
+      "structure": "前波段低点 4.87（现价高 18.7%）",
+      "effort": "涨日量/跌日量 1.92（需求占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 3 次（突破被接受）",
+      "retain": "收盘在 20 日区间 71% 处",
+      "relative": "20日相对强弱 7.9pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 5.73（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 4.87",
+      "falsify_price": 5.73,
+      "structure_price": 4.87,
+      "ud_vol20": 1.92,
+      "reject10": 0,
+      "accept10": 3,
+      "rng_pos20": 0.709,
+      "rs20": 7.93
+     },
+     "pool": "fb1",
+     "strategy_cn": "隔夜动量"
+    },
+    {
+     "code": "002281.SZ",
+     "name": "光迅科技",
+     "close": 101.87,
+     "pct": -0.3,
+     "reasons": "回踩-0.3%、距5日线-2.7%、量比0.59(缩量)、20日动量23%、20日线向上｜备用3·趋势回踩5日线",
+     "pa": {
+      "structure": "前波段低点 76.43（现价高 33.3%）",
+      "effort": "涨日量/跌日量 0.99（跌日更放量，供给占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 49% 处",
+      "relative": "20日相对强弱 17.9pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 100.92（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 76.43",
+      "falsify_price": 100.92,
+      "structure_price": 76.43,
+      "ud_vol20": 0.99,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.491,
+      "rs20": 17.92
+     },
+     "pool": "fb3",
+     "strategy_cn": "趋势回踩5日线"
+    }
+   ],
+   "status": "待结算",
+   "config_fp": "2315fba33d81"
+  },
+  {
    "publish_date": "2026-12-18",
    "buy_date": "2026-12-21",
    "sell_date": "2026-12-22",
@@ -87,8 +172,25 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "待结算",
-   "config_fp": "22956190466d"
+   "status": "持仓中",
+   "config_fp": "22956190466d",
+   "executed": {
+    "rank": 1,
+    "code": "600839.SH",
+    "name": "四川长虹",
+    "buy_date": "2026-12-21",
+    "buy_px": 6.46,
+    "sell_date": "2026-12-22",
+    "sell_px": null,
+    "ret_pct": null,
+    "position_pct": 50.0,
+    "pos_note": "全市场+0.0%平静→50%仓",
+    "gap_pct": 0.47,
+    "pool_n": null,
+    "chain": [],
+    "holding": true
+   },
+   "skipped_codes": []
   },
   {
    "publish_date": "2026-12-17",
@@ -172,7 +274,7 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "持仓中",
+   "status": "已结算",
    "config_fp": "7a93bcdeece6",
    "executed": {
     "rank": 1,
@@ -181,16 +283,23 @@
     "buy_date": "2026-12-18",
     "buy_px": 55.79,
     "sell_date": "2026-12-21",
-    "sell_px": null,
-    "ret_pct": null,
+    "sell_px": 53.16,
+    "ret_pct": -5.0,
     "position_pct": 50.0,
     "pos_note": "全市场+0.0%平静→50%仓",
     "gap_pct": 1.68,
     "pool_n": null,
-    "chain": [],
-    "holding": true
+    "chain": []
    },
-   "skipped_codes": []
+   "skipped_codes": [],
+   "realized": {
+    "buy_date": "2026-12-18",
+    "sell_date": "2026-12-21",
+    "n_traded": 1,
+    "n_skipped": 0,
+    "avg_ret_pct": -5.0,
+    "win": 0
+   }
   },
   {
    "publish_date": "2026-12-16",

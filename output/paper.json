@@ -2,8 +2,8 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-21 12:44:51",
-  "n": 35
+  "updated": "2026-12-21 19:39:01",
+  "n": 36
  },
  "records": [
   {
@@ -997,8 +997,45 @@
      "score": 1.514
     }
    ],
-   "state": "planned",
+   "state": "void",
    "recorded_at": "2026-12-18 17:27:43",
+   "buy_px": null,
+   "sell_px": null,
+   "gap_pct": 0.467,
+   "ret_gross_pct": null,
+   "ret_net_pct": null,
+   "weighted_pct": null,
+   "exec": null,
+   "note": "风控未触发(缺口 +0.47% 未达 None%), 按规则空仓"
+  },
+  {
+   "signal_date": "20261221",
+   "buy_date": "20261222",
+   "sell_date": "20261223",
+   "code": "600825.SH",
+   "name": "新华传媒",
+   "rank": 1,
+   "score": 0.596,
+   "strategy": "oversold",
+   "regime_ok": false,
+   "allow_buy": true,
+   "plan_pos_pct": 25.0,
+   "floor_pct": null,
+   "condition": "风控中(连续第10日): 按100%仓位参与, 开盘价直接买入(不设缺口门槛); 信号日上涨家数占比84%≥65%, 若明日开盘≥今日VWAP则仓位×1.5(封顶100%); 最终仓位 25%(池深分档×0.25)",
+   "fallbacks": [
+    {
+     "code": "002320.SZ",
+     "name": "海峡股份",
+     "score": 1.279
+    },
+    {
+     "code": "002281.SZ",
+     "name": "光迅科技",
+     "score": 1.237
+    }
+   ],
+   "state": "planned",
+   "recorded_at": "2026-12-21 19:39:00",
    "buy_px": null,
    "sell_px": null,
    "gap_pct": null,
@@ -1010,13 +1047,13 @@
   }
  ],
  "stats": {
-  "n_signal": 35,
+  "n_signal": 36,
   "n_closed": 1,
   "n_holding": 0,
   "n_planned": 1,
-  "n_void": 33,
+  "n_void": 34,
   "void_reasons": {
-   "风控未触发": 32,
+   "风控未触发": 33,
    "信号日决策为不买": 1
   },
   "win_pct": 100.0,
