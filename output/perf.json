@@ -3257,10 +3257,10 @@
    "code": "600839.SH",
    "name": "四川长虹",
    "buy_px": 6.46,
-   "sell_px": null,
-   "ret_pct": null,
-   "state": "待结算",
-   "sys_state": "planned",
+   "sell_px": 6.6,
+   "ret_pct": 2.17,
+   "state": "已结算",
+   "sys_state": "void",
    "sys_pos": 100.0,
    "traded": false
   },
@@ -3270,12 +3270,26 @@
    "sell_date": "2026-12-23",
    "code": "600825.SH",
    "name": "新华传媒",
+   "buy_px": 9.69,
+   "sell_px": null,
+   "ret_pct": null,
+   "state": "待结算",
+   "sys_state": "planned",
+   "sys_pos": 25.0,
+   "traded": false
+  },
+  {
+   "signal_date": "2026-12-22",
+   "buy_date": "2026-12-23",
+   "sell_date": "2026-12-24",
+   "code": "000062.SZ",
+   "name": "深圳华强",
    "buy_px": null,
    "sell_px": null,
    "ret_pct": null,
    "state": "待买入",
    "sys_state": null,
-   "sys_pos": 25.0,
+   "sys_pos": 100.0,
    "traded": null
   }
  ]

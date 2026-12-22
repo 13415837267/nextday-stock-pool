@@ -2,8 +2,8 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-21 19:39:01",
-  "n": 36
+  "updated": "2026-12-22 23:52:41",
+  "n": 37
  },
  "records": [
   {
@@ -1034,8 +1034,50 @@
      "score": 1.237
     }
    ],
-   "state": "planned",
+   "state": "void",
    "recorded_at": "2026-12-21 19:39:00",
+   "buy_px": null,
+   "sell_px": null,
+   "gap_pct": -0.103,
+   "ret_gross_pct": null,
+   "ret_net_pct": null,
+   "weighted_pct": null,
+   "exec": null,
+   "note": "风控未触发(缺口 -0.10% 未达 None%), 按规则空仓"
+  },
+  {
+   "signal_date": "20261222",
+   "buy_date": "20261223",
+   "sell_date": "20261224",
+   "code": "000062.SZ",
+   "name": "深圳华强",
+   "rank": 1,
+   "score": 1.708,
+   "strategy": "dip",
+   "regime_ok": false,
+   "allow_buy": true,
+   "plan_pos_pct": 100.0,
+   "floor_pct": null,
+   "condition": "风控中(连续第10日): 按100%仓位参与, 开盘价直接买入(不设缺口门槛); 候选池扩张+95只(3→98)→仓位×1.5(单笔上限100%); 信号日上涨家数占比19%≤30%, 若明日开盘≥今日VWAP则仓位×0.5(弱市折扣)",
+   "fallbacks": [
+    {
+     "code": "603039.SH",
+     "name": "泛微网络",
+     "score": 0.967
+    },
+    {
+     "code": "002289.SZ",
+     "name": "宇顺电子",
+     "score": 0.0
+    },
+    {
+     "code": "600114.SH",
+     "name": "东睦股份",
+     "score": 1.236
+    }
+   ],
+   "state": "planned",
+   "recorded_at": "2026-12-22 23:52:40",
    "buy_px": null,
    "sell_px": null,
    "gap_pct": null,
@@ -1047,13 +1089,13 @@
   }
  ],
  "stats": {
-  "n_signal": 36,
+  "n_signal": 37,
   "n_closed": 1,
   "n_holding": 0,
   "n_planned": 1,
-  "n_void": 34,
+  "n_void": 35,
   "void_reasons": {
-   "风控未触发": 33,
+   "风控未触发": 34,
    "信号日决策为不买": 1
   },
   "win_pct": 100.0,

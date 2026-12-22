@@ -6,6 +6,115 @@
  },
  "records": [
   {
+   "publish_date": "2026-12-22",
+   "buy_date": "2026-12-23",
+   "sell_date": "2026-12-24",
+   "regime_ok": false,
+   "allow_buy": true,
+   "position_pct": 100.0,
+   "pool_n": 98,
+   "picks": [
+    {
+     "code": "000062.SZ",
+     "name": "深圳华强",
+     "close": 21.19,
+     "pct": -4.89,
+     "reasons": "回调-4.9%、量比1.12(缩量)、20日动量21%、乖离-7.4%、换手4.8%、次日竞价深低开承接",
+     "pa": {
+      "structure": "前波段低点 16.15（现价高 31.2%）",
+      "effort": "涨日量/跌日量 1.15（弱平衡）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 38% 处",
+      "relative": "20日相对强弱 16.6pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 20.65（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 16.15",
+      "falsify_price": 20.65,
+      "structure_price": 16.15,
+      "ud_vol20": 1.15,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.382,
+      "rs20": 16.63
+     },
+     "pool": "main",
+     "strategy_cn": "主力·趋势缩量回调"
+    },
+    {
+     "code": "603039.SH",
+     "name": "泛微网络",
+     "close": 35.25,
+     "pct": 1.82,
+     "reasons": "涨幅1.8%、量比2.3、均线多头、换手7.7%、20日动量17%｜备用1·隔夜动量",
+     "pa": {
+      "structure": "前波段低点 28.34（现价高 24.4%）",
+      "effort": "涨日量/跌日量 1.71（需求占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 78% 处",
+      "relative": "20日相对强弱 13.0pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 34.14（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 28.34",
+      "falsify_price": 34.14,
+      "structure_price": 28.34,
+      "ud_vol20": 1.71,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.783,
+      "rs20": 12.97
+     },
+     "pool": "fb1",
+     "strategy_cn": "隔夜动量"
+    },
+    {
+     "code": "002289.SZ",
+     "name": "宇顺电子",
+     "close": 24.04,
+     "pct": 3.71,
+     "reasons": "回调3.7%、量比4.92(缩量)、20日动量-22%、乖离-16.5%、换手5.8%、次日竞价深低开承接｜备用2·深跌阳线反转",
+     "pa": {
+      "structure": "前波段低点 26.93（现价低 10.7%）",
+      "effort": "涨日量/跌日量 0.54（跌日更放量，供给占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 26% 处",
+      "relative": "20日相对强弱 -26.8pp（弱于市场中位）",
+      "falsify": "T+1 收盘跌破 20.86（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 26.93",
+      "falsify_price": 20.86,
+      "structure_price": 26.93,
+      "ud_vol20": 0.54,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.257,
+      "rs20": -26.81
+     },
+     "pool": "fb2",
+     "strategy_cn": "深跌阳线反转"
+    },
+    {
+     "code": "600114.SH",
+     "name": "东睦股份",
+     "close": 22.38,
+     "pct": -2.7,
+     "reasons": "回踩-2.7%、距5日线-2.1%、量比0.69(缩量)、20日动量30%、20日线向上｜备用3·趋势回踩5日线",
+     "pa": {
+      "structure": "前波段低点 15.38（现价高 45.5%）",
+      "effort": "涨日量/跌日量 1.60（需求占优）",
+      "auction": "近10日冲高回落 1 次 / 收上前高 2 次（突破被接受）",
+      "retain": "收盘在 20 日区间 76% 处",
+      "relative": "20日相对强弱 25.4pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 22.38（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 15.38",
+      "falsify_price": 22.38,
+      "structure_price": 15.38,
+      "ud_vol20": 1.6,
+      "reject10": 1,
+      "accept10": 2,
+      "rng_pos20": 0.755,
+      "rs20": 25.36
+     },
+     "pool": "fb3",
+     "strategy_cn": "趋势回踩5日线"
+    }
+   ],
+   "status": "待结算",
+   "config_fp": "2315fba33d81"
+  },
+  {
    "publish_date": "2026-12-21",
    "buy_date": "2026-12-22",
    "sell_date": "2026-12-23",
@@ -87,8 +196,25 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "待结算",
-   "config_fp": "2315fba33d81"
+   "status": "持仓中",
+   "config_fp": "2315fba33d81",
+   "executed": {
+    "rank": 1,
+    "code": "600825.SH",
+    "name": "新华传媒",
+    "buy_date": "2026-12-22",
+    "buy_px": 9.69,
+    "sell_date": "2026-12-23",
+    "sell_px": null,
+    "ret_pct": null,
+    "position_pct": 50.0,
+    "pos_note": "全市场+0.0%平静→50%仓",
+    "gap_pct": -0.1,
+    "pool_n": null,
+    "chain": [],
+    "holding": true
+   },
+   "skipped_codes": []
   },
   {
    "publish_date": "2026-12-18",
@@ -172,7 +298,7 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "持仓中",
+   "status": "已结算",
    "config_fp": "22956190466d",
    "executed": {
     "rank": 1,
@@ -181,16 +307,23 @@
     "buy_date": "2026-12-21",
     "buy_px": 6.46,
     "sell_date": "2026-12-22",
-    "sell_px": null,
-    "ret_pct": null,
+    "sell_px": 6.6,
+    "ret_pct": 1.86,
     "position_pct": 50.0,
     "pos_note": "全市场+0.0%平静→50%仓",
     "gap_pct": 0.47,
     "pool_n": null,
-    "chain": [],
-    "holding": true
+    "chain": []
    },
-   "skipped_codes": []
+   "skipped_codes": [],
+   "realized": {
+    "buy_date": "2026-12-21",
+    "sell_date": "2026-12-22",
+    "n_traded": 1,
+    "n_skipped": 0,
+    "avg_ret_pct": 1.86,
+    "win": 1
+   }
   },
   {
    "publish_date": "2026-12-17",
