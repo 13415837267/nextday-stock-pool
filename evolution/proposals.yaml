@@ -1,4 +1,4 @@
-generated: '2026-12-22'
+generated: '2026-12-23'
 count: 4
 scanned_tiers: 8
 proposals:
@@ -43,6 +43,7 @@ proposals:
   base_patch:
   - chg_min: 15
     mult: 1.5
+  first_seen: '2026-12-23'
 - id: abl_strong_breadth_tiers
   kind: structure
   patch:
@@ -55,6 +56,7 @@ proposals:
   - breadth_min: 0.65
     vwap_above: 0.0
     mult: 1.5
+  first_seen: '2026-12-23'
 orphans: []
 shadows: []
 complete: true
