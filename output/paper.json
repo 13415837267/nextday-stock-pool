@@ -2,8 +2,8 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-23 08:57:56",
-  "n": 37
+  "updated": "2026-12-23 23:48:20",
+  "n": 38
  },
  "records": [
   {
@@ -1076,8 +1076,45 @@
      "score": 1.236
     }
    ],
-   "state": "planned",
+   "state": "void",
    "recorded_at": "2026-12-22 23:52:40",
+   "buy_px": null,
+   "sell_px": null,
+   "gap_pct": -1.18,
+   "ret_gross_pct": null,
+   "ret_net_pct": null,
+   "weighted_pct": null,
+   "exec": null,
+   "note": "风控未触发(缺口 -1.18% 未达 None%), 按规则空仓"
+  },
+  {
+   "signal_date": "20261223",
+   "buy_date": "20261224",
+   "sell_date": "20261225",
+   "code": "002436.SZ",
+   "name": "兴森科技",
+   "rank": 1,
+   "score": 1.534,
+   "strategy": "dip",
+   "regime_ok": false,
+   "allow_buy": true,
+   "plan_pos_pct": 100.0,
+   "floor_pct": null,
+   "condition": "风控中(连续第10日): 按100%仓位参与, 开盘价直接买入(不设缺口门槛); 全市场-2.4%错杀→200%仓(单笔上限100%); 候选池扩张+27只(98→125)→仓位×1.5(单笔上限100%); 信号日上涨家数占比13%≤30%, 若明日开盘≥今日VWAP则仓位×0.5(弱市折扣)",
+   "fallbacks": [
+    {
+     "code": "600234.SH",
+     "name": "科新发展",
+     "score": 1.296
+    },
+    {
+     "code": "603203.SH",
+     "name": "快克智能",
+     "score": 1.446
+    }
+   ],
+   "state": "planned",
+   "recorded_at": "2026-12-23 23:48:18",
    "buy_px": null,
    "sell_px": null,
    "gap_pct": null,
@@ -1089,13 +1126,13 @@
   }
  ],
  "stats": {
-  "n_signal": 37,
+  "n_signal": 38,
   "n_closed": 1,
   "n_holding": 0,
   "n_planned": 1,
-  "n_void": 35,
+  "n_void": 36,
   "void_reasons": {
-   "风控未触发": 34,
+   "风控未触发": 35,
    "信号日决策为不买": 1
   },
   "win_pct": 100.0,

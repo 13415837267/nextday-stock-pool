@@ -3271,9 +3271,9 @@
    "code": "600825.SH",
    "name": "新华传媒",
    "buy_px": 9.69,
-   "sell_px": null,
-   "ret_pct": null,
-   "state": "待结算",
+   "sell_px": 8.88,
+   "ret_pct": -8.36,
+   "state": "已结算",
    "sys_state": "void",
    "sys_pos": 25.0,
    "traded": false
@@ -3284,13 +3284,27 @@
    "sell_date": "2026-12-24",
    "code": "000062.SZ",
    "name": "深圳华强",
+   "buy_px": 20.94,
+   "sell_px": null,
+   "ret_pct": null,
+   "state": "待结算",
+   "sys_state": "planned",
+   "sys_pos": 100.0,
+   "traded": false
+  },
+  {
+   "signal_date": "2026-12-23",
+   "buy_date": "2026-12-24",
+   "sell_date": "2026-12-25",
+   "code": "002436.SZ",
+   "name": "兴森科技",
    "buy_px": null,
    "sell_px": null,
    "ret_pct": null,
    "state": "待买入",
-   "sys_state": "planned",
+   "sys_state": null,
    "sys_pos": 100.0,
-   "traded": false
+   "traded": null
   }
  ]
 }

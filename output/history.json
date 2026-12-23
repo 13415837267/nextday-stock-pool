@@ -6,6 +6,91 @@
  },
  "records": [
   {
+   "publish_date": "2026-12-23",
+   "buy_date": "2026-12-24",
+   "sell_date": "2026-12-25",
+   "regime_ok": false,
+   "allow_buy": true,
+   "position_pct": 100.0,
+   "pool_n": 125,
+   "picks": [
+    {
+     "code": "002436.SZ",
+     "name": "兴森科技",
+     "close": 25.46,
+     "pct": -4.93,
+     "reasons": "回调-4.9%、量比0.93(缩量)、20日动量10%、乖离-14.9%、换手5.1%、次日竞价深低开承接",
+     "pa": {
+      "structure": "前波段低点 23.10（现价高 10.2%）",
+      "effort": "涨日量/跌日量 1.36（需求占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 17% 处",
+      "relative": "20日相对强弱 4.3pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 25.25（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 23.10",
+      "falsify_price": 25.25,
+      "structure_price": 23.1,
+      "ud_vol20": 1.36,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.168,
+      "rs20": 4.29
+     },
+     "pool": "main",
+     "strategy_cn": "主力·趋势缩量回调"
+    },
+    {
+     "code": "600234.SH",
+     "name": "科新发展",
+     "close": 17.03,
+     "pct": 4.29,
+     "reasons": "涨幅4.3%、量比3.8、均线多头、换手4.2%、20日动量21%｜备用1·隔夜动量",
+     "pa": {
+      "structure": "前波段低点 13.60（现价高 25.2%）",
+      "effort": "涨日量/跌日量 3.38（需求占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 1 次",
+      "retain": "收盘在 20 日区间 82% 处",
+      "relative": "20日相对强弱 15.0pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 16.01（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 13.60",
+      "falsify_price": 16.01,
+      "structure_price": 13.6,
+      "ud_vol20": 3.38,
+      "reject10": 0,
+      "accept10": 1,
+      "rng_pos20": 0.819,
+      "rs20": 15.02
+     },
+     "pool": "fb1",
+     "strategy_cn": "隔夜动量"
+    },
+    {
+     "code": "603203.SH",
+     "name": "快克智能",
+     "close": 37.78,
+     "pct": -0.92,
+     "reasons": "回踩-0.9%、距5日线-2.9%、量比0.67(缩量)、20日动量34%、20日线向上｜备用3·趋势回踩5日线",
+     "pa": {
+      "structure": "前波段低点 28.11（现价高 34.4%）",
+      "effort": "涨日量/跌日量 0.83（跌日更放量，供给占优）",
+      "auction": "近10日冲高回落 2 次 / 收上前高 1 次（上方拒绝为主）",
+      "retain": "收盘在 20 日区间 65% 处",
+      "relative": "20日相对强弱 28.3pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 37.20（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 28.11",
+      "falsify_price": 37.2,
+      "structure_price": 28.11,
+      "ud_vol20": 0.83,
+      "reject10": 2,
+      "accept10": 1,
+      "rng_pos20": 0.649,
+      "rs20": 28.33
+     },
+     "pool": "fb3",
+     "strategy_cn": "趋势回踩5日线"
+    }
+   ],
+   "status": "待结算",
+   "config_fp": "5d7b20be55a6"
+  },
+  {
    "publish_date": "2026-12-22",
    "buy_date": "2026-12-23",
    "sell_date": "2026-12-24",
@@ -111,8 +196,25 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "待结算",
-   "config_fp": "5d7b20be55a6"
+   "status": "持仓中",
+   "config_fp": "5d7b20be55a6",
+   "executed": {
+    "rank": 1,
+    "code": "000062.SZ",
+    "name": "深圳华强",
+    "buy_date": "2026-12-23",
+    "buy_px": 20.94,
+    "sell_date": "2026-12-24",
+    "sell_px": null,
+    "ret_pct": null,
+    "position_pct": 50.0,
+    "pos_note": "全市场+0.0%平静→50%仓",
+    "gap_pct": -1.18,
+    "pool_n": null,
+    "chain": [],
+    "holding": true
+   },
+   "skipped_codes": []
   },
   {
    "publish_date": "2026-12-21",
@@ -196,7 +298,7 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "持仓中",
+   "status": "已结算",
    "config_fp": "2315fba33d81",
    "executed": {
     "rank": 1,
@@ -205,16 +307,23 @@
     "buy_date": "2026-12-22",
     "buy_px": 9.69,
     "sell_date": "2026-12-23",
-    "sell_px": null,
-    "ret_pct": null,
+    "sell_px": 8.88,
+    "ret_pct": -8.63,
     "position_pct": 50.0,
     "pos_note": "全市场+0.0%平静→50%仓",
     "gap_pct": -0.1,
     "pool_n": null,
-    "chain": [],
-    "holding": true
+    "chain": []
    },
-   "skipped_codes": []
+   "skipped_codes": [],
+   "realized": {
+    "buy_date": "2026-12-22",
+    "sell_date": "2026-12-23",
+    "n_traded": 1,
+    "n_skipped": 0,
+    "avg_ret_pct": -8.63,
+    "win": 0
+   }
   },
   {
    "publish_date": "2026-12-18",
