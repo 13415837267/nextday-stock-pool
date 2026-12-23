@@ -1,4 +1,4 @@
-generated: '2026-12-23'
+generated: '2026-12-24'
 count: 4
 scanned_tiers: 8
 proposals:
@@ -21,12 +21,12 @@ proposals:
   reason_tag: ablation
   direction: boost
   question: '`execution.open_structure_tiers` 这套加仓档，是真 alpha 还是拟合？'
-  rationale: '当前 2 档：[{"vwap_below": -2.0, "gap_above": -4.0, "mult": 2.0}, {"vwap_above": 0.0, "low_above": 1.0, "low_below": 5.0, "mult": 0.4}]，最高系数 2 > 1，方向是**放大敞口**。清空后若全史收益/卡玛显著下降，说明它吃到的是真实错杀修复；若无差异，说明上一轮看到的效果来自窗口运气；若收益降但回撤也降，它只是杠杆的变形，应改回纯杠杆。
+  rationale: '当前 2 档：[{"vwap_below": -2.0, "gap_above": -4.0, "mult": 2.5}, {"vwap_above": 0.0, "low_above": 1.0, "low_below": 5.0, "mult": 0.4}]，最高系数 2.5 > 1，方向是**放大敞口**。清空后若全史收益/卡玛显著下降，说明它吃到的是真实错杀修复；若无差异，说明上一轮看到的效果来自窗口运气；若收益降但回撤也降，它只是杠杆的变形，应改回纯杠杆。
     这是存在性审计，不产生任何新数值。'
   base_patch:
   - vwap_below: -2.0
     gap_above: -4.0
-    mult: 2.0
+    mult: 2.5
   - vwap_above: 0.0
     low_above: 1.0
     low_below: 5.0
