@@ -6,6 +6,91 @@
  },
  "records": [
   {
+   "publish_date": "2026-12-24",
+   "buy_date": "2026-12-25",
+   "sell_date": "2026-12-28",
+   "regime_ok": false,
+   "allow_buy": true,
+   "position_pct": 0.2,
+   "pool_n": 12,
+   "picks": [
+    {
+     "code": "000409.SZ",
+     "name": "云鼎科技",
+     "close": 9.02,
+     "pct": -3.94,
+     "reasons": "回调-3.9%、量比0.60(缩量)、20日动量22%、乖离-6.7%、换手5.8%、次日竞价深低开承接",
+     "pa": {
+      "structure": "前波段低点 7.29（现价高 23.7%）",
+      "effort": "涨日量/跌日量 1.22（需求占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 41% 处",
+      "relative": "20日相对强弱 15.6pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 8.96（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 7.29",
+      "falsify_price": 8.96,
+      "structure_price": 7.29,
+      "ud_vol20": 1.22,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.409,
+      "rs20": 15.6
+     },
+     "pool": "main",
+     "strategy_cn": "主力·趋势缩量回调"
+    },
+    {
+     "code": "600843.SH",
+     "name": "上工申贝",
+     "close": 7.12,
+     "pct": 5.17,
+     "reasons": "涨幅5.2%、量比4.9、均线多头、换手11.5%、20日动量23%｜备用1·隔夜动量",
+     "pa": {
+      "structure": "前波段低点 5.69（现价高 25.1%）",
+      "effort": "涨日量/跌日量 3.02（需求占优）",
+      "auction": "近10日冲高回落 1 次 / 收上前高 2 次（突破被接受）",
+      "retain": "收盘在 20 日区间 89% 处",
+      "relative": "20日相对强弱 16.8pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 6.58（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 5.69",
+      "falsify_price": 6.58,
+      "structure_price": 5.69,
+      "ud_vol20": 3.02,
+      "reject10": 1,
+      "accept10": 2,
+      "rng_pos20": 0.886,
+      "rs20": 16.77
+     },
+     "pool": "fb1",
+     "strategy_cn": "隔夜动量"
+    },
+    {
+     "code": "603105.SH",
+     "name": "芯能科技",
+     "close": 9.08,
+     "pct": -1.52,
+     "reasons": "回踩-1.5%、距5日线-0.7%、量比0.86(缩量)、20日动量35%、20日线向上｜备用3·趋势回踩5日线",
+     "pa": {
+      "structure": "前波段低点 6.52（现价高 39.3%）",
+      "effort": "涨日量/跌日量 1.74（需求占优）",
+      "auction": "近10日冲高回落 1 次 / 收上前高 1 次",
+      "retain": "收盘在 20 日区间 72% 处",
+      "relative": "20日相对强弱 28.3pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 8.94（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 6.52",
+      "falsify_price": 8.94,
+      "structure_price": 6.52,
+      "ud_vol20": 1.74,
+      "reject10": 1,
+      "accept10": 1,
+      "rng_pos20": 0.721,
+      "rs20": 28.3
+     },
+     "pool": "fb3",
+     "strategy_cn": "趋势回踩5日线"
+    }
+   ],
+   "status": "待结算",
+   "config_fp": "ef22de9b3308"
+  },
+  {
    "publish_date": "2026-12-23",
    "buy_date": "2026-12-24",
    "sell_date": "2026-12-25",
@@ -87,8 +172,25 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "待结算",
-   "config_fp": "ef22de9b3308"
+   "status": "持仓中",
+   "config_fp": "ef22de9b3308",
+   "executed": {
+    "rank": 1,
+    "code": "002290.SZ",
+    "name": "禾盛新材",
+    "buy_date": "2026-12-24",
+    "buy_px": 34.72,
+    "sell_date": "2026-12-25",
+    "sell_px": null,
+    "ret_pct": null,
+    "position_pct": 50.0,
+    "pos_note": "全市场+0.0%平静→50%仓",
+    "gap_pct": 0.0,
+    "pool_n": null,
+    "chain": [],
+    "holding": true
+   },
+   "skipped_codes": []
   },
   {
    "publish_date": "2026-12-22",
@@ -196,7 +298,7 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "持仓中",
+   "status": "已结算",
    "config_fp": "5d7b20be55a6",
    "executed": {
     "rank": 1,
@@ -205,16 +307,23 @@
     "buy_date": "2026-12-23",
     "buy_px": 20.94,
     "sell_date": "2026-12-24",
-    "sell_px": null,
-    "ret_pct": null,
+    "sell_px": 20.82,
+    "ret_pct": -0.87,
     "position_pct": 50.0,
     "pos_note": "全市场+0.0%平静→50%仓",
     "gap_pct": -1.18,
     "pool_n": null,
-    "chain": [],
-    "holding": true
+    "chain": []
    },
-   "skipped_codes": []
+   "skipped_codes": [],
+   "realized": {
+    "buy_date": "2026-12-23",
+    "sell_date": "2026-12-24",
+    "n_traded": 1,
+    "n_skipped": 0,
+    "avg_ret_pct": -0.87,
+    "win": 0
+   }
   },
   {
    "publish_date": "2026-12-21",
