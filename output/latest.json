@@ -1,7 +1,7 @@
 {
- "update_time": "2026-12-23 23:43:26",
+ "update_time": "2026-12-24 11:13:59",
  "signal_date": "2026-12-23",
- "config_fp": "5d7b20be55a6",
+ "config_fp": "ef22de9b3308",
  "plan": {
   "buy_date": "2026-12-24",
   "buy_point": "开盘集合竞价(09:15-09:25挂单, 09:25成交)",
@@ -35,7 +35,7 @@
   "mode": "dip",
   "non_st_board": 3050,
   "liquidity": 741,
-  "price_action": 258,
+  "price_action": 257,
   "trend_ok": 125,
   "scored": 125,
   "fallback_counts": {
@@ -45,35 +45,35 @@
  },
  "picks": [
   {
-   "code": "002436.SZ",
-   "name": "兴森科技",
-   "close": 25.46,
-   "pct": -4.93,
-   "amount_yi": 20.09,
-   "turnover_rate": 5.08,
-   "vol_ratio": 0.93,
-   "mom20": 10.2,
-   "mom5": -16.44,
-   "vol20": 5.51,
-   "score": 1.534,
+   "code": "002290.SZ",
+   "name": "禾盛新材",
+   "close": 34.72,
+   "pct": -4.77,
+   "amount_yi": 1.91,
+   "turnover_rate": 2.17,
+   "vol_ratio": 0.76,
+   "mom20": 10.9,
+   "mom5": -10.26,
+   "vol20": 4.62,
+   "score": 0.829,
    "_top2": 1.503,
-   "reasons": "回调-4.9%、量比0.93(缩量)、20日动量10%、乖离-14.9%、换手5.1%、次日竞价深低开承接",
+   "reasons": "回调-4.8%、量比0.76(缩量)、20日动量11%、乖离-7.7%、换手2.2%、次日竞价深低开承接",
    "strategy": "dip",
    "strategy_cn": "主力·趋势缩量回调",
    "pa": {
-    "structure": "前波段低点 23.10（现价高 10.2%）",
-    "effort": "涨日量/跌日量 1.36（需求占优）",
-    "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
-    "retain": "收盘在 20 日区间 17% 处",
-    "relative": "20日相对强弱 4.3pp（强于市场中位）",
-    "falsify": "T+1 收盘跌破 25.25（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 23.10",
-    "falsify_price": 25.25,
-    "structure_price": 23.1,
-    "ud_vol20": 1.36,
-    "reject10": 0,
+    "structure": "前波段低点 31.08（现价高 11.7%）",
+    "effort": "涨日量/跌日量 0.78（跌日更放量，供给占优）",
+    "auction": "近10日冲高回落 1 次 / 收上前高 0 次",
+    "retain": "收盘在 20 日区间 31% 处",
+    "relative": "20日相对强弱 5.0pp（强于市场中位）",
+    "falsify": "T+1 收盘跌破 34.13（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 31.08",
+    "falsify_price": 34.13,
+    "structure_price": 31.08,
+    "ud_vol20": 0.78,
+    "reject10": 1,
     "accept10": 0,
-    "rng_pos20": 0.168,
-    "rs20": 4.29
+    "rng_pos20": 0.314,
+    "rs20": 5.0
    },
    "pool": "main",
    "pool_n": 125
@@ -150,9 +150,9 @@
  "review": {
   "publish_date": "2026-12-22",
   "buy_date": "2026-12-23",
-  "bought": true,
-  "sys_state": "planned",
-  "gap_pct": null,
+  "bought": false,
+  "sys_state": "void",
+  "gap_pct": -1.18,
   "floor_pct": null,
   "planned_pos_pct": 100.0,
   "items": [
@@ -170,9 +170,9 @@
   "n_break": 0
  },
  "capacity": {
-  "code": "002436.SZ",
-  "amt_yi": 20.09,
-  "cap_open_wan": 279.2,
+  "code": "002290.SZ",
+  "amt_yi": 1.91,
+  "cap_open_wan": 26.5,
   "ladder": [
    {
     "wan": 10,
@@ -180,18 +180,18 @@
    },
    {
     "wan": 30,
-    "wait": 1
+    "wait": 3
    },
    {
     "wan": 100,
-    "wait": 1
+    "wait": 10
    },
    {
     "wan": 300,
-    "wait": 3
+    "wait": 60
    }
   ],
-  "sell_open_wan": 293.3,
+  "sell_open_wan": 27.9,
   "sell_ladder": [
    {
     "wan": 10,
@@ -199,15 +199,15 @@
    },
    {
     "wan": 30,
-    "wait": 1
+    "wait": 15
    },
    {
     "wan": 100,
-    "wait": 1
+    "wait": 30
    },
    {
     "wan": 300,
-    "wait": 15
+    "wait": 120
    }
   ]
  },
@@ -217,51 +217,52 @@
   "main": {
    "strategy": "dip",
    "strategy_cn": "主方案 · 抄底(缩量阴线回调)",
-   "code": "002436.SZ",
-   "name": "兴森科技",
-   "close": 25.46,
-   "pct": -4.93,
-   "score": 1.534,
+   "code": "002290.SZ",
+   "name": "禾盛新材",
+   "close": 34.72,
+   "pct": -4.77,
+   "score": 0.829,
    "score_kind": "横截面 z 分(当日同池比较, 非 0~100)",
    "score_band": {
-    "band": "1.5 ~ 1.8",
-    "n15": 86,
-    "m15": 1.271,
-    "w15": 57.0,
-    "nall": 179,
-    "mall": 0.768,
-    "wall": 56.4
+    "band": "< 1.0（低于质量门槛）",
+    "n15": 0,
+    "m15": null,
+    "w15": null,
+    "nall": 0,
+    "mall": null,
+    "wall": null,
+    "below_gate": true
    },
-   "signal": "回调-4.9%、量比0.93(缩量)、20日动量10%、乖离-14.9%、换手5.1%、次日竞价深低开承接",
+   "signal": "回调-4.8%、量比0.76(缩量)、20日动量11%、乖离-7.7%、换手2.2%、次日竞价深低开承接",
    "observe": [
     "系统口径: 可按 100% 仓位参与",
     "开盘涨幅 < 10% 且非一字/非停牌才买得到 [回测口径]",
-    "价格行为·前波段低点 23.10（现价高 10.2%）",
-    "价格行为·涨日量/跌日量 1.36（需求占优）",
-    "价格行为·近10日冲高回落 0 次 / 收上前高 0 次",
-    "价格行为·收盘在 20 日区间 17% 处",
-    "价格行为·20日相对强弱 4.3pp（强于市场中位）"
+    "价格行为·前波段低点 31.08（现价高 11.7%）",
+    "价格行为·涨日量/跌日量 0.78（跌日更放量，供给占优）",
+    "价格行为·近10日冲高回落 1 次 / 收上前高 0 次",
+    "价格行为·收盘在 20 日区间 31% 处",
+    "价格行为·20日相对强弱 5.0pp（强于市场中位）"
    ],
    "abort": [
     "开盘涨幅 >= 10%(一字/接近涨停) [回测口径]",
     "停牌或全天无成交 [回测口径]",
     "开盘跌幅 <= -5%: 深破位, 修复概率显著下降 [未回测, 经验规则]",
-    "价格行为反证: T+1 收盘跌破 25.25（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 23.10"
+    "价格行为反证: T+1 收盘跌破 34.13（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 31.08"
    ],
    "pa": {
-    "structure": "前波段低点 23.10（现价高 10.2%）",
-    "effort": "涨日量/跌日量 1.36（需求占优）",
-    "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
-    "retain": "收盘在 20 日区间 17% 处",
-    "relative": "20日相对强弱 4.3pp（强于市场中位）",
-    "falsify": "T+1 收盘跌破 25.25（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 23.10",
-    "falsify_price": 25.25,
-    "structure_price": 23.1,
-    "ud_vol20": 1.36,
-    "reject10": 0,
+    "structure": "前波段低点 31.08（现价高 11.7%）",
+    "effort": "涨日量/跌日量 0.78（跌日更放量，供给占优）",
+    "auction": "近10日冲高回落 1 次 / 收上前高 0 次",
+    "retain": "收盘在 20 日区间 31% 处",
+    "relative": "20日相对强弱 5.0pp（强于市场中位）",
+    "falsify": "T+1 收盘跌破 34.13（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 31.08",
+    "falsify_price": 34.13,
+    "structure_price": 31.08,
+    "ud_vol20": 0.78,
+    "reject10": 1,
     "accept10": 0,
-    "rng_pos20": 0.168,
-    "rs20": 4.29
+    "rng_pos20": 0.314,
+    "rs20": 5.0
    },
    "exit": "T+2 开盘集合竞价卖出；若开盘跌停，改为当日收盘卖出",
    "dates": {
@@ -276,8 +277,8 @@
    "position_pct": 100.0,
    "limit_order": {
     "place_by": "09:24",
-    "price": 25.46,
-    "deep_gap_price": 24.82,
+    "price": 34.72,
+    "deep_gap_price": 33.85,
     "deep_gap_frac": 1.0,
     "fill_rule": "集合竞价撮合价 <= 挂单价才成交; 成交价即开盘价, 无滑点",
     "sell_rule": "T+2 日 09:15-09:24 挂跌停价卖单, 集合竞价成交价即开盘价, 无滑点; 若开盘跌停无法成交, 改当日收盘卖出",
@@ -347,7 +348,7 @@
   "month_cap_active": false,
   "cap_note": "",
   "score_gate": 0.0,
-  "top_score": 1.534,
+  "top_score": 0.829,
   "gate_blocked": false,
   "score_tier_mult": null,
   "score_tier_note": null,
@@ -365,11 +366,11 @@
   "steps": [
    {
     "rank": 1,
-    "code": "002436.SZ",
-    "name": "兴森科技",
-    "score": 1.534,
-    "close": 25.46,
-    "pct": -4.93,
+    "code": "002290.SZ",
+    "name": "禾盛新材",
+    "score": 0.829,
+    "close": 34.72,
+    "pct": -4.77,
     "pool": "main",
     "strategy": "dip",
     "strategy_cn": "主力·趋势缩量回调",
@@ -461,15 +462,15 @@
     "signal_date": "2026-12-23",
     "buy_date": "2026-12-24",
     "sell_date": "2026-12-25",
-    "code": "002436.SZ",
-    "name": "兴森科技",
+    "code": "002290.SZ",
+    "name": "禾盛新材",
     "buy_px": null,
     "sell_px": null,
     "ret_pct": null,
     "state": "待买入",
-    "sys_state": null,
+    "sys_state": "planned",
     "sys_pos": 100.0,
-    "traded": null
+    "traded": false
    },
    {
     "signal_date": "2026-12-22",
@@ -481,7 +482,7 @@
     "sell_px": null,
     "ret_pct": null,
     "state": "待结算",
-    "sys_state": "planned",
+    "sys_state": "void",
     "sys_pos": 100.0,
     "traded": false
    },
@@ -752,8 +753,8 @@
     "items": [
      {
       "signal_date": "2026-12-23",
-      "code": "002436.SZ",
-      "name": "兴森科技",
+      "code": "002290.SZ",
+      "name": "禾盛新材",
       "buy_px": null,
       "sell_px": null,
       "ret_pct": null,
