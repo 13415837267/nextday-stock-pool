@@ -6,6 +6,115 @@
  },
  "records": [
   {
+   "publish_date": "2026-12-25",
+   "buy_date": "2026-12-28",
+   "sell_date": "2026-12-29",
+   "regime_ok": false,
+   "allow_buy": true,
+   "position_pct": 100.0,
+   "pool_n": 44,
+   "picks": [
+    {
+     "code": "603500.SH",
+     "name": "祥和实业",
+     "close": 10.52,
+     "pct": -4.01,
+     "reasons": "回调-4.0%、量比1.00(缩量)、20日动量10%、乖离-9.2%、换手2.7%、次日竞价深低开承接",
+     "pa": {
+      "structure": "前波段低点 8.88（现价高 18.5%）",
+      "effort": "涨日量/跌日量 1.34（需求占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 29% 处",
+      "relative": "20日相对强弱 13.1pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 10.52（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 8.88",
+      "falsify_price": 10.52,
+      "structure_price": 8.88,
+      "ud_vol20": 1.34,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.287,
+      "rs20": 13.13
+     },
+     "pool": "main",
+     "strategy_cn": "主力·趋势缩量回调"
+    },
+    {
+     "code": "603013.SH",
+     "name": "亚普股份",
+     "close": 16.37,
+     "pct": 6.58,
+     "reasons": "涨幅6.6%、量比4.3、均线多头、换手2.1%、20日动量17%｜备用1·隔夜动量",
+     "pa": {
+      "structure": "前波段低点 13.18（现价高 24.2%）",
+      "effort": "涨日量/跌日量 2.43（需求占优）",
+      "auction": "近10日冲高回落 2 次 / 收上前高 2 次",
+      "retain": "收盘在 20 日区间 87% 处",
+      "relative": "20日相对强弱 20.0pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 15.36（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 13.18",
+      "falsify_price": 15.36,
+      "structure_price": 13.18,
+      "ud_vol20": 2.43,
+      "reject10": 2,
+      "accept10": 2,
+      "rng_pos20": 0.865,
+      "rs20": 20.01
+     },
+     "pool": "fb1",
+     "strategy_cn": "隔夜动量"
+    },
+    {
+     "code": "603606.SH",
+     "name": "东方电缆",
+     "close": 31.27,
+     "pct": 1.13,
+     "reasons": "回调1.1%、量比1.30(缩量)、20日动量-14%、乖离-9.8%、换手2.1%、次日竞价深低开承接｜备用2·深跌阳线反转",
+     "pa": {
+      "structure": "前波段低点 33.76（现价低 7.4%）",
+      "effort": "涨日量/跌日量 0.80（跌日更放量，供给占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 12% 处",
+      "relative": "20日相对强弱 -11.6pp（弱于市场中位）",
+      "falsify": "T+1 收盘跌破 30.50（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 33.76",
+      "falsify_price": 30.5,
+      "structure_price": 33.76,
+      "ud_vol20": 0.8,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.119,
+      "rs20": -11.59
+     },
+     "pool": "fb2",
+     "strategy_cn": "深跌阳线反转"
+    },
+    {
+     "code": "603105.SH",
+     "name": "芯能科技",
+     "close": 9.02,
+     "pct": -0.66,
+     "reasons": "回踩-0.7%、距5日线-1.3%、量比0.69(缩量)、20日动量27%、20日线向上｜备用3·趋势回踩5日线",
+     "pa": {
+      "structure": "前波段低点 6.52（现价高 38.3%）",
+      "effort": "涨日量/跌日量 1.54（需求占优）",
+      "auction": "近10日冲高回落 1 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 64% 处",
+      "relative": "20日相对强弱 29.8pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 8.87（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 6.52",
+      "falsify_price": 8.87,
+      "structure_price": 6.52,
+      "ud_vol20": 1.54,
+      "reject10": 1,
+      "accept10": 0,
+      "rng_pos20": 0.638,
+      "rs20": 29.78
+     },
+     "pool": "fb3",
+     "strategy_cn": "趋势回踩5日线"
+    }
+   ],
+   "status": "待结算",
+   "config_fp": "ef22de9b3308"
+  },
+  {
    "publish_date": "2026-12-24",
    "buy_date": "2026-12-25",
    "sell_date": "2026-12-28",
@@ -87,8 +196,25 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "待结算",
-   "config_fp": "ef22de9b3308"
+   "status": "持仓中",
+   "config_fp": "ef22de9b3308",
+   "executed": {
+    "rank": 1,
+    "code": "000409.SZ",
+    "name": "云鼎科技",
+    "buy_date": "2026-12-25",
+    "buy_px": 9.06,
+    "sell_date": "2026-12-28",
+    "sell_px": null,
+    "ret_pct": null,
+    "position_pct": 50.0,
+    "pos_note": "全市场+0.0%平静→50%仓",
+    "gap_pct": 0.44,
+    "pool_n": null,
+    "chain": [],
+    "holding": true
+   },
+   "skipped_codes": []
   },
   {
    "publish_date": "2026-12-23",
@@ -172,7 +298,7 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "持仓中",
+   "status": "已结算",
    "config_fp": "ef22de9b3308",
    "executed": {
     "rank": 1,
@@ -181,16 +307,23 @@
     "buy_date": "2026-12-24",
     "buy_px": 34.72,
     "sell_date": "2026-12-25",
-    "sell_px": null,
-    "ret_pct": null,
+    "sell_px": 35.5,
+    "ret_pct": 1.94,
     "position_pct": 50.0,
     "pos_note": "全市场+0.0%平静→50%仓",
     "gap_pct": 0.0,
     "pool_n": null,
-    "chain": [],
-    "holding": true
+    "chain": []
    },
-   "skipped_codes": []
+   "skipped_codes": [],
+   "realized": {
+    "buy_date": "2026-12-24",
+    "sell_date": "2026-12-25",
+    "n_traded": 1,
+    "n_skipped": 0,
+    "avg_ret_pct": 1.94,
+    "win": 1
+   }
   },
   {
    "publish_date": "2026-12-22",

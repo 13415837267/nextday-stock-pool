@@ -3299,10 +3299,10 @@
    "code": "002290.SZ",
    "name": "禾盛新材",
    "buy_px": 34.72,
-   "sell_px": null,
-   "ret_pct": null,
-   "state": "待结算",
-   "sys_state": "planned",
+   "sell_px": 35.5,
+   "ret_pct": 2.25,
+   "state": "已结算",
+   "sys_state": "void",
    "sys_pos": 100.0,
    "traded": false
   },
@@ -3312,12 +3312,26 @@
    "sell_date": "2026-12-28",
    "code": "000409.SZ",
    "name": "云鼎科技",
+   "buy_px": 9.06,
+   "sell_px": null,
+   "ret_pct": null,
+   "state": "待结算",
+   "sys_state": "planned",
+   "sys_pos": 0.2,
+   "traded": false
+  },
+  {
+   "signal_date": "2026-12-25",
+   "buy_date": "2026-12-28",
+   "sell_date": "2026-12-29",
+   "code": "603500.SH",
+   "name": "祥和实业",
    "buy_px": null,
    "sell_px": null,
    "ret_pct": null,
    "state": "待买入",
    "sys_state": null,
-   "sys_pos": 0.2,
+   "sys_pos": 100.0,
    "traded": null
   }
  ]
