@@ -2,8 +2,8 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-25 23:44:35",
-  "n": 40
+  "updated": "2026-12-29 08:46:08",
+  "n": 41
  },
  "records": [
   {
@@ -1192,8 +1192,45 @@
      "score": 1.208
     }
    ],
-   "state": "planned",
+   "state": "void",
    "recorded_at": "2026-12-25 23:44:34",
+   "buy_px": null,
+   "sell_px": null,
+   "gap_pct": -0.095,
+   "ret_gross_pct": null,
+   "ret_net_pct": null,
+   "weighted_pct": null,
+   "exec": null,
+   "note": "风控未触发(缺口 -0.10% 未达 None%), 按规则空仓"
+  },
+  {
+   "signal_date": "20261228",
+   "buy_date": "20261229",
+   "sell_date": "20261230",
+   "code": "000608.SZ",
+   "name": "阳光股份",
+   "rank": 1,
+   "score": 1.115,
+   "strategy": "oversold",
+   "regime_ok": false,
+   "allow_buy": true,
+   "plan_pos_pct": 0.5,
+   "floor_pct": null,
+   "condition": "风控中(连续第10日): 按100%仓位参与, 开盘价直接买入(不设缺口门槛); 最终仓位 0%(池深分档×0.005)",
+   "fallbacks": [
+    {
+     "code": "002882.SZ",
+     "name": "金龙羽",
+     "score": 0.977
+    },
+    {
+     "code": "600356.SH",
+     "name": "恒丰纸业",
+     "score": 1.735
+    }
+   ],
+   "state": "planned",
+   "recorded_at": "2026-12-29 08:46:06",
    "buy_px": null,
    "sell_px": null,
    "gap_pct": null,
@@ -1205,13 +1242,13 @@
   }
  ],
  "stats": {
-  "n_signal": 40,
+  "n_signal": 41,
   "n_closed": 1,
   "n_holding": 0,
   "n_planned": 1,
-  "n_void": 38,
+  "n_void": 39,
   "void_reasons": {
-   "风控未触发": 37,
+   "风控未触发": 38,
    "信号日决策为不买": 1
   },
   "win_pct": 100.0,

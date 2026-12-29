@@ -6,6 +6,91 @@
  },
  "records": [
   {
+   "publish_date": "2026-12-28",
+   "buy_date": "2026-12-29",
+   "sell_date": "2026-12-30",
+   "regime_ok": false,
+   "allow_buy": true,
+   "position_pct": 0.5,
+   "pool_n": 14,
+   "picks": [
+    {
+     "code": "000608.SZ",
+     "name": "阳光股份",
+     "close": 4.03,
+     "pct": 2.81,
+     "reasons": "回调2.8%、量比1.65(缩量)、20日动量-24%、乖离-12.8%、换手4.2%、次日竞价深低开承接",
+     "pa": {
+      "structure": "前波段低点 4.28（现价低 5.8%）",
+      "effort": "涨日量/跌日量 0.61（跌日更放量，供给占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 12% 处",
+      "relative": "20日相对强弱 -18.2pp（弱于市场中位）",
+      "falsify": "T+1 收盘跌破 3.84（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 4.28",
+      "falsify_price": 3.84,
+      "structure_price": 4.28,
+      "ud_vol20": 0.61,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.123,
+      "rs20": -18.21
+     },
+     "pool": "main",
+     "strategy_cn": "深跌阳线反转"
+    },
+    {
+     "code": "002882.SZ",
+     "name": "金龙羽",
+     "close": 21.45,
+     "pct": 2.05,
+     "reasons": "涨幅2.0%、量比3.6、均线多头、换手11.0%、20日动量13%｜备用1·隔夜动量",
+     "pa": {
+      "structure": "前波段低点 18.37（现价高 16.8%）",
+      "effort": "涨日量/跌日量 1.76（需求占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 2 次（突破被接受）",
+      "retain": "收盘在 20 日区间 80% 处",
+      "relative": "20日相对强弱 18.7pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 21.04（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 18.37",
+      "falsify_price": 21.04,
+      "structure_price": 18.37,
+      "ud_vol20": 1.76,
+      "reject10": 0,
+      "accept10": 2,
+      "rng_pos20": 0.799,
+      "rs20": 18.69
+     },
+     "pool": "fb1",
+     "strategy_cn": "隔夜动量"
+    },
+    {
+     "code": "600356.SH",
+     "name": "恒丰纸业",
+     "close": 11.5,
+     "pct": -2.79,
+     "reasons": "回踩-2.8%、距5日线-2.7%、量比0.47(缩量)、20日动量36%、20日线向上｜备用3·趋势回踩5日线",
+     "pa": {
+      "structure": "前波段低点 8.31（现价高 38.4%）",
+      "effort": "涨日量/跌日量 1.66（需求占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 61% 处",
+      "relative": "20日相对强弱 41.8pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 11.40（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 8.31",
+      "falsify_price": 11.4,
+      "structure_price": 8.31,
+      "ud_vol20": 1.66,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.609,
+      "rs20": 41.81
+     },
+     "pool": "fb3",
+     "strategy_cn": "趋势回踩5日线"
+    }
+   ],
+   "status": "待结算",
+   "config_fp": "ef22de9b3308"
+  },
+  {
    "publish_date": "2026-12-25",
    "buy_date": "2026-12-28",
    "sell_date": "2026-12-29",
@@ -111,8 +196,25 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "待结算",
-   "config_fp": "ef22de9b3308"
+   "status": "持仓中",
+   "config_fp": "ef22de9b3308",
+   "executed": {
+    "rank": 1,
+    "code": "603500.SH",
+    "name": "祥和实业",
+    "buy_date": "2026-12-28",
+    "buy_px": 10.51,
+    "sell_date": "2026-12-29",
+    "sell_px": null,
+    "ret_pct": null,
+    "position_pct": 50.0,
+    "pos_note": "全市场+0.0%平静→50%仓",
+    "gap_pct": -0.1,
+    "pool_n": null,
+    "chain": [],
+    "holding": true
+   },
+   "skipped_codes": []
   },
   {
    "publish_date": "2026-12-24",
@@ -196,7 +298,7 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "持仓中",
+   "status": "已结算",
    "config_fp": "ef22de9b3308",
    "executed": {
     "rank": 1,
@@ -205,16 +307,23 @@
     "buy_date": "2026-12-25",
     "buy_px": 9.06,
     "sell_date": "2026-12-28",
-    "sell_px": null,
-    "ret_pct": null,
+    "sell_px": 8.48,
+    "ret_pct": -6.68,
     "position_pct": 50.0,
     "pos_note": "全市场+0.0%平静→50%仓",
     "gap_pct": 0.44,
     "pool_n": null,
-    "chain": [],
-    "holding": true
+    "chain": []
    },
-   "skipped_codes": []
+   "skipped_codes": [],
+   "realized": {
+    "buy_date": "2026-12-25",
+    "sell_date": "2026-12-28",
+    "n_traded": 1,
+    "n_skipped": 0,
+    "avg_ret_pct": -6.68,
+    "win": 0
+   }
   },
   {
    "publish_date": "2026-12-23",
