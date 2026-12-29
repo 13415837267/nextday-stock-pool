@@ -6,6 +6,115 @@
  },
  "records": [
   {
+   "publish_date": "2026-12-29",
+   "buy_date": "2026-12-30",
+   "sell_date": "2026-12-31",
+   "regime_ok": false,
+   "allow_buy": true,
+   "position_pct": 25.0,
+   "pool_n": 2,
+   "picks": [
+    {
+     "code": "002605.SZ",
+     "name": "姚记科技",
+     "close": 14.04,
+     "pct": 1.89,
+     "reasons": "回调1.9%、量比1.71(缩量)、20日动量-12%、乖离-9.0%、换手2.4%、次日竞价深低开承接",
+     "pa": {
+      "structure": "前波段低点 14.77（现价低 4.9%）",
+      "effort": "涨日量/跌日量 0.66（跌日更放量，供给占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 22% 处",
+      "relative": "20日相对强弱 -7.4pp（弱于市场中位）",
+      "falsify": "T+1 收盘跌破 13.40（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 14.77",
+      "falsify_price": 13.4,
+      "structure_price": 14.77,
+      "ud_vol20": 0.66,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.218,
+      "rs20": -7.36
+     },
+     "pool": "main",
+     "strategy_cn": "深跌阳线反转"
+    },
+    {
+     "code": "001332.SZ",
+     "name": "锡装股份",
+     "close": 23.17,
+     "pct": 4.28,
+     "reasons": "涨幅4.3%、量比4.5、均线多头、换手11.7%、20日动量16%｜备用1·隔夜动量",
+     "pa": {
+      "structure": "前波段低点 18.83（现价高 23.0%）",
+      "effort": "涨日量/跌日量 1.71（需求占优）",
+      "auction": "近10日冲高回落 1 次 / 收上前高 1 次",
+      "retain": "收盘在 20 日区间 89% 处",
+      "relative": "20日相对强弱 20.5pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 22.52（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 18.83",
+      "falsify_price": 22.52,
+      "structure_price": 18.83,
+      "ud_vol20": 1.71,
+      "reject10": 1,
+      "accept10": 1,
+      "rng_pos20": 0.893,
+      "rs20": 20.52
+     },
+     "pool": "fb1",
+     "strategy_cn": "隔夜动量"
+    },
+    {
+     "code": "000711.SZ",
+     "name": "京蓝科技",
+     "close": 3.94,
+     "pct": 5.07,
+     "reasons": "回调5.1%、量比1.95(缩量)、20日动量-19%、乖离-4.5%、换手8.5%、次日竞价深低开承接｜备用2·深跌阳线反转",
+     "pa": {
+      "structure": "前波段低点 3.59（现价高 9.7%）",
+      "effort": "涨日量/跌日量 0.64（跌日更放量，供给占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 24% 处",
+      "relative": "20日相对强弱 -14.3pp（弱于市场中位）",
+      "falsify": "T+1 收盘跌破 3.62（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 3.59",
+      "falsify_price": 3.62,
+      "structure_price": 3.59,
+      "ud_vol20": 0.64,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.236,
+      "rs20": -14.32
+     },
+     "pool": "fb2",
+     "strategy_cn": "深跌阳线反转"
+    },
+    {
+     "code": "603040.SH",
+     "name": "新坐标",
+     "close": 47.99,
+     "pct": 0.88,
+     "reasons": "回踩0.9%、距5日线-2.5%、量比0.74(缩量)、20日动量26%、20日线向上｜备用3·趋势回踩5日线",
+     "pa": {
+      "structure": "前波段低点 34.88（现价高 37.6%）",
+      "effort": "涨日量/跌日量 1.50（需求占优）",
+      "auction": "近10日冲高回落 1 次 / 收上前高 1 次",
+      "retain": "收盘在 20 日区间 61% 处",
+      "relative": "20日相对强弱 30.9pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 46.20（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 34.88",
+      "falsify_price": 46.2,
+      "structure_price": 34.88,
+      "ud_vol20": 1.5,
+      "reject10": 1,
+      "accept10": 1,
+      "rng_pos20": 0.606,
+      "rs20": 30.9
+     },
+     "pool": "fb3",
+     "strategy_cn": "趋势回踩5日线"
+    }
+   ],
+   "status": "待结算",
+   "config_fp": "ef22de9b3308"
+  },
+  {
    "publish_date": "2026-12-28",
    "buy_date": "2026-12-29",
    "sell_date": "2026-12-30",
@@ -87,8 +196,25 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "待结算",
-   "config_fp": "ef22de9b3308"
+   "status": "持仓中",
+   "config_fp": "ef22de9b3308",
+   "executed": {
+    "rank": 1,
+    "code": "000608.SZ",
+    "name": "阳光股份",
+    "buy_date": "2026-12-29",
+    "buy_px": 3.99,
+    "sell_date": "2026-12-30",
+    "sell_px": null,
+    "ret_pct": null,
+    "position_pct": 50.0,
+    "pos_note": "全市场+0.0%平静→50%仓",
+    "gap_pct": -0.99,
+    "pool_n": null,
+    "chain": [],
+    "holding": true
+   },
+   "skipped_codes": []
   },
   {
    "publish_date": "2026-12-25",
@@ -196,7 +322,7 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "持仓中",
+   "status": "已结算",
    "config_fp": "ef22de9b3308",
    "executed": {
     "rank": 1,
@@ -205,16 +331,23 @@
     "buy_date": "2026-12-28",
     "buy_px": 10.51,
     "sell_date": "2026-12-29",
-    "sell_px": null,
-    "ret_pct": null,
+    "sell_px": 10.45,
+    "ret_pct": -0.87,
     "position_pct": 50.0,
     "pos_note": "全市场+0.0%平静→50%仓",
     "gap_pct": -0.1,
     "pool_n": null,
-    "chain": [],
-    "holding": true
+    "chain": []
    },
-   "skipped_codes": []
+   "skipped_codes": [],
+   "realized": {
+    "buy_date": "2026-12-28",
+    "sell_date": "2026-12-29",
+    "n_traded": 1,
+    "n_skipped": 0,
+    "avg_ret_pct": -0.87,
+    "win": 0
+   }
   },
   {
    "publish_date": "2026-12-24",

@@ -3327,10 +3327,10 @@
    "code": "603500.SH",
    "name": "祥和实业",
    "buy_px": 10.51,
-   "sell_px": null,
-   "ret_pct": null,
-   "state": "待结算",
-   "sys_state": "planned",
+   "sell_px": 10.45,
+   "ret_pct": -0.57,
+   "state": "已结算",
+   "sys_state": "void",
    "sys_pos": 100.0,
    "traded": false
   },
@@ -3340,12 +3340,26 @@
    "sell_date": "2026-12-30",
    "code": "000608.SZ",
    "name": "阳光股份",
+   "buy_px": 3.99,
+   "sell_px": null,
+   "ret_pct": null,
+   "state": "待结算",
+   "sys_state": "planned",
+   "sys_pos": 0.5,
+   "traded": false
+  },
+  {
+   "signal_date": "2026-12-29",
+   "buy_date": "2026-12-30",
+   "sell_date": "2026-12-31",
+   "code": "002605.SZ",
+   "name": "姚记科技",
    "buy_px": null,
    "sell_px": null,
    "ret_pct": null,
    "state": "待买入",
    "sys_state": null,
-   "sys_pos": 0.5,
+   "sys_pos": 25.0,
    "traded": null
   }
  ]
