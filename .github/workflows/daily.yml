@@ -90,9 +90,27 @@ jobs:
                 skip=true
               fi
             elif [ -n "$prev_sig" ] && [ "$hour" -lt 15 ]; then
-              gap=$(( ( $(date -d "$today" +%s) - $(date -d "$prev_sig" +%s) ) / 86400 ))
-              if [ "$gap" -le 4 ]; then
-                echo "15点前启动且上一数据日距今 ${gap} 天, 当日数据不可能存在, 本槽跳过"
+              # 修复(2026-12-29): 旧逻辑用"上一数据日距今<=4天"一刀切跳过, 把
+              # "上一工作日已收盘却还没处理"也跳掉了 —— 12-28(周一)的 16:07/17:37 两槽
+              # 被 GitHub 延迟到 12-29 02:52/04:16 才启动, 上一数据日 12-25 距今 4 天,
+              # 整条流水线被跳过, 12-28 数据永久缺失, 页面停在 12-25。
+              # 现在: 先找上一个工作日(跳过周末); 它已处理才跳过, 否则继续跑,
+              # 由 daily_run 的"最新完整交易日"闸门决定补算还是空转(节假日多空转一次, 可接受)。
+              prev_bday=""
+              for k in 1 2 3; do
+                d=$(TZ=Asia/Shanghai date -d "$today -$k day" +%F)
+                dd=$((10#$(TZ=Asia/Shanghai date -d "$d" +%u)))
+                if [ "$dd" -le 5 ]; then prev_bday="$d"; break; fi
+              done
+              if [ -n "$prev_bday" ]; then
+                lag=$(( ( $(date -d "$prev_bday" +%s) - $(date -d "$prev_sig" +%s) ) / 86400 ))
+              else
+                lag=0
+              fi
+              if [ "$lag" -gt 0 ]; then
+                echo "15点前但上一工作日 $prev_bday 未处理(已处理=$prev_sig), 不跳过, 交给脚本补算"
+              else
+                echo "15点前且上一工作日 ${prev_bday:-?} 已处理(已处理=$prev_sig), 本槽跳过"
                 skip=true
               fi
             fi
