@@ -3341,10 +3341,10 @@
    "code": "000608.SZ",
    "name": "阳光股份",
    "buy_px": 3.99,
-   "sell_px": null,
-   "ret_pct": null,
-   "state": "待结算",
-   "sys_state": "planned",
+   "sell_px": 4.07,
+   "ret_pct": 2.01,
+   "state": "已结算",
+   "sys_state": "void",
    "sys_pos": 0.5,
    "traded": false
   },
@@ -3354,12 +3354,26 @@
    "sell_date": "2026-12-31",
    "code": "002605.SZ",
    "name": "姚记科技",
+   "buy_px": 13.94,
+   "sell_px": null,
+   "ret_pct": null,
+   "state": "待结算",
+   "sys_state": "planned",
+   "sys_pos": 25.0,
+   "traded": false
+  },
+  {
+   "signal_date": "2026-12-30",
+   "buy_date": "2026-12-31",
+   "sell_date": "2027-01-04",
+   "code": "600598.SH",
+   "name": "北大荒",
    "buy_px": null,
    "sell_px": null,
    "ret_pct": null,
    "state": "待买入",
    "sys_state": null,
-   "sys_pos": 25.0,
+   "sys_pos": 75.0,
    "traded": null
   }
  ]

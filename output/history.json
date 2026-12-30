@@ -6,6 +6,91 @@
  },
  "records": [
   {
+   "publish_date": "2026-12-30",
+   "buy_date": "2026-12-31",
+   "sell_date": "2027-01-04",
+   "regime_ok": false,
+   "allow_buy": true,
+   "position_pct": 75.0,
+   "pool_n": 23,
+   "picks": [
+    {
+     "code": "600598.SH",
+     "name": "北大荒",
+     "close": 14.7,
+     "pct": 4.7,
+     "reasons": "涨幅4.7%、量比2.7、均线多头、换手2.3%、20日动量13%",
+     "pa": {
+      "structure": "前波段低点 12.83（现价高 14.6%）",
+      "effort": "涨日量/跌日量 2.03（需求占优）",
+      "auction": "近10日冲高回落 1 次 / 收上前高 2 次（突破被接受）",
+      "retain": "收盘在 20 日区间 95% 处",
+      "relative": "20日相对强弱 20.2pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 14.05（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 12.83",
+      "falsify_price": 14.05,
+      "structure_price": 12.83,
+      "ud_vol20": 2.03,
+      "reject10": 1,
+      "accept10": 2,
+      "rng_pos20": 0.949,
+      "rs20": 20.15
+     },
+     "pool": "main",
+     "strategy_cn": "隔夜动量"
+    },
+    {
+     "code": "600584.SH",
+     "name": "长电科技",
+     "close": 49.5,
+     "pct": 1.71,
+     "reasons": "回调1.7%、量比1.34(缩量)、20日动量-21%、乖离-8.7%、换手2.9%、次日竞价深低开承接｜备用2·深跌阳线反转",
+     "pa": {
+      "structure": "前波段低点 48.38（现价高 2.3%）",
+      "effort": "涨日量/跌日量 0.52（跌日更放量，供给占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 14% 处",
+      "relative": "20日相对强弱 -13.5pp（弱于市场中位）",
+      "falsify": "T+1 收盘跌破 47.47（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 48.38",
+      "falsify_price": 47.47,
+      "structure_price": 48.38,
+      "ud_vol20": 0.52,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.135,
+      "rs20": -13.5
+     },
+     "pool": "fb2",
+     "strategy_cn": "深跌阳线反转"
+    },
+    {
+     "code": "603383.SH",
+     "name": "顶点软件",
+     "close": 28.86,
+     "pct": 0.87,
+     "reasons": "回踩0.9%、距5日线0.0%、量比0.72(缩量)、20日动量14%、20日线向上｜备用3·趋势回踩5日线",
+     "pa": {
+      "structure": "前波段低点 24.86（现价高 16.1%）",
+      "effort": "涨日量/跌日量 1.86（需求占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 3 次（突破被接受）",
+      "retain": "收盘在 20 日区间 72% 处",
+      "relative": "20日相对强弱 21.3pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 28.21（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 24.86",
+      "falsify_price": 28.21,
+      "structure_price": 24.86,
+      "ud_vol20": 1.86,
+      "reject10": 0,
+      "accept10": 3,
+      "rng_pos20": 0.719,
+      "rs20": 21.33
+     },
+     "pool": "fb3",
+     "strategy_cn": "趋势回踩5日线"
+    }
+   ],
+   "status": "待结算",
+   "config_fp": "ef22de9b3308"
+  },
+  {
    "publish_date": "2026-12-29",
    "buy_date": "2026-12-30",
    "sell_date": "2026-12-31",
@@ -111,8 +196,25 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "待结算",
-   "config_fp": "ef22de9b3308"
+   "status": "持仓中",
+   "config_fp": "ef22de9b3308",
+   "executed": {
+    "rank": 1,
+    "code": "002605.SZ",
+    "name": "姚记科技",
+    "buy_date": "2026-12-30",
+    "buy_px": 13.94,
+    "sell_date": "2026-12-31",
+    "sell_px": null,
+    "ret_pct": null,
+    "position_pct": 50.0,
+    "pos_note": "全市场+0.0%平静→50%仓",
+    "gap_pct": -0.71,
+    "pool_n": null,
+    "chain": [],
+    "holding": true
+   },
+   "skipped_codes": []
   },
   {
    "publish_date": "2026-12-28",
@@ -196,7 +298,7 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "持仓中",
+   "status": "已结算",
    "config_fp": "ef22de9b3308",
    "executed": {
     "rank": 1,
@@ -205,16 +307,23 @@
     "buy_date": "2026-12-29",
     "buy_px": 3.99,
     "sell_date": "2026-12-30",
-    "sell_px": null,
-    "ret_pct": null,
+    "sell_px": 4.07,
+    "ret_pct": 1.7,
     "position_pct": 50.0,
     "pos_note": "全市场+0.0%平静→50%仓",
     "gap_pct": -0.99,
     "pool_n": null,
-    "chain": [],
-    "holding": true
+    "chain": []
    },
-   "skipped_codes": []
+   "skipped_codes": [],
+   "realized": {
+    "buy_date": "2026-12-29",
+    "sell_date": "2026-12-30",
+    "n_traded": 1,
+    "n_skipped": 0,
+    "avg_ret_pct": 1.7,
+    "win": 1
+   }
   },
   {
    "publish_date": "2026-12-25",

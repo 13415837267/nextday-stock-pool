@@ -2,8 +2,8 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-30 00:32:31",
-  "n": 42
+  "updated": "2026-12-31 00:04:54",
+  "n": 43
  },
  "records": [
   {
@@ -1271,8 +1271,45 @@
      "score": 1.346
     }
    ],
-   "state": "planned",
+   "state": "void",
    "recorded_at": "2026-12-30 00:32:30",
+   "buy_px": null,
+   "sell_px": null,
+   "gap_pct": -0.712,
+   "ret_gross_pct": null,
+   "ret_net_pct": null,
+   "weighted_pct": null,
+   "exec": null,
+   "note": "风控未触发(缺口 -0.71% 未达 None%), 按规则空仓"
+  },
+  {
+   "signal_date": "20261230",
+   "buy_date": "20261231",
+   "sell_date": "20270104",
+   "code": "600598.SH",
+   "name": "北大荒",
+   "rank": 1,
+   "score": 0.902,
+   "strategy": "momentum",
+   "regime_ok": false,
+   "allow_buy": true,
+   "plan_pos_pct": 75.0,
+   "floor_pct": null,
+   "condition": "风控中(连续第10日): 按100%仓位参与, 开盘价直接买入(不设缺口门槛); 候选池扩张+21只(2→23)→仓位×1.5(单笔上限100%); 信号日上涨家数占比24%≤30%, 若明日开盘≥今日VWAP则仓位×0.5(弱市折扣); 最终仓位 75%(池深分档×0.5)",
+   "fallbacks": [
+    {
+     "code": "600584.SH",
+     "name": "长电科技",
+     "score": 0.565
+    },
+    {
+     "code": "603383.SH",
+     "name": "顶点软件",
+     "score": 0.295
+    }
+   ],
+   "state": "planned",
+   "recorded_at": "2026-12-31 00:04:53",
    "buy_px": null,
    "sell_px": null,
    "gap_pct": null,
@@ -1284,13 +1321,13 @@
   }
  ],
  "stats": {
-  "n_signal": 42,
+  "n_signal": 43,
   "n_closed": 1,
   "n_holding": 0,
   "n_planned": 1,
-  "n_void": 40,
+  "n_void": 41,
   "void_reasons": {
-   "风控未触发": 39,
+   "风控未触发": 40,
    "信号日决策为不买": 1
   },
   "win_pct": 100.0,
