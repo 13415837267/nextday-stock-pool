@@ -100,8 +100,11 @@ def main() -> None:
         old = pd.read_csv(OUT, dtype={"code": str, "signal_date": str}, usecols=["code", "signal_date"])
         done = set(zip(old["code"], old["signal_date"]))
     todo = [j for j in jobs if j not in done]
-    if limit:
-        todo = todo[:limit]
+    if limit and limit < len(todo):
+        # 均匀抽样(覆盖 2013-2026 全时段), 而非只取前 N 个
+        idx = sorted(set(int(round(x)) for x in np.linspace(0, len(todo) - 1, limit)))
+        todo = [todo[i] for i in idx]
+        print(f"均匀抽样 {len(todo)} 个(覆盖全时段)", flush=True)
     print(f"共 {len(jobs)} 个(票,信号日), 已完成 {len(done)}, 待抓 {len(todo)}", flush=True)
     if not todo:
         return
