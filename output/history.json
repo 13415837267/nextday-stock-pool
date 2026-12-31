@@ -6,6 +6,91 @@
  },
  "records": [
   {
+   "publish_date": "2026-12-31",
+   "buy_date": "2027-01-04",
+   "sell_date": "2027-01-05",
+   "regime_ok": false,
+   "allow_buy": true,
+   "position_pct": 25.0,
+   "pool_n": 1,
+   "picks": [
+    {
+     "code": "002123.SZ",
+     "name": "梦网科技",
+     "close": 5.8,
+     "pct": 1.4,
+     "reasons": "回调1.4%、量比2.94(缩量)、20日动量-21%、乖离-16.1%、换手5.4%、次日竞价深低开承接",
+     "pa": {
+      "structure": "前波段低点 6.21（现价低 6.6%）",
+      "effort": "涨日量/跌日量 0.59（跌日更放量，供给占优）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 0 次",
+      "retain": "收盘在 20 日区间 7% 处",
+      "relative": "20日相对强弱 -14.6pp（弱于市场中位）",
+      "falsify": "T+1 收盘跌破 5.57（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 6.21",
+      "falsify_price": 5.57,
+      "structure_price": 6.21,
+      "ud_vol20": 0.59,
+      "reject10": 0,
+      "accept10": 0,
+      "rng_pos20": 0.072,
+      "rs20": -14.61
+     },
+     "pool": "main",
+     "strategy_cn": "深跌阳线反转"
+    },
+    {
+     "code": "002819.SZ",
+     "name": "东方中科",
+     "close": 22.98,
+     "pct": 5.51,
+     "reasons": "涨幅5.5%、量比2.7、均线多头、换手8.2%、20日动量16%｜备用1·隔夜动量",
+     "pa": {
+      "structure": "前波段低点 18.70（现价高 22.9%）",
+      "effort": "涨日量/跌日量 1.10（弱平衡）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 1 次",
+      "retain": "收盘在 20 日区间 90% 处",
+      "relative": "20日相对强弱 21.8pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 20.60（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 18.70",
+      "falsify_price": 20.6,
+      "structure_price": 18.7,
+      "ud_vol20": 1.1,
+      "reject10": 0,
+      "accept10": 1,
+      "rng_pos20": 0.905,
+      "rs20": 21.76
+     },
+     "pool": "fb1",
+     "strategy_cn": "隔夜动量"
+    },
+    {
+     "code": "605179.SH",
+     "name": "一鸣食品",
+     "close": 23.93,
+     "pct": -0.42,
+     "reasons": "回踩-0.4%、距5日线-1.8%、量比0.81(缩量)、20日动量27%、20日线向上｜备用3·趋势回踩5日线",
+     "pa": {
+      "structure": "前波段低点 17.54（现价高 36.4%）",
+      "effort": "涨日量/跌日量 1.11（弱平衡）",
+      "auction": "近10日冲高回落 0 次 / 收上前高 2 次（突破被接受）",
+      "retain": "收盘在 20 日区间 53% 处",
+      "relative": "20日相对强弱 32.9pp（强于市场中位）",
+      "falsify": "T+1 收盘跌破 22.69（T 日最低）且放量 → 承接失败, 回调判断作废; 结构位 17.54",
+      "falsify_price": 22.69,
+      "structure_price": 17.54,
+      "ud_vol20": 1.11,
+      "reject10": 0,
+      "accept10": 2,
+      "rng_pos20": 0.534,
+      "rs20": 32.93
+     },
+     "pool": "fb3",
+     "strategy_cn": "趋势回踩5日线"
+    }
+   ],
+   "status": "待结算",
+   "config_fp": "ef22de9b3308"
+  },
+  {
    "publish_date": "2026-12-30",
    "buy_date": "2026-12-31",
    "sell_date": "2027-01-04",
@@ -87,8 +172,25 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "待结算",
-   "config_fp": "ef22de9b3308"
+   "status": "持仓中",
+   "config_fp": "ef22de9b3308",
+   "executed": {
+    "rank": 1,
+    "code": "600598.SH",
+    "name": "北大荒",
+    "buy_date": "2026-12-31",
+    "buy_px": 14.7,
+    "sell_date": "2027-01-04",
+    "sell_px": null,
+    "ret_pct": null,
+    "position_pct": 50.0,
+    "pos_note": "全市场+0.0%平静→50%仓",
+    "gap_pct": 0.0,
+    "pool_n": null,
+    "chain": [],
+    "holding": true
+   },
+   "skipped_codes": []
   },
   {
    "publish_date": "2026-12-29",
@@ -196,7 +298,7 @@
      "strategy_cn": "趋势回踩5日线"
     }
    ],
-   "status": "持仓中",
+   "status": "已结算",
    "config_fp": "ef22de9b3308",
    "executed": {
     "rank": 1,
@@ -205,16 +307,23 @@
     "buy_date": "2026-12-30",
     "buy_px": 13.94,
     "sell_date": "2026-12-31",
-    "sell_px": null,
-    "ret_pct": null,
+    "sell_px": 13.91,
+    "ret_pct": -0.51,
     "position_pct": 50.0,
     "pos_note": "全市场+0.0%平静→50%仓",
     "gap_pct": -0.71,
     "pool_n": null,
-    "chain": [],
-    "holding": true
+    "chain": []
    },
-   "skipped_codes": []
+   "skipped_codes": [],
+   "realized": {
+    "buy_date": "2026-12-30",
+    "sell_date": "2026-12-31",
+    "n_traded": 1,
+    "n_skipped": 0,
+    "avg_ret_pct": -0.51,
+    "win": 0
+   }
   },
   {
    "publish_date": "2026-12-28",

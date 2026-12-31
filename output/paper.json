@@ -2,8 +2,8 @@
  "meta": {
   "created": "2026-11-02",
   "version": 1,
-  "updated": "2026-12-31 00:04:54",
-  "n": 43
+  "updated": "2027-01-01 00:24:15",
+  "n": 44
  },
  "records": [
   {
@@ -1308,8 +1308,45 @@
      "score": 0.295
     }
    ],
-   "state": "planned",
+   "state": "void",
    "recorded_at": "2026-12-31 00:04:53",
+   "buy_px": null,
+   "sell_px": null,
+   "gap_pct": 0.0,
+   "ret_gross_pct": null,
+   "ret_net_pct": null,
+   "weighted_pct": null,
+   "exec": null,
+   "note": "风控未触发(缺口 +0.00% 未达 None%), 按规则空仓"
+  },
+  {
+   "signal_date": "20261231",
+   "buy_date": "20270104",
+   "sell_date": "20270105",
+   "code": "002123.SZ",
+   "name": "梦网科技",
+   "rank": 1,
+   "score": 1.318,
+   "strategy": "oversold",
+   "regime_ok": false,
+   "allow_buy": true,
+   "plan_pos_pct": 25.0,
+   "floor_pct": null,
+   "condition": "风控中(连续第10日): 按100%仓位参与, 开盘价直接买入(不设缺口门槛); 信号日上涨家数占比85%≥65%, 若明日开盘≥今日VWAP则仓位×1.5(封顶100%); 最终仓位 25%(池深分档×0.25)",
+   "fallbacks": [
+    {
+     "code": "002819.SZ",
+     "name": "东方中科",
+     "score": 0.998
+    },
+    {
+     "code": "605179.SH",
+     "name": "一鸣食品",
+     "score": 0.864
+    }
+   ],
+   "state": "planned",
+   "recorded_at": "2027-01-01 00:24:14",
    "buy_px": null,
    "sell_px": null,
    "gap_pct": null,
@@ -1321,13 +1358,13 @@
   }
  ],
  "stats": {
-  "n_signal": 43,
+  "n_signal": 44,
   "n_closed": 1,
   "n_holding": 0,
   "n_planned": 1,
-  "n_void": 41,
+  "n_void": 42,
   "void_reasons": {
-   "风控未触发": 40,
+   "风控未触发": 41,
    "信号日决策为不买": 1
   },
   "win_pct": 100.0,
